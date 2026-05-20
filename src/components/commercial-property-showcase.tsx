@@ -14,7 +14,7 @@ const galleryImages = [
 
 export function CommercialPropertyShowcase() {
   return (
-    <section className="relative overflow-x-clip border-t border-border bg-white px-5 py-16 sm:px-8 sm:py-20 lg:overflow-visible lg:px-8 lg:py-24">
+    <section className="relative overflow-x-clip bg-white px-5 py-16 sm:px-8 sm:py-20 lg:overflow-visible lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-10 lg:min-h-[min(560px,75vh)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-6 xl:gap-10">
           <div className="relative z-10 w-full max-w-2xl lg:max-w-none lg:pr-8">
