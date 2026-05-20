@@ -1,0 +1,123 @@
+"use client";
+
+import Image from "next/image";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+
+import contactMapBg from "@/estateagents/ChatGPT Image May 19, 2026, 07_19_59 PM.png";
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    label: "Address",
+    value: "888 Nepean Hwy, Hampton East, VIC 3188",
+    href: undefined,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "03 9555 9991",
+    href: "tel:+61395559991",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "enquiries@sandrealestate.com.au",
+    href: "mailto:enquiries@sandrealestate.com.au",
+  },
+] as const;
+
+const formFields = [
+  { placeholder: "Your Name", type: "text" },
+  { placeholder: "Your Email", type: "email" },
+  { placeholder: "Your Phone", type: "tel" },
+  { placeholder: "Property Interest", type: "text" },
+] as const;
+
+export function ContactSection() {
+  return (
+    <section
+      id="contact"
+      className="relative mt-24 overflow-hidden bg-[#070A0D] py-20 text-white sm:py-24"
+    >
+      <div aria-hidden className="absolute inset-0">
+        <Image src={contactMapBg} alt="" fill className="object-cover opacity-90" sizes="100vw" />
+      </div>
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/55">
+            Get In Touch
+          </p>
+          <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">
+            Let&apos;s Find You
+            <br />
+            The Perfect Home.
+          </h2>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
+            Speak to our team about buying, selling, or renting — we&apos;re here to guide you
+            through every step of your property journey.
+          </p>
+
+          <ul className="mt-10 space-y-5">
+            {contactInfo.map((item) => (
+              <li key={item.label} className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#070A0D]">
+                  <item.icon className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+                    {item.label}
+                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="mt-1 block text-sm font-medium text-white transition hover:text-white/80"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-sm font-medium text-white">{item.value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <form
+          className="rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-lg md:p-10"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
+            Request A Consultation
+          </h3>
+          <p className="mt-2 text-sm text-muted-foreground">We&apos;ll respond within 24 hours.</p>
+
+          <div className="mt-6 space-y-4">
+            {formFields.map((field) => (
+              <input
+                key={field.placeholder}
+                type={field.type}
+                placeholder={field.placeholder}
+                className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
+              />
+            ))}
+            <textarea
+              placeholder="Message"
+              rows={3}
+              className="w-full resize-none border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+          >
+            Send Message
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,109 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { ArrowRight } from "lucide-react";
+
+import logo from "@/logo/S&REstateAgentsLogoD1Z1.png";
+
+const inputClassName =
+  "w-full rounded-xl border border-border bg-muted px-4 py-3.5 text-sm text-foreground placeholder:text-xs placeholder:font-medium placeholder:uppercase placeholder:tracking-[0.18em] placeholder:text-muted-foreground outline-none transition focus:border-foreground/25 focus:bg-muted/80 focus:ring-2 focus:ring-foreground/10";
+
+export function RequestAppraisalForm() {
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleClear = () => {
+    formRef.current?.reset();
+  };
+
+  return (
+    <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+      <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-20 xl:gap-28">
+        <div className="lg:pt-4">
+          <Image
+            src={logo}
+            alt="S&R Estate Agents"
+            width={56}
+            height={56}
+            className="h-12 w-auto object-contain sm:h-14"
+          />
+
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
+            Gain a clear understanding of your property&apos;s true market value with expert
+            insights from S&amp;R Estate Agents. Our team combines local knowledge, market data, and
+            years of experience to provide a precise and transparent appraisal — helping you make
+            confident next steps in your property journey.
+          </p>
+        </div>
+
+        <form ref={formRef} className="space-y-3 sm:space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <input
+            type="text"
+            name="fullName"
+            placeholder="Full Name"
+            autoComplete="name"
+            className={inputClassName}
+          />
+
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Phone"
+              autoComplete="tel"
+              className={inputClassName}
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              autoComplete="email"
+              className={inputClassName}
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <input
+              type="text"
+              name="address"
+              placeholder="Address"
+              autoComplete="street-address"
+              className={inputClassName}
+            />
+            <input
+              type="text"
+              name="suburb"
+              placeholder="Suburb"
+              autoComplete="address-level2"
+              className={inputClassName}
+            />
+          </div>
+
+          <textarea
+            name="message"
+            placeholder="Message"
+            rows={6}
+            className={`${inputClassName} resize-none`}
+          />
+
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:opacity-90"
+            >
+              Sell With Us
+              <ArrowRight className="h-4 w-4" strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              onClick={handleClear}
+              className="inline-flex items-center rounded-xl border border-border bg-white px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition hover:bg-muted"
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
