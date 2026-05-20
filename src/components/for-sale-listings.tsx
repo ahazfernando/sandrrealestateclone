@@ -4,15 +4,11 @@ import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 
 import { ListingsFilterSidebar } from "@/components/listings/listings-filter-sidebar";
-import { ListingsHeader } from "@/components/listings/listings-header";
 import { ListingsSearchToolbar } from "@/components/listings/listings-search-toolbar";
 import { PropertyListingCard } from "@/components/listings/property-listing-card";
 import { priceRanges } from "@/lib/listing-filters";
 import { properties } from "@/lib/properties";
 import { cn } from "@/lib/utils";
-
-const PAGE_DESCRIPTION =
-  "Discover exceptional homes across Melbourne and Victoria — from coastal retreats to inner-city residences, each listing curated for quality, location, and long-term value.";
 
 export function ForSaleListings() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -102,14 +98,8 @@ export function ForSaleListings() {
 
   return (
     <>
-      <ListingsHeader
-        title="For Sale"
-        description={PAGE_DESCRIPTION}
-        productCount={properties.length}
-      />
-
       <section className="bg-white py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-10">
           <div className="flex gap-10">
             <div className="hidden lg:block">
               <ListingsFilterSidebar {...filterSidebarProps} />

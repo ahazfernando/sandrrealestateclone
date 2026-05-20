@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
+import showcaseImage from "@/assets/rentalpage/eec8dfedb4e84597c3ad7b41432e4a55 1.png";
 import galleryOne from "@/personalresidence/47120029fa623a7c04f3c6ca1c675f8b.webp";
 import galleryTwo from "@/personalresidence/b829dd6dd3c7ae7d88236bf28ac2e14b.webp";
 import galleryThree from "@/personalresidence/c1a558441056f1e149d14fc779e17cc8.jpg";
-import illustration from "@/personalresidence/6181ff8342d912a3ef2e960d931d32cd.webp";
 
 const galleryImages = [
   { src: galleryOne, alt: "Modern rental living room" },
@@ -16,8 +16,18 @@ export function RentalPropertyShowcase() {
   return (
     <section className="relative overflow-x-clip bg-white px-5 py-16 sm:px-8 sm:py-20 lg:overflow-visible lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-10 lg:min-h-[min(560px,75vh)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-6 xl:gap-10">
-          <div className="relative z-10 w-full max-w-2xl lg:max-w-none lg:pr-8">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] sm:max-w-xs lg:mx-0 lg:max-w-sm">
+            <Image
+              src={showcaseImage}
+              alt="Luxury residential property"
+              fill
+              className="object-contain object-center lg:object-left"
+              sizes="(max-width: 640px) 280px, 384px"
+            />
+          </div>
+
+          <div className="relative w-full max-w-2xl lg:max-w-none">
             <p className="mb-4 flex items-center gap-1.5 text-sm font-medium text-foreground sm:mb-5">
               Rental Living
               <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
@@ -51,16 +61,6 @@ export function RentalPropertyShowcase() {
                 </div>
               ))}
             </div>
-          </div>
-
-          <div className="relative aspect-[4/5] min-h-[260px] w-full max-w-md justify-self-center sm:min-h-[300px] sm:max-w-lg lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:max-w-none lg:min-h-0 lg:w-[min(52vw,720px)] lg:justify-self-auto">
-            <Image
-              src={illustration}
-              alt="Luxury residential property"
-              fill
-              className="object-cover object-center lg:object-right lg:rounded-3xl"
-              sizes="(max-width: 1024px) 90vw, 52vw"
-            />
           </div>
         </div>
       </div>

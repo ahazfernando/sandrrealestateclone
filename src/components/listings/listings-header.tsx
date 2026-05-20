@@ -10,7 +10,7 @@ interface ListingsHeaderProps {
 export function ListingsHeader({ title, description, productCount }: ListingsHeaderProps) {
   return (
     <header className="border-b border-border bg-white pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-10">
         <nav className="mb-4 flex items-center gap-2 text-sm">
           <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground">
             Home
