@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 
+import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { RequestAppraisalForm } from "@/components/request-appraisal-form";
 import { RequestAppraisalHero } from "@/components/request-appraisal-hero";
 import { SiteFooter } from "@/components/site-footer";
+import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
 
 export const metadata: Metadata = {
   title: "Request an Appraisal",
@@ -15,6 +17,10 @@ export default function RequestAppraisalPage() {
     <main className="min-h-screen bg-white text-foreground">
       <RequestAppraisalHero />
       <RequestAppraisalForm />
+      <CommercialMetricsSection
+        backgroundImage={ourRealtorsBg}
+        backgroundAlt="S&R Estate Agents realtors team"
+      />
       <SiteFooter />
     </main>
   );
