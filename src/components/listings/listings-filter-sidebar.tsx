@@ -16,6 +16,7 @@ interface ListingsFilterSidebarProps {
   setSelectedPriceRange: (range: number | null) => void;
   onClearAll: () => void;
   activeFiltersCount: number;
+  hideTitle?: boolean;
 }
 
 interface FilterSectionProps {
@@ -65,6 +66,7 @@ export function ListingsFilterSidebar({
   setSelectedPriceRange,
   onClearAll,
   activeFiltersCount,
+  hideTitle = false,
 }: ListingsFilterSidebarProps) {
   const toggleType = (type: string) => {
     if (selectedTypes.includes(type)) {
@@ -85,19 +87,21 @@ export function ListingsFilterSidebar({
   return (
     <aside className="w-full shrink-0 lg:w-72">
       <div className="lg:sticky lg:top-32">
-        <div className="mb-6 flex items-center justify-between">
-          <h3 className="font-serif-display text-xl text-foreground">Filters</h3>
-          {activeFiltersCount > 0 && (
-            <button
-              type="button"
-              onClick={onClearAll}
-              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <X className="h-3.5 w-3.5" />
-              Clear all ({activeFiltersCount})
-            </button>
-          )}
-        </div>
+        {!hideTitle && (
+          <div className="mb-6 flex h-11 items-center justify-between">
+            <h3 className="font-serif-display text-xl text-foreground">Filters</h3>
+            {activeFiltersCount > 0 && (
+              <button
+                type="button"
+                onClick={onClearAll}
+                className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+                Clear all ({activeFiltersCount})
+              </button>
+            )}
+          </div>
+        )}
 
         <FilterSection title="Property Type">
           <div className="space-y-3">

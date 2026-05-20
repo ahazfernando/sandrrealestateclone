@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 
 import { ListingsFilterSidebar } from "@/components/listings/listings-filter-sidebar";
-import { ListingsSearchToolbar } from "@/components/listings/listings-search-toolbar";
+import {
+  ListingsSearchField,
+  ListingsSearchToolbar,
+} from "@/components/listings/listings-search-toolbar";
 import { PropertyListingCard } from "@/components/listings/property-listing-card";
 import { priceRanges } from "@/lib/listing-filters";
 import { properties } from "@/lib/properties";
@@ -100,9 +103,35 @@ export function ForSaleListings() {
     <>
       <section className="bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-screen-2xl px-5 sm:px-8 lg:px-10">
-          <div className="flex gap-10">
+          <div className="lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-10 lg:gap-y-6">
+            <div className="hidden h-11 items-center justify-between lg:flex">
+              <h3 className="font-serif-display text-xl text-foreground">Filters</h3>
+              {activeFiltersCount > 0 && (
+                <button
+                  type="button"
+                  onClick={clearAllFilters}
+                  className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Clear all ({activeFiltersCount})
+                </button>
+              )}
+            </div>
+
+            <div className="hidden h-11 items-center gap-4 lg:flex">
+              <ListingsSearchField
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                className="min-w-0 flex-1"
+              />
+              <p className="shrink-0 text-sm text-muted-foreground">
+                Showing <span className="font-medium text-foreground">{filteredProperties.length}</span>{" "}
+                properties
+              </p>
+            </div>
+
             <div className="hidden lg:block">
-              <ListingsFilterSidebar {...filterSidebarProps} />
+              <ListingsFilterSidebar {...filterSidebarProps} hideTitle />
             </div>
 
             {showMobileFilters && (
@@ -129,18 +158,34 @@ export function ForSaleListings() {
               </>
             )}
 
-            <div className="min-w-0 flex-1">
-              <ListingsSearchToolbar
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                sortBy={sortBy}
-                setSortBy={setSortBy}
-                gridCols={gridCols}
-                setGridCols={setGridCols}
-                totalProducts={filteredProperties.length}
-                showMobileFilters={showMobileFilters}
-                setShowMobileFilters={setShowMobileFilters}
-              />
+            <div className="min-w-0 lg:col-start-2">
+              <div className="lg:hidden">
+                <ListingsSearchToolbar
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  sortBy={sortBy}
+                  setSortBy={setSortBy}
+                  gridCols={gridCols}
+                  setGridCols={setGridCols}
+                  totalProducts={filteredProperties.length}
+                  showMobileFilters={showMobileFilters}
+                  setShowMobileFilters={setShowMobileFilters}
+                />
+              </div>
+              <div className="hidden lg:block">
+                <ListingsSearchToolbar
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                  sortBy={sortBy}
+                  setSortBy={setSortBy}
+                  gridCols={gridCols}
+                  setGridCols={setGridCols}
+                  totalProducts={filteredProperties.length}
+                  showMobileFilters={showMobileFilters}
+                  setShowMobileFilters={setShowMobileFilters}
+                  showSearchRow={false}
+                />
+              </div>
 
               {filteredProperties.length > 0 ? (
                 <div className={cn("grid gap-6", gridColsClass[gridCols])}>

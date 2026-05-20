@@ -15,19 +15,20 @@ const galleryImages = [
 export function RentalPropertyShowcase() {
   return (
     <section className="relative overflow-x-clip bg-white px-5 py-16 sm:px-8 sm:py-20 lg:overflow-visible lg:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[280px] sm:max-w-xs lg:mx-0 lg:max-w-sm">
+      <div className="mx-auto max-w-screen-2xl">
+        <div className="grid items-center gap-10 lg:min-h-[min(560px,75vh)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 xl:gap-12">
+          <div className="relative aspect-[4/5] min-h-[300px] w-full max-w-xl justify-self-center sm:min-h-[360px] sm:max-w-2xl lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:max-w-none lg:min-h-0 lg:w-[min(50vw,720px)] lg:justify-self-auto">
             <Image
               src={showcaseImage}
               alt="Luxury residential property"
               fill
               className="object-contain object-center lg:object-left"
-              sizes="(max-width: 640px) 280px, 384px"
+              sizes="(max-width: 1024px) 90vw, 50vw"
+              priority
             />
           </div>
 
-          <div className="relative w-full max-w-2xl lg:max-w-none">
+          <div className="relative z-10 w-full lg:col-start-2 lg:max-w-none lg:pl-4 xl:pl-8">
             <p className="mb-4 flex items-center gap-1.5 text-sm font-medium text-foreground sm:mb-5">
               Rental Living
               <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />

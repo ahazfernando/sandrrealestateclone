@@ -1,21 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
+import agent01 from "@/estateagents/RealEstateAgent01.jpg";
+import agent02 from "@/estateagents/RealEstateAgent02.webp";
+import agent03 from "@/estateagents/RealEstateAgent03.jpg";
+import agent04 from "@/estateagents/RealEstateAgent04.jpg";
 import heroImage from "@/personalresidence/Generate_me_this_IMage_2K_202605202125.jpeg";
+import navLogo from "@/logo/S&REstateAgentsLogoD1Z1.png";
 import { HeroNavBar } from "@/components/hero-nav-bar";
-import { properties } from "@/lib/properties";
 
-const PAGE_DESCRIPTION =
-  "Discover exceptional homes across Melbourne and Victoria from coastal retreats to inner-city residences, each listing curated for quality, location, and long-term value.";
-
-const TAGS = ["Premium locations", "Expert guidance", "Transparent process"] as const;
+const agentAvatars = [agent01, agent02, agent03, agent04] as const;
 
 export function ForSaleHero() {
-  const productCount = properties.length;
-
   return (
-    <section className="relative min-h-[75vh] overflow-hidden bg-[#f5f0e8] lg:min-h-[80vh]">
+    <section className="relative min-h-screen overflow-hidden bg-[#f5f0e8]">
       <HeroNavBar activeLabel="Residential" solid />
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
@@ -31,58 +30,63 @@ export function ForSaleHero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-screen-2xl px-5 pb-12 pt-24 sm:px-8 sm:pb-14 sm:pt-28 lg:px-10 lg:pb-16 lg:pt-32">
-        <nav className="mb-4 flex items-center gap-2 text-sm">
-          <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground">
-            Home
-          </Link>
-          <ChevronRight className="h-4 w-4 text-muted-foreground/50" aria-hidden />
-          <Link
-            href="/for-sale"
-            className="text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Residential
-          </Link>
-          <ChevronRight className="h-4 w-4 text-muted-foreground/50" aria-hidden />
-          <span className="font-medium text-foreground">For Sale</span>
-        </nav>
-
-        <Link
-          href="/"
-          className="group mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-          Back to Home
-        </Link>
-
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
-              Residential Listings
-            </p>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-screen-2xl flex-col px-5 pb-10 sm:px-8 lg:px-10">
+        <div className="flex max-w-2xl flex-1 flex-col justify-center pt-24 sm:pt-28 lg:max-w-[42rem] lg:pt-32">
+          <div className="mb-6 flex items-center gap-3 sm:mb-7">
+            <Image
+              src={navLogo}
+              alt="S&R Estate Agents"
+              width={40}
+              height={40}
+              className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+            />
+            <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-foreground/70 sm:text-[11px]">
               For Sale
-            </h1>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-              {PAGE_DESCRIPTION}
+            </span>
+          </div>
+
+          <h1 className="font-serif-display text-[2rem] font-semibold leading-[1.14] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+            Exceptional homes, thoughtfully presented
+          </h1>
+
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-foreground/75 sm:text-[15px] sm:leading-7">
+            From coastal retreats to city residences — explore our curated residential listings
+            across Melbourne and Victoria with local expertise at every step.
+          </p>
+
+          <div className="mt-8 sm:mt-9">
+            <Link
+              href="#listings"
+              className="inline-flex items-center gap-4 rounded-full bg-[#5c5749] py-2 pl-6 pr-2 text-sm font-medium text-white transition hover:opacity-90 sm:pl-7 sm:pr-2.5"
+            >
+              Browse listings
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 sm:h-10 sm:w-10">
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+              </span>
+            </Link>
+          </div>
+
+          <div className="mt-10 flex items-center gap-4 sm:mt-12">
+            <div className="flex -space-x-2.5">
+              {agentAvatars.map((avatar, index) => (
+                <span
+                  key={index}
+                  className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-[#f5f0e8] sm:h-10 sm:w-10"
+                >
+                  <Image
+                    src={avatar}
+                    alt=""
+                    fill
+                    className="object-cover object-top"
+                    sizes="40px"
+                  />
+                </span>
+              ))}
+            </div>
+            <p className="text-xs text-foreground/70 sm:text-sm">
+              Trusted by buyers across Victoria
             </p>
           </div>
-
-          <div className="shrink-0 rounded-2xl border border-border/80 bg-white/80 px-6 py-4 text-center backdrop-blur-sm lg:text-right">
-            <p className="font-display text-3xl font-bold text-foreground">{productCount}</p>
-            <p className="text-sm text-muted-foreground">Properties Available</p>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {TAGS.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-border/80 bg-white/80 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-sm"
-            >
-              {tag}
-            </span>
-          ))}
         </div>
       </div>
     </section>

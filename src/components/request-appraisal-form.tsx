@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import logo from "@/logo/S&REstateAgentsLogoD1Z1.png";
 
@@ -31,19 +31,19 @@ export function RequestAppraisalForm() {
             className="h-12 w-auto object-contain sm:h-14"
           />
 
-          <p className="mt-8 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
-            Discover Your Home&apos;s Worth
+          <p className="mt-8 flex items-center gap-1.5 text-sm font-medium text-foreground">
+            Free Property Appraisal
+            <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
           </p>
 
           <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
-            Request an Appraisal
+            Know What Your Home Is Really Worth
           </h2>
 
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-            Gain a clear understanding of your property&apos;s true market value with expert
-            insights from S&amp;R Estate Agents. Our team combines local knowledge, market data, and
-            years of experience to provide a precise and transparent appraisal — helping you make
-            confident next steps in your property journey.
+            Get a clear, no-obligation market appraisal backed by local sales data and years of
+            Melbourne expertise. Whether you&apos;re selling soon or planning ahead, we&apos;ll give
+            you the numbers and the confidence to move forward.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export function RequestAppraisalForm() {
               type="submit"
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:opacity-90"
             >
-              Sell With Us
+              Request Appraisal
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </button>
             <button
