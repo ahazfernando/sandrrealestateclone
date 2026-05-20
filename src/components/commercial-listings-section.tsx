@@ -32,16 +32,20 @@ const listings = [
 
 export function CommercialListingsSection() {
   return (
-    <section className="border-t border-border bg-neutral-50 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
+    <section className="border-t border-border bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
               Featured opportunities
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-display mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
               Current commercial listings
             </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
+              Explore premium office, retail, and industrial opportunities across Melbourne and
+              beyond — curated for investors and occupiers ready to move.
+            </p>
           </div>
           <Link
             href="/#properties"

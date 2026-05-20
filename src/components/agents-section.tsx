@@ -7,6 +7,7 @@ import agent03 from "@/estateagents/RealEstateAgent03.jpg";
 import agent04 from "@/estateagents/RealEstateAgent04.jpg";
 import agent05 from "@/estateagents/RealEstateAgent05.jpg";
 import personRealEstate from "@/people/PersonRealEstate.png";
+import { cn } from "@/lib/utils";
 
 const agents = [
   { name: "James Mitchell", image: agent01, alt: "James Mitchell, estate agent" },
@@ -16,9 +17,13 @@ const agents = [
   { name: "Michael Torres", image: agent05, alt: "Michael Torres, estate agent" },
 ] as const;
 
-export function AgentsSection() {
+type AgentsSectionProps = {
+  className?: string;
+};
+
+export function AgentsSection({ className }: AgentsSectionProps = {}) {
   return (
-    <section className="mt-24 px-4">
+    <section className={cn("mt-24 px-4 sm:px-6 lg:px-8", className)}>
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="relative min-h-[460px] overflow-hidden rounded-2xl border border-border bg-card lg:col-span-4 xl:col-span-3">
           <div className="relative z-10 p-6">

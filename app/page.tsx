@@ -3,9 +3,6 @@ import skyscraper from "@/assets/skyscraper.jpg";
 import { properties, type Property } from "@/lib/properties";
 import agent1 from "@/assets/agent-1.jpg";
 import { AgentsSection } from "@/components/agents-section";
-import projectDusk from "@/assets/project-dusk.jpg";
-import projectSunset from "@/assets/project-sunset.jpg";
-import projectTropical from "@/assets/project-tropical.jpg";
 import easy1 from "@/assets/easy-1.jpg";
 import easy2 from "@/assets/easy-2.jpg";
 import easy3 from "@/assets/easy-3.jpg";
@@ -18,7 +15,6 @@ import { WhyChooseSection } from "@/components/why-choose-section";
 import {
   MapPin,
   Plus,
-  Star,
   Bed,
   Bath,
   Maximize,
@@ -43,7 +39,6 @@ export default function Home() {
       <ExploreProperties />
       <Brokerage />
       <AgentsSection />
-      <RecentProjects />
       <ContactSection />
       <SiteFooter />
     </main>
@@ -294,55 +289,6 @@ function Brokerage() {
               </button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RecentProjects() {
-  const items = [
-    { img: projectDusk, title: "Modern Luxury House at Dusk" },
-    { img: projectSunset, title: "Modern Luxury Home at Sunset" },
-    { img: projectTropical, title: "Contemporary House" },
-  ];
-  return (
-    <section className="px-4 mt-24">
-      <div className="mx-auto max-w-7xl">
-        <h2 className="font-display text-4xl md:text-5xl mb-10">Our Recent Projects</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {items.map((p, i) => (
-            <div key={i} className="bg-card rounded-2xl overflow-hidden border border-border">
-              <div className="aspect-[4/3]">
-                <img
-                  src={imageSrc(p.img)}
-                  alt={p.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-5">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-medium">{p.title}</h3>
-                  <span className="flex items-center gap-1 text-xs">
-                    <Star className="w-3 h-3 fill-current" /> 4.6
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground mb-4">
-                  4 Bedrooms, 3 Bathrooms, Pool, Large Kitchen and Spa Facilities
-                </p>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-base font-medium">$149</span>
-                    <span className="text-xs text-muted-foreground">/night</span>
-                  </div>
-                  <button className="border border-border rounded-full px-4 py-1.5 text-xs">
-                    Book Now
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
