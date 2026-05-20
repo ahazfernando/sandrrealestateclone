@@ -88,7 +88,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
           priority
         />
         <div aria-hidden className="absolute inset-0 bg-black/55" />
-        <HeroNavBar activeLabel="Residential" />
+        <HeroNavBar activeLabel="Residential" solid />
 
         <div className="absolute inset-x-0 bottom-0 z-10 mx-auto max-w-[1400px] px-4 pb-8 sm:px-8 lg:px-10 lg:pb-10">
           <PropertyBreadcrumb property={property} />

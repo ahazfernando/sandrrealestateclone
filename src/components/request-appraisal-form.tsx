@@ -28,7 +28,15 @@ export function RequestAppraisalForm() {
             className="h-12 w-auto object-contain sm:h-14"
           />
 
-          <p className="mt-8 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
+          <p className="mt-8 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
+            Discover Your Home&apos;s Worth
+          </p>
+
+          <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
+            Request an Appraisal
+          </h2>
+
+          <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
             Gain a clear understanding of your property&apos;s true market value with expert
             insights from S&amp;R Estate Agents. Our team combines local knowledge, market data, and
             years of experience to provide a precise and transparent appraisal — helping you make

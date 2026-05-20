@@ -22,8 +22,10 @@ const rightLinks = [
   { label: "About", href: "/about" },
 ] as const;
 
+type ActiveLabel = "Residential" | "Commercial" | "Rental" | "About";
+
 type HeroNavBarProps = {
-  activeLabel?: string;
+  activeLabel?: ActiveLabel;
   className?: string;
   /** Always show the solid dark background (e.g. property detail pages). */
   solid?: boolean;
@@ -106,7 +108,12 @@ export function HeroNavBar({
 
         <div className="hidden items-center gap-4 md:flex lg:gap-5">
           {rightLinks.map((link) => (
-            <NavLink key={link.label} label={link.label} href={link.href} />
+            <NavLink
+              key={link.label}
+              label={link.label}
+              href={link.href}
+              active={activeLabel === link.label}
+            />
           ))}
         </div>
       </div>

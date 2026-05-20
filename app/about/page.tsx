@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { AboutUsHero } from "@/components/about-us-hero";
-import { StickyHeader } from "@/components/sticky-header";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -12,7 +11,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
-      <StickyHeader activeHref="/about" />
       <AboutUsHero />
     </main>
   );

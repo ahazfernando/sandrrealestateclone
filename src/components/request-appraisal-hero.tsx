@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import heroBackground from "@/assets/commercialpage/InquiriesImageD1.jpeg";
-import { SiteHeaderBar } from "@/components/site-header-bar";
+import { HeroNavBar } from "@/components/hero-nav-bar";
 
 export function RequestAppraisalHero() {
   return (
@@ -20,9 +20,7 @@ export function RequestAppraisalHero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-black/10"
       />
 
-      <div className="absolute inset-x-0 top-0 z-20 px-3 pt-4 sm:px-4 md:px-5">
-        <SiteHeaderBar activeHref="/request-appraisal" />
-      </div>
+      <HeroNavBar activeLabel="Residential" solid />
 
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-5 pb-10 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14">
         <p className="text-xs font-medium uppercase tracking-[0.28em] text-white/75">

@@ -6,7 +6,7 @@ import agent1 from "@/assets/agent-1.jpg";
 import agentMain from "@/assets/agent-main.jpg";
 import easy1 from "@/assets/easy-1.jpg";
 import heroBackground from "@/home/Give_the_image_again_2K_202605182232.jpeg";
-import { SiteHeaderBar } from "@/components/site-header-bar";
+import { HeroNavBar } from "@/components/hero-nav-bar";
 
 const clientAvatars = [agent1, agentMain, easy1];
 
@@ -27,9 +27,7 @@ export function AboutUsHero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/5"
       />
 
-      <div className="absolute inset-x-0 top-0 z-20 px-3 pt-4 sm:px-4 md:px-5">
-        <SiteHeaderBar activeHref="/about" />
-      </div>
+      <HeroNavBar activeLabel="About" />
 
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col justify-end px-5 pb-10 sm:px-8 lg:px-12 lg:pb-14">
         <div className="max-w-4xl">
