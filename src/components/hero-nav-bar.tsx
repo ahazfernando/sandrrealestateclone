@@ -13,7 +13,7 @@ const SCROLL_THRESHOLD = 24;
 
 const leftLinks = [
   { label: "Commercial", href: "/commercial" },
-  { label: "Rental", href: "/#properties" },
+  { label: "Rental", href: "/rental" },
 ] as const;
 
 const rightLinks = [

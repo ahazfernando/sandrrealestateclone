@@ -19,6 +19,8 @@ export type Property = {
   gallery: StaticImageData[];
   title: string;
   price: string;
+  /** Numeric sale price in AUD for filtering and sorting on the For Sale page */
+  priceValue: number;
   location: string;
   address: string;
   beds: number;
@@ -37,6 +39,7 @@ export const properties: Property[] = [
     gallery: [houseModern, houseSunset, projectDusk],
     title: "Modern Luxury House with Pool",
     price: "$2,400",
+    priceValue: 2_850_000,
     location: "42 Beach Rd, Mosman NSW 2088",
     address: "42 BEACH RD, MOSMAN, NSW 2088",
     beds: 3,
@@ -53,6 +56,7 @@ export const properties: Property[] = [
     gallery: [houseArchitectural, houseModern, houseCoastal],
     title: "Modern Luxurious House",
     price: "$2,400",
+    priceValue: 1_950_000,
     location: "18 St Kilda Rd, Melbourne VIC 3004",
     address: "18 ST KILDA RD, MELBOURNE, VIC 3004",
     beds: 3,
@@ -69,6 +73,7 @@ export const properties: Property[] = [
     gallery: [houseCliffside, houseSunrise, houseSunset],
     title: "Luxurious Modern Cliffside House",
     price: "$2,400",
+    priceValue: 4_200_000,
     location: "7 Marine Pde, Byron Bay NSW 2481",
     address: "7 MARINE PDE, BYRON BAY, NSW 2481",
     beds: 4,
@@ -85,6 +90,7 @@ export const properties: Property[] = [
     gallery: [personalResidence1, personalResidence2, personalResidence3, personalResidence4],
     title: "Luxurious House at Sunrise/Sunset",
     price: "$2,400",
+    priceValue: 3_650_000,
     location: "156 Hedges Ave, Mermaid Beach QLD 4218",
     address: "156 HEDGES AVE, MERMAID BEACH, QLD 4218",
     beds: 4,
@@ -101,6 +107,7 @@ export const properties: Property[] = [
     gallery: [projectTropical, houseModern, houseCoastal],
     title: "Modern Luxury House with Pool",
     price: "$2,400",
+    priceValue: 2_100_000,
     location: "22 Marine Pde, Cottesloe WA 6011",
     address: "22 MARINE PDE, COTTESLOE, WA 6011",
     beds: 3,
@@ -117,6 +124,7 @@ export const properties: Property[] = [
     gallery: [houseCoastal, houseArchitectural, houseSunrise],
     title: "Modern Architectural House",
     price: "$2,400",
+    priceValue: 1_680_000,
     location: "89 Kangaroo Point Blvd, Brisbane QLD 4169",
     address: "89 KANGAROO POINT BLVD, BRISBANE, QLD 4169",
     beds: 3,

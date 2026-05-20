@@ -30,8 +30,8 @@ export function CommercialPropertyShowcase() {
             </h2>
 
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:mt-6 sm:text-[15px] sm:leading-7">
-            More than square metres on a lease every brief we take on is shaped around your
-            business goals, tenant mix, and long-term returns. S&amp;R partners with owners and
+              More than square metres on a lease every brief we take on is shaped around your
+              business goals, tenant mix, and long-term returns. S&amp;R partners with owners and
               occupiers to deliver commercial spaces built to perform today and hold value for years
               to come.
             </p>

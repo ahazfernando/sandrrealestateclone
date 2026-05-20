@@ -43,7 +43,7 @@ export function CommercialMetricsSection({
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"
       />
 
-      <div className="relative z-10 flex min-h-[min(85vh,720px)] flex-col justify-between px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="relative z-10 mx-auto flex min-h-[min(85vh,720px)] w-full max-w-7xl flex-col justify-between px-5 py-16 sm:px-8 sm:py-20 lg:px-8 lg:py-24">
         <div className="max-w-3xl">
           <div className="flex items-start gap-4">
             <Image
@@ -64,7 +64,7 @@ export function CommercialMetricsSection({
           </div>
         </div>
 
-        <div className="mt-16 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-3 sm:gap-8 sm:pt-12 lg:gap-12">
+        <div className="mt-16 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-3 sm:gap-6 sm:pt-12 lg:gap-8">
           {metrics.map((metric) => (
             <div key={metric.label}>
               <p className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">

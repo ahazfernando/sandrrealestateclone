@@ -8,7 +8,8 @@ import footerLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 
 const footerLinks = {
   properties: [
-    { name: "For Sale", path: "/#properties" },
+    { name: "For Sale", path: "/for-sale" },
+    { name: "Sell With Us", path: "/sell-with-us" },
     { name: "Commercial", path: "/commercial" },
     { name: "Request an Appraisal", path: "/request-appraisal" },
     { name: "Sold Properties", path: "/#properties" },
@@ -111,7 +112,10 @@ export function SiteFooter() {
               </div>
               <div>
                 <p className="text-sm text-background/50">Call Us</p>
-                <a href="tel:+61395559991" className="text-sm transition-colors hover:text-background/90">
+                <a
+                  href="tel:+61395559991"
+                  className="text-sm transition-colors hover:text-background/90"
+                >
                   03 9555 9991
                 </a>
               </div>

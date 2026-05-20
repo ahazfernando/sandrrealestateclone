@@ -17,7 +17,10 @@ export function RequestAppraisalForm() {
   };
 
   return (
-    <section id="appraisal-form" className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section
+      id="appraisal-form"
+      className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:py-24"
+    >
       <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-20 xl:gap-28">
         <div className="lg:pt-4">
           <Image

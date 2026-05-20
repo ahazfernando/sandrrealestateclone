@@ -62,10 +62,7 @@ function StarRating({ className }: { className?: string }) {
   return (
     <div className={cn("flex gap-0.5", className)} aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, index) => (
-        <Star
-          key={index}
-          className="h-3.5 w-3.5 fill-amber-500 text-amber-500 sm:h-4 sm:w-4"
-        />
+        <Star key={index} className="h-3.5 w-3.5 fill-amber-500 text-amber-500 sm:h-4 sm:w-4" />
       ))}
     </div>
   );
