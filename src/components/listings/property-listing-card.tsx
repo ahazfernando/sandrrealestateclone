@@ -2,14 +2,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bath, Bed, Maximize } from "lucide-react";
 
-import { formatSalePrice } from "@/lib/listing-filters";
+import { formatRentPrice, formatSalePrice, type ListingVariant } from "@/lib/listing-filters";
 import type { Property } from "@/lib/properties";
 
 interface PropertyListingCardProps {
   property: Property;
+  variant?: ListingVariant;
 }
 
-export function PropertyListingCard({ property }: PropertyListingCardProps) {
+export function PropertyListingCard({
+  property,
+  variant = "residential",
+}: PropertyListingCardProps) {
+  const displayPrice =
+    variant === "rental"
+      ? formatRentPrice(property.priceValue)
+      : formatSalePrice(property.priceValue);
   return (
     <Link
       href={`/properties/${property.id}`}
@@ -29,27 +37,34 @@ export function PropertyListingCard({ property }: PropertyListingCardProps) {
       </div>
 
       <div className="p-5">
-        <p className="text-lg font-semibold text-foreground">
-          {formatSalePrice(property.priceValue)}
-        </p>
+        <p className="text-lg font-semibold text-foreground">{displayPrice}</p>
         <h3 className="mt-1 font-medium text-foreground transition-colors group-hover:text-primary">
           {property.title}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">{property.location}</p>
 
         <div className="mt-4 flex items-center gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1">
-            <Bed className="h-3.5 w-3.5" />
-            {property.beds} beds
-          </span>
-          <span className="flex items-center gap-1">
-            <Bath className="h-3.5 w-3.5" />
-            {property.baths} baths
-          </span>
-          <span className="flex items-center gap-1">
-            <Maximize className="h-3.5 w-3.5" />
-            {property.sqm} m²
-          </span>
+          {variant === "commercial" ? (
+            <span className="flex items-center gap-1">
+              <Maximize className="h-3.5 w-3.5" />
+              {property.sqm.toLocaleString("en-AU")} m²
+            </span>
+          ) : (
+            <>
+              <span className="flex items-center gap-1">
+                <Bed className="h-3.5 w-3.5" />
+                {property.beds} beds
+              </span>
+              <span className="flex items-center gap-1">
+                <Bath className="h-3.5 w-3.5" />
+                {property.baths} baths
+              </span>
+              <span className="flex items-center gap-1">
+                <Maximize className="h-3.5 w-3.5" />
+                {property.sqm} m²
+              </span>
+            </>
+          )}
         </div>
       </div>
     </Link>

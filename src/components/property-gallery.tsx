@@ -29,7 +29,7 @@ export function PropertyGallery({ property, className }: PropertyGalleryProps) {
     >
       <Image
         src={images[index]}
-        alt={`${property.title} — photo ${index + 1}`}
+        alt={`${property.title} photo ${index + 1}`}
         fill
         className="object-cover"
         sizes="(max-width: 1024px) 100vw, 62vw"

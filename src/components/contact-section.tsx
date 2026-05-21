@@ -54,7 +54,7 @@ export function ContactSection() {
             The Perfect Home.
           </h2>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
-            Speak to our team about buying, selling, or renting — we&apos;re here to guide you
+            Speak to our team about buying, selling, or renting. We&apos;re here to guide you
             through every step of your property journey.
           </p>
 

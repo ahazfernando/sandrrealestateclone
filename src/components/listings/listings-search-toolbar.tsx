@@ -90,7 +90,11 @@ export function ListingsSearchToolbar({
     <div className={cn("flex flex-col gap-4", showSearchRow ? "mb-8" : "mb-6")}>
       {showSearchRow && (
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <ListingsSearchField searchQuery={searchQuery} setSearchQuery={setSearchQuery} className="w-full sm:w-80" />
+          <ListingsSearchField
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            className="w-full sm:w-80"
+          />
           <p className="shrink-0 text-sm text-muted-foreground">
             Showing <span className="font-medium text-foreground">{totalProducts}</span> properties
           </p>

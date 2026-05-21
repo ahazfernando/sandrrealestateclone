@@ -9,7 +9,7 @@ import listingThree from "@/personalresidence/b829dd6dd3c7ae7d88236bf28ac2e14b.w
 const listings = [
   {
     image: listingOne,
-    title: "Collins Street Tower — Level 24",
+    title: "Collins Street Tower, Level 24",
     location: "Melbourne CBD, VIC",
     type: "Office",
     size: "1,240 sqm",
@@ -23,7 +23,7 @@ const listings = [
   },
   {
     image: listingThree,
-    title: "Industrial Park — Stage 2",
+    title: "Industrial Park, Stage 2",
     location: "Dandenong South, VIC",
     type: "Industrial",
     size: "4,500 sqm",
@@ -44,7 +44,7 @@ export function CommercialListingsSection() {
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
               Explore premium office, retail, and industrial opportunities across Melbourne and
-              beyond — curated for investors and occupiers ready to move.
+              beyond, curated for investors and occupiers ready to move.
             </p>
           </div>
           <Link

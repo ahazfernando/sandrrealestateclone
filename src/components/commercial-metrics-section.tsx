@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 
+import { CountUp } from "@/components/count-up";
 import navLogo from "@/logo/S&REstateAgentsLogoD1Z1.png";
 import skylineBg from "@/home/Give_the_image_again_2K_202605182232.jpeg";
 
@@ -67,9 +68,10 @@ export function CommercialMetricsSection({
         <div className="mt-16 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-3 sm:gap-6 sm:pt-12 lg:gap-8">
           {metrics.map((metric) => (
             <div key={metric.label}>
-              <p className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-                {metric.value}
-              </p>
+              <CountUp
+                value={metric.value}
+                className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]"
+              />
               <p className="mt-3 max-w-[14rem] text-[10px] font-medium uppercase leading-relaxed tracking-[0.22em] text-white/80 sm:text-[11px]">
                 {metric.label}
               </p>

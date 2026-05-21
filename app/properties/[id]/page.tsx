@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PropertyMasterview } from "@/components/property-masterview";
-import { getPropertyById, properties } from "@/lib/properties";
+import { getAllListingProperties, getPropertyById } from "@/lib/get-property";
 
 type PageProps = {
   params: Promise<{ id: string }>;
 };
 
 export function generateStaticParams() {
-  return properties.map((p) => ({ id: p.id }));
+  return getAllListingProperties().map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

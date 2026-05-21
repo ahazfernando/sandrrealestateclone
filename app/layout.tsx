@@ -19,15 +19,15 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "S & R Estate Agents — Discover Your Ideal Property",
-    template: "%s — S & R Estate Agents",
+    default: "S & R Estate Agents | Discover Your Ideal Property",
+    template: "%s | S & R Estate Agents",
   },
   description:
-    "S & R Estate Agents — luxury real estate brokerage. Discover exceptional properties and trusted agents across Australia.",
+    "S & R Estate Agents, a luxury real estate brokerage. Discover exceptional properties and trusted agents across Australia.",
   openGraph: {
-    title: "S & R Estate Agents — Discover Your Ideal Property",
+    title: "S & R Estate Agents | Discover Your Ideal Property",
     description:
-      "S & R Estate Agents — luxury real estate brokerage. Discover exceptional properties and trusted agents across Australia.",
+      "S & R Estate Agents, a luxury real estate brokerage. Discover exceptional properties and trusted agents across Australia.",
     type: "website",
   },
 };

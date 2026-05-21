@@ -6,7 +6,10 @@ import teamImage from "@/personalresidence/OurRealtorsImage.jpeg";
 
 export function RentalCtaSection() {
   return (
-    <section className="bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-8 lg:py-28">
+    <section
+      id="faq"
+      className="scroll-mt-28 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-8 lg:py-28"
+    >
       <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-sm border border-border bg-card lg:grid-cols-2 lg:gap-0">
         <div className="relative aspect-[4/3] min-h-[280px] lg:aspect-auto lg:min-h-[420px]">
           <Image

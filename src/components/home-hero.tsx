@@ -14,22 +14,23 @@ const locations = [
 
 export function HomeHero() {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden">
-      <Image
-        src={heroBackground}
-        alt="Luxury waterfront estate at dusk"
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
-
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/50" />
+    <section className="relative min-h-screen w-full">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Image
+          src={heroBackground}
+          alt="Luxury waterfront estate at dusk"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div aria-hidden className="absolute inset-0 bg-black/50" />
+      </div>
 
       <HeroNavBar activeLabel="Residential" />
 
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-5 text-center">
-        <div className="flex flex-col items-center">
+      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 text-center">
+        <div className="pointer-events-auto flex flex-col items-center">
           <Image
             src={heroLogo}
             alt="S&R Estate Agents"

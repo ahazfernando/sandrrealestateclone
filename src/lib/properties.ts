@@ -23,6 +23,10 @@ export type Property = {
   priceValue: number;
   location: string;
   address: string;
+  /** Australian state or territory code, e.g. VIC, NSW */
+  state: string;
+  /** City or suburb slug for location filters */
+  city: string;
   beds: number;
   baths: number;
   parking: number;
@@ -42,6 +46,8 @@ export const properties: Property[] = [
     priceValue: 2_850_000,
     location: "42 Beach Rd, Mosman NSW 2088",
     address: "42 BEACH RD, MOSMAN, NSW 2088",
+    state: "NSW",
+    city: "mosman",
     beds: 3,
     baths: 2,
     parking: 2,
@@ -59,6 +65,8 @@ export const properties: Property[] = [
     priceValue: 1_950_000,
     location: "18 St Kilda Rd, Melbourne VIC 3004",
     address: "18 ST KILDA RD, MELBOURNE, VIC 3004",
+    state: "VIC",
+    city: "melbourne",
     beds: 3,
     baths: 2,
     parking: 1,
@@ -76,6 +84,8 @@ export const properties: Property[] = [
     priceValue: 4_200_000,
     location: "7 Marine Pde, Byron Bay NSW 2481",
     address: "7 MARINE PDE, BYRON BAY, NSW 2481",
+    state: "NSW",
+    city: "byron-bay",
     beds: 4,
     baths: 3,
     parking: 2,
@@ -93,6 +103,8 @@ export const properties: Property[] = [
     priceValue: 3_650_000,
     location: "156 Hedges Ave, Mermaid Beach QLD 4218",
     address: "156 HEDGES AVE, MERMAID BEACH, QLD 4218",
+    state: "QLD",
+    city: "mermaid-beach",
     beds: 4,
     baths: 2,
     parking: 2,
@@ -110,6 +122,8 @@ export const properties: Property[] = [
     priceValue: 2_100_000,
     location: "22 Marine Pde, Cottesloe WA 6011",
     address: "22 MARINE PDE, COTTESLOE, WA 6011",
+    state: "WA",
+    city: "cottesloe",
     beds: 3,
     baths: 2,
     parking: 2,
@@ -127,6 +141,8 @@ export const properties: Property[] = [
     priceValue: 1_680_000,
     location: "89 Kangaroo Point Blvd, Brisbane QLD 4169",
     address: "89 KANGAROO POINT BLVD, BRISBANE, QLD 4169",
+    state: "QLD",
+    city: "brisbane",
     beds: 3,
     baths: 2,
     parking: 2,

@@ -27,9 +27,9 @@ const reviews: Review[] = [
     image: reviewImageOne,
     imageAlt: "Family home interior",
     quote:
-      "S&R made selling our family home feel effortless. Their appraisal was spot-on, and we achieved a result well above what we expected — all within three weeks on market.",
+      "S&R made selling our family home feel effortless. Their appraisal was spot-on, and we achieved a result well above what we expected, all within three weeks on market.",
     detail:
-      "Every step was handled with care — from staging advice through to negotiation — so we could focus on our move without second-guessing the process.",
+      "Every step was handled with care, from staging advice through to negotiation, so we could focus on our move without second-guessing the process.",
     purchase: "Family Home",
     name: "Sarah Thompson",
     timeAgo: "3 months ago",
@@ -40,7 +40,7 @@ const reviews: Review[] = [
     quote:
       "From the first consultation to settlement, the team was transparent, responsive, and genuinely invested in our outcome. We would not hesitate to recommend them.",
     detail:
-      "Their market knowledge helped us secure a strong rental yield and a tenant within the first fortnight — exactly the outcome we were hoping for.",
+      "Their market knowledge helped us secure a strong rental yield and a tenant within the first fortnight, exactly the outcome we were hoping for.",
     purchase: "Investment Property",
     name: "James Mitchell",
     timeAgo: "5 months ago",
@@ -152,7 +152,7 @@ export function ClientReviewsSection() {
           </h2>
           <p className="mx-auto mt-3 text-sm leading-relaxed text-muted-foreground md:mx-0 sm:text-[15px] sm:leading-7">
             Real stories from homeowners who trusted S&amp;R Estate Agents for appraisals, sales,
-            and their next move — delivered with clarity, care, and results that speak for
+            and their next move, delivered with clarity, care, and results that speak for
             themselves.
           </p>
         </div>

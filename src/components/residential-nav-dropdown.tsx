@@ -91,7 +91,7 @@ export function ResidentialNavDropdown({ active, className }: ResidentialNavDrop
 
       {open && (
         <div
-          className="absolute left-1/2 top-full z-[60] min-w-[15.5rem] -translate-x-1/2 pt-3"
+          className="absolute left-1/2 top-full z-[110] min-w-[15.5rem] -translate-x-1/2 pt-2"
           onMouseEnter={handleOpen}
           onMouseLeave={scheduleClose}
         >

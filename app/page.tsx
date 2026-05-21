@@ -280,7 +280,7 @@ function Brokerage() {
                 Connecting Luxury Properties with Discerning Buyers Worldwide
               </h3>
               <p className="text-sm text-muted-foreground mb-6">
-                At our core, we're more than just a real estate brokerage — we're a trusted partner
+                At our core, we're more than just a real estate brokerage, we're a trusted partner
                 in helping you find your ideal property, whether it's a luxury home, an investment
                 opportunity, or your next chapter.
               </p>

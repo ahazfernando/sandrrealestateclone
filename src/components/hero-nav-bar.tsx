@@ -5,22 +5,16 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 
-import navLogo from "@/logo/S&REstateAgentsLogoD1Z1.png";
+import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
+import { AboutNavDropdown } from "@/components/about-nav-dropdown";
+import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
+import { RentalNavDropdown } from "@/components/rental-nav-dropdown";
 import { ResidentialNavDropdown } from "@/components/residential-nav-dropdown";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 24;
 
-const leftLinks = [
-  { label: "Commercial", href: "/commercial" },
-  { label: "Rental", href: "/rental" },
-] as const;
-
-const rightLinks = [
-  { label: "Articles", href: "/#blogs" },
-  { label: "Projects", href: "/#properties" },
-  { label: "About", href: "/about" },
-] as const;
+const rightLinks = [{ label: "Articles", href: "/#blogs" }] as const;
 
 type ActiveLabel = "Residential" | "Commercial" | "Rental" | "About";
 
@@ -73,65 +67,52 @@ export function HeroNavBar({
   return (
     <nav
       className={cn(
-        "fixed inset-x-0 top-0 z-50 flex w-full items-center justify-center px-5 py-5 transition-all duration-300 sm:px-8 lg:px-12 lg:py-6",
+        "fixed inset-x-0 top-0 z-[100] flex w-full items-center justify-between gap-4 px-5 py-4 transition-all duration-300 sm:px-8 lg:px-12 lg:py-5",
         showSolid ? "bg-black/90 shadow-md backdrop-blur-md" : "bg-transparent",
         className,
       )}
     >
-      <div className="flex items-center gap-4 sm:gap-5 md:gap-6 lg:gap-7">
+      <Link
+        href="/"
+        className="relative shrink-0 transition opacity-90 hover:opacity-100"
+        aria-label="S&R Estate Agents home"
+      >
+        <Image
+          src={navLogo}
+          alt="S&R Estate Agents"
+          width={160}
+          height={48}
+          className="h-8 w-auto object-contain object-left sm:h-9 md:h-10"
+          priority
+        />
+      </Link>
+
+      <div className="ml-auto flex items-center gap-5 sm:gap-6 lg:gap-8">
         <div className="hidden items-center gap-4 md:flex lg:gap-5">
           <ResidentialNavDropdown active={activeLabel === "Residential"} />
-          {leftLinks.map((link) => (
-            <NavLink
-              key={link.label}
-              label={link.label}
-              href={link.href}
-              active={activeLabel === link.label}
-            />
-          ))}
-        </div>
-
-        <Link
-          href="/"
-          className="relative shrink-0 transition opacity-90 hover:opacity-100"
-          aria-label="S&R Estate Agents home"
-        >
-          <Image
-            src={navLogo}
-            alt="S&R Estate Agents"
-            width={48}
-            height={48}
-            className="h-9 w-9 object-contain sm:h-10 sm:w-10 md:h-11 md:w-11"
-            priority
-          />
-        </Link>
-
-        <div className="hidden items-center gap-4 md:flex lg:gap-5">
+          <CommercialNavDropdown active={activeLabel === "Commercial"} />
+          <RentalNavDropdown active={activeLabel === "Rental"} />
           {rightLinks.map((link) => (
-            <NavLink
-              key={link.label}
-              label={link.label}
-              href={link.href}
-              active={activeLabel === link.label}
-            />
+            <NavLink key={link.label} label={link.label} href={link.href} />
           ))}
+          <AboutNavDropdown active={activeLabel === "About"} />
         </div>
-      </div>
 
-      <div className="absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-3 sm:right-8 sm:gap-4 lg:right-12">
-        <a
-          href="tel:+61395559991"
-          aria-label="Call us"
-          className="text-white/90 transition hover:text-white"
-        >
-          <Phone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
-        </a>
-        <Link
-          href="/about"
-          className="whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/20 sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
-        >
-          Book a Consultation
-        </Link>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <a
+            href="tel:+61395559991"
+            aria-label="Call us"
+            className="text-white/90 transition hover:text-white"
+          >
+            <Phone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
+          </a>
+          <Link
+            href="/about"
+            className="whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/20 sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
+          >
+            Book a Consultation
+          </Link>
+        </div>
       </div>
     </nav>
   );

@@ -19,7 +19,7 @@ const services = [
     category: "Curated listings",
     title: "Find homes that fit your life",
     description:
-      "Browse residences in prime neighborhoods — from starter homes to luxury estates tailored to how you live.",
+      "Browse residences in prime neighborhoods from starter homes to luxury estates tailored to how you live.",
   },
   {
     image: agedResidents,

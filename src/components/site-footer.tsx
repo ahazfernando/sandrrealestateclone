@@ -11,15 +11,16 @@ const footerLinks = {
     { name: "For Sale", path: "/for-sale" },
     { name: "Sell With Us", path: "/sell-with-us" },
     { name: "Commercial", path: "/commercial" },
+    { name: "Rental", path: "/rental" },
     { name: "Request an Appraisal", path: "/request-appraisal" },
-    { name: "Sold Properties", path: "/#properties" },
-    { name: "Off Market", path: "/#properties" },
+    { name: "Sold Properties", path: "/sold" },
+    { name: "Off Market", path: "/off-market" },
   ],
   company: [
     { name: "About Us", path: "/about" },
-    { name: "Our Agents", path: "/#contact" },
-    { name: "Why Choose Us", path: "/#about" },
-    { name: "Articles", path: "/#blogs" },
+    { name: "Our Team", path: "/about/team" },
+    { name: "Our Services", path: "/about/services" },
+    { name: "Articles", path: "/articles" },
     { name: "Contact", path: "/#contact" },
   ],
   support: [
@@ -54,7 +55,7 @@ export function SiteFooter() {
             </Link>
             <p className="mb-6 max-w-sm leading-relaxed text-background/70">
               Discover exceptional residential and commercial properties across Melbourne and
-              Victoria — guided by local expertise, transparent advice, and service you can trust.
+              Victoria, guided by local expertise, transparent advice, and service you can trust.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map(({ icon: Icon, href, label }) => (

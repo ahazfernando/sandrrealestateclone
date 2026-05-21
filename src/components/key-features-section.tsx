@@ -5,7 +5,7 @@ const features = [
     icon: Clock,
     title: "Available 24/7",
     description:
-      "Get answers and support whenever you need them — from first inquiry to closing day.",
+      "Get answers and support whenever you need them, from first inquiry to closing day.",
   },
   {
     icon: Building2,

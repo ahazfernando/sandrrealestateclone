@@ -72,7 +72,7 @@ export function CommercialHero() {
           </div>
         </div>
 
-        {/* Glass inquiry card — bottom-left */}
+        {/* Glass inquiry card bottom-left */}
         <div className="mt-auto pb-6 sm:pb-8 lg:pb-12">
           <div className="flex max-w-[min(100%,20rem)] items-center gap-3 rounded-2xl border border-white/60 bg-white/55 p-3 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-xl sm:max-w-xs sm:gap-4 sm:p-4">
             <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg sm:h-16 sm:w-14">

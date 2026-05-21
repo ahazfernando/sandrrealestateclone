@@ -77,7 +77,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
 
   return (
     <div className="min-h-screen w-full bg-white">
-      {/* Hero backdrop — visible behind overlapping content */}
+      {/* Hero backdrop visible behind overlapping content */}
       <div className="relative h-[min(38vh,360px)] w-full sm:h-[400px] lg:h-[460px]">
         <Image
           src={propertyHeroBackdrop}
@@ -107,7 +107,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                 <div className="relative col-span-1 row-span-2 min-h-[280px] overflow-hidden rounded-xl sm:min-h-[360px] lg:min-h-[440px]">
                   <Image
                     src={galleryImages[0]}
-                    alt={`${property.title} — exterior`}
+                    alt={`${property.title} exterior`}
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 33vw, 280px"
@@ -121,7 +121,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                   >
                     <Image
                       src={img}
-                      alt={`${property.title} — photo ${i + 2}`}
+                      alt={`${property.title} photo ${i + 2}`}
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 33vw, 200px"

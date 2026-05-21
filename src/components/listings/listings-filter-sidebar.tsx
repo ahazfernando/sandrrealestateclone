@@ -1,10 +1,24 @@
 "use client";
 
 import { ChevronDown, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Checkbox } from "@/components/ui/checkbox";
-import { bedOptions, priceRanges, propertyTypes } from "@/lib/listing-filters";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  ALL_LOCATIONS_VALUE,
+  australianStates,
+  getCitiesForState,
+} from "@/lib/australian-locations";
+import type { ListingFilterConfig } from "@/lib/listing-filters";
+import { residentialFilterConfig } from "@/lib/listing-filters";
 import { cn } from "@/lib/utils";
 
 interface ListingsFilterSidebarProps {
@@ -14,9 +28,14 @@ interface ListingsFilterSidebarProps {
   setSelectedBeds: (beds: number[]) => void;
   selectedPriceRange: number | null;
   setSelectedPriceRange: (range: number | null) => void;
+  selectedState: string;
+  setSelectedState: (state: string) => void;
+  selectedCity: string;
+  setSelectedCity: (city: string) => void;
   onClearAll: () => void;
   activeFiltersCount: number;
   hideTitle?: boolean;
+  filterConfig?: ListingFilterConfig;
 }
 
 interface FilterSectionProps {
@@ -64,10 +83,29 @@ export function ListingsFilterSidebar({
   setSelectedBeds,
   selectedPriceRange,
   setSelectedPriceRange,
+  selectedState,
+  setSelectedState,
+  selectedCity,
+  setSelectedCity,
   onClearAll,
   activeFiltersCount,
   hideTitle = false,
+  filterConfig = residentialFilterConfig,
 }: ListingsFilterSidebarProps) {
+  const {
+    propertyTypes,
+    priceRanges,
+    bedOptions,
+    showBedrooms = true,
+    priceSectionTitle = "Price",
+  } = filterConfig;
+
+  const cityOptions = useMemo(() => getCitiesForState(selectedState), [selectedState]);
+
+  const handleStateChange = (value: string) => {
+    setSelectedState(value);
+    setSelectedCity(ALL_LOCATIONS_VALUE);
+  };
   const toggleType = (type: string) => {
     if (selectedTypes.includes(type)) {
       setSelectedTypes(selectedTypes.filter((t) => t !== type));
@@ -103,6 +141,59 @@ export function ListingsFilterSidebar({
           </div>
         )}
 
+        <FilterSection title="Location">
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="filter-state" className="text-xs text-muted-foreground">
+                State
+              </Label>
+              <Select value={selectedState} onValueChange={handleStateChange}>
+                <SelectTrigger id="filter-state" className="h-10 w-full rounded-lg bg-background">
+                  <SelectValue placeholder="All states" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_LOCATIONS_VALUE}>All states</SelectItem>
+                  {australianStates.map((state) => (
+                    <SelectItem key={state.code} value={state.code}>
+                      {state.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="filter-city" className="text-xs text-muted-foreground">
+                City
+              </Label>
+              <Select
+                value={selectedCity}
+                onValueChange={setSelectedCity}
+                disabled={selectedState === ALL_LOCATIONS_VALUE}
+              >
+                <SelectTrigger
+                  id="filter-city"
+                  className="h-10 w-full rounded-lg bg-background disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <SelectValue
+                    placeholder={
+                      selectedState === ALL_LOCATIONS_VALUE ? "Select a state first" : "All cities"
+                    }
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_LOCATIONS_VALUE}>All cities</SelectItem>
+                  {cityOptions.map((city) => (
+                    <SelectItem key={city.value} value={city.value}>
+                      {city.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </FilterSection>
+
         <FilterSection title="Property Type">
           <div className="space-y-3">
             {propertyTypes.map((type) => (
@@ -119,23 +210,25 @@ export function ListingsFilterSidebar({
           </div>
         </FilterSection>
 
-        <FilterSection title="Bedrooms">
-          <div className="space-y-3">
-            {bedOptions.map((beds) => (
-              <label key={beds} className="group flex cursor-pointer items-center gap-3">
-                <Checkbox
-                  checked={selectedBeds.includes(beds)}
-                  onCheckedChange={() => toggleBeds(beds)}
-                />
-                <span className="text-sm text-muted-foreground transition-colors group-hover:text-foreground">
-                  {beds}+ beds
-                </span>
-              </label>
-            ))}
-          </div>
-        </FilterSection>
+        {showBedrooms && bedOptions && (
+          <FilterSection title="Bedrooms">
+            <div className="space-y-3">
+              {bedOptions.map((beds) => (
+                <label key={beds} className="group flex cursor-pointer items-center gap-3">
+                  <Checkbox
+                    checked={selectedBeds.includes(beds)}
+                    onCheckedChange={() => toggleBeds(beds)}
+                  />
+                  <span className="text-sm text-muted-foreground transition-colors group-hover:text-foreground">
+                    {beds}+ beds
+                  </span>
+                </label>
+              ))}
+            </div>
+          </FilterSection>
+        )}
 
-        <FilterSection title="Price">
+        <FilterSection title={priceSectionTitle}>
           <div className="space-y-2">
             {priceRanges.map((range, idx) => (
               <button
