@@ -16,7 +16,7 @@ export default function RentalRequestAppraisalPage() {
       <RequestAppraisalHero
         activeLabel="Rental"
         eyebrow="Rental Valuation"
-        title="Know Exactly What Your Property Can Earn"
+        title="Know Exactly What Your|Property Can Earn"
         description="Get an accurate rental appraisal backed by comparable leases and current demand in your suburb."
       />
       <InquiryFormSection

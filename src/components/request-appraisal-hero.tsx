@@ -15,46 +15,51 @@ type RequestAppraisalHeroProps = {
 export function RequestAppraisalHero({
   activeLabel = "Residential",
   eyebrow = "Free Property Appraisal",
-  title = "Discover What Your Home Is Really Worth",
+  title = "Discover What Your Home|Is Really Worth",
   description = "Get a clear, no-obligation market appraisal backed by local sales data and trusted advisors who know Melbourne inside out.",
 }: RequestAppraisalHeroProps) {
   return (
-    <section className="relative min-h-[min(56vh,500px)] w-full overflow-hidden sm:min-h-[min(62vh,560px)] lg:min-h-[min(68vh,620px)]">
-      <Image
-        src={appraisalsHeroImage}
-        alt="Luxury home at twilight"
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
-
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-black/45" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/20"
-      />
-
+    <section className="relative w-full bg-white">
       <HeroNavBar activeLabel={activeLabel} solid />
 
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.32em] text-white/80 sm:text-[11px]">
+      <div className="relative min-h-screen">
+        {/* Typography sits behind the property image */}
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[min(100%,92rem)] flex-col items-center px-4 pb-0 pt-28 text-center sm:px-6 sm:pt-32 lg:px-8">
+          <p className="text-[10px] font-medium uppercase tracking-[0.34em] text-muted-foreground sm:text-[11px]">
             {eyebrow}
           </p>
           <h1
             className={cn(
-              "font-display mt-4 text-[2rem] font-bold leading-[1.12] tracking-tight text-white",
-              "sm:mt-5 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]",
+              "font-display mt-5 w-full max-w-none px-1 text-[clamp(2.25rem,6.8vw,5.5rem)] font-bold leading-[0.95] tracking-tight text-foreground/90",
+              "sm:mt-6 sm:leading-[0.93] lg:text-[clamp(2.5rem,5.8vw,5.25rem)]",
             )}
           >
-            {title}
+            {title.includes("|")
+              ? title.split("|").map((line, index) => (
+                  <span key={index} className="block">
+                    {line.trim()}
+                  </span>
+                ))
+              : title}
           </h1>
           {description ? (
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-[15px] sm:leading-7">
+            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-7 sm:text-[15px] sm:leading-7">
               {description}
             </p>
           ) : null}
+        </div>
+
+        {/* Full image — no top crop; pulled up to meet the headline */}
+        <div className="relative z-20 -mt-[14vh] w-full sm:-mt-[18vh] md:-mt-[20vh] lg:-mt-[22vh] xl:-mt-[24vh]">
+          <Image
+            src={appraisalsHeroImage}
+            alt="Luxury home at twilight"
+            width={1920}
+            height={1080}
+            priority
+            className="block h-auto w-full"
+            sizes="100vw"
+          />
         </div>
       </div>
     </section>

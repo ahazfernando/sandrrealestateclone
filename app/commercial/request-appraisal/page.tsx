@@ -16,12 +16,13 @@ export default function CommercialRequestAppraisalPage() {
       <RequestAppraisalHero
         activeLabel="Commercial"
         eyebrow="Commercial Valuation"
-        title="Unlock Your Asset's True Market Value"
+        title="Unlock Your Asset's|True Market Value"
         description="Understand your asset's true position with an evidence-based commercial appraisal from our experienced advisory team."
       />
       <InquiryFormSection
         eyebrow="Free Commercial Appraisal"
         title="Know What Your Asset Is Worth"
+        showTitleArrow
         description="Receive a clear, no-obligation valuation grounded in comparable transactions, current tenancy, and market demand in your precinct."
         messagePlaceholder="Tell us about your commercial property and objectives"
         submitLabel="Request Appraisal"

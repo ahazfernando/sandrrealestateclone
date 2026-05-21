@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import logo from "@/logo/S&REstateAgentsLogoD1Z1.png";
 
@@ -16,6 +16,7 @@ type InquiryFormSectionProps = {
   description: string;
   messagePlaceholder: string;
   submitLabel: string;
+  showTitleArrow?: boolean;
 };
 
 export function InquiryFormSection({
@@ -25,6 +26,7 @@ export function InquiryFormSection({
   description,
   messagePlaceholder,
   submitLabel,
+  showTitleArrow = false,
 }: InquiryFormSectionProps) {
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -46,8 +48,15 @@ export function InquiryFormSection({
           <p className="mt-8 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
             {eyebrow}
           </p>
-          <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem]">
-            {title}
+          <h2 className="mt-4 flex flex-wrap items-center gap-2 font-display text-4xl font-bold leading-tight tracking-tight text-foreground sm:gap-3 sm:text-5xl lg:text-[3.25rem]">
+            <span>{title}</span>
+            {showTitleArrow ? (
+              <ArrowUpRight
+                className="h-8 w-8 shrink-0 sm:h-9 sm:w-9 lg:h-10 lg:w-10"
+                strokeWidth={1.75}
+                aria-hidden
+              />
+            ) : null}
           </h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
             {description}

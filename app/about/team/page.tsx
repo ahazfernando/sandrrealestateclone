@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { AgentsSection } from "@/components/agents-section";
-import { TeamAccordionSection } from "@/components/team-accordion-section";
 import { PageFooterStack } from "@/components/page-footer-stack";
 import { SubPageHero } from "@/components/sub-page-hero";
 import heroImage from "@/estateagents/RealEstateAgent04.jpg";
@@ -22,8 +21,7 @@ export default function TeamPage() {
         description="Multidisciplinary experts united by a commitment to exceptional outcomes for buyers, sellers, landlords, and tenants."
         image={heroImage}
       />
-      <TeamAccordionSection />
-      <AgentsSection className="mt-0 border-t border-border bg-muted/20 py-16 sm:py-20 lg:py-24" />
+      <AgentsSection className="mt-0 border-t border-border bg-white py-16 sm:py-20 lg:py-24" />
       <PageFooterStack metricsAlt="S&R Estate Agents team" />
     </main>
   );
