@@ -3,20 +3,24 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { navActiveDotClass, navTriggerClass } from "@/lib/nav-link-styles";
+import type { NavTheme } from "@/lib/nav-link-styles";
 import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
 
 const CLOSE_DELAY_MS = 220;
 
-const navLinkClass =
-  "group relative whitespace-nowrap text-xs font-medium uppercase tracking-[0.16em] text-white/90 transition hover:text-white sm:text-sm sm:tracking-[0.18em] md:text-[15px]";
-
 type ResidentialNavDropdownProps = {
   active?: boolean;
   className?: string;
+  theme?: NavTheme;
 };
 
-export function ResidentialNavDropdown({ active, className }: ResidentialNavDropdownProps) {
+export function ResidentialNavDropdown({
+  active,
+  className,
+  theme = "dark",
+}: ResidentialNavDropdownProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -72,7 +76,7 @@ export function ResidentialNavDropdown({ active, className }: ResidentialNavDrop
     >
       <button
         type="button"
-        className={cn(navLinkClass, active && "text-white")}
+        className={navTriggerClass(theme, active)}
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => {
@@ -84,7 +88,10 @@ export function ResidentialNavDropdown({ active, className }: ResidentialNavDrop
         {active && (
           <span
             aria-hidden
-            className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-white"
+            className={cn(
+              "absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full",
+              navActiveDotClass(theme),
+            )}
           />
         )}
       </button>

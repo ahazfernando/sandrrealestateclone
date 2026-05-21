@@ -8,7 +8,6 @@ import { ArrowUpRight, ChevronDown, ChevronUp, Search, Star, User } from "lucide
 import avatar1 from "@/estateagents/RealEstateAgent01.jpg";
 import avatar2 from "@/estateagents/RealEstateAgent02.webp";
 import avatar3 from "@/estateagents/RealEstateAgent03.jpg";
-import heroBg from "@/home/e9267fe5bc428ce9174e12164bd09d25.jpg";
 import villaMelbourne from "@/home/Give_the_image_again_2K_202605182232.jpeg";
 import villaFeatured from "@/personalresidence/c1a558441056f1e149d14fc779e17cc8.jpg";
 import { CountUp } from "@/components/count-up";
@@ -43,23 +42,12 @@ export function AboutUsHero() {
   };
 
   return (
-    <section className="relative w-full px-4 pb-8 pt-24 md:px-8 md:pb-12 md:pt-28">
+    <section className="relative w-full pt-24 md:pt-28">
       <HeroNavBar activeLabel="About" solid />
 
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <Image src={heroBg} alt="" fill className="object-cover" priority sizes="100vw" />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30"
-        />
-      </div>
-
-      {/* Card */}
-      <div className="mx-auto max-w-[1400px] overflow-visible rounded-3xl bg-card shadow-2xl shadow-black/20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.25fr]">
-          {/* LEFT */}
-          <div className="flex flex-col p-6 md:p-10">
+      <div className="grid w-full grid-cols-1 lg:grid-cols-[1fr_1.35fr]">
+        {/* LEFT */}
+        <div className="flex flex-col bg-card p-6 md:p-10 lg:min-h-[min(85vh,720px)]">
             {/* Headline */}
             <div className="mt-2 flex items-start justify-between gap-6 md:mt-0">
               <h1 className="font-display text-5xl leading-[0.95] text-foreground md:text-6xl lg:text-7xl">
@@ -177,10 +165,10 @@ export function AboutUsHero() {
                 </div>
               </div>
             </div>
-          </div>
+        </div>
 
-          {/* RIGHT */}
-          <div className="relative m-2 min-h-[420px] overflow-hidden rounded-2xl sm:min-h-[460px] lg:m-3 lg:min-h-0 lg:h-full">
+        {/* RIGHT */}
+        <div className="relative min-h-[420px] overflow-hidden sm:min-h-[460px] lg:min-h-[min(85vh,720px)]">
             <Image
               src={villaMelbourne}
               alt="Luxury Melbourne residence"
@@ -279,7 +267,6 @@ export function AboutUsHero() {
                 </Link>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </section>

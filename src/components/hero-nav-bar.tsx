@@ -10,6 +10,8 @@ import { AboutNavDropdown } from "@/components/about-nav-dropdown";
 import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
 import { RentalNavDropdown } from "@/components/rental-nav-dropdown";
 import { ResidentialNavDropdown } from "@/components/residential-nav-dropdown";
+import { navActiveDotClass, navTriggerClass } from "@/lib/nav-link-styles";
+import type { NavTheme } from "@/lib/nav-link-styles";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 24;
@@ -25,20 +27,27 @@ type HeroNavBarProps = {
   solid?: boolean;
 };
 
-function NavLink({ label, href, active }: { label: string; href: string; active?: boolean }) {
+function NavLink({
+  label,
+  href,
+  active,
+  theme,
+}: {
+  label: string;
+  href: string;
+  active?: boolean;
+  theme: NavTheme;
+}) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group relative whitespace-nowrap text-xs font-medium uppercase tracking-[0.16em] text-white/90 transition hover:text-white sm:text-sm sm:tracking-[0.18em] md:text-[15px]",
-        active && "text-white",
-      )}
-    >
+    <Link href={href} className={navTriggerClass(theme, active)}>
       {label}
       {active && (
         <span
           aria-hidden
-          className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-white"
+          className={cn(
+            "absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full",
+            navActiveDotClass(theme),
+          )}
         />
       )}
     </Link>
@@ -53,22 +62,21 @@ export function HeroNavBar({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (solid) return;
-
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [solid]);
+  }, []);
 
-  const showSolid = solid || scrolled;
+  const theme: NavTheme = "dark";
+  const showSolidBg = scrolled || solid;
 
   return (
     <nav
       className={cn(
         "fixed inset-x-0 top-0 z-[100] flex w-full items-center justify-between gap-4 px-5 py-4 transition-all duration-300 sm:px-8 lg:px-12 lg:py-5",
-        showSolid ? "bg-black/90 shadow-md backdrop-blur-md" : "bg-transparent",
+        showSolidBg ? "bg-black/90 shadow-md backdrop-blur-md" : "bg-transparent",
         className,
       )}
     >
@@ -89,13 +97,13 @@ export function HeroNavBar({
 
       <div className="ml-auto flex items-center gap-5 sm:gap-6 lg:gap-8">
         <div className="hidden items-center gap-4 md:flex lg:gap-5">
-          <ResidentialNavDropdown active={activeLabel === "Residential"} />
-          <CommercialNavDropdown active={activeLabel === "Commercial"} />
-          <RentalNavDropdown active={activeLabel === "Rental"} />
+          <ResidentialNavDropdown active={activeLabel === "Residential"} theme={theme} />
+          <CommercialNavDropdown active={activeLabel === "Commercial"} theme={theme} />
+          <RentalNavDropdown active={activeLabel === "Rental"} theme={theme} />
           {rightLinks.map((link) => (
-            <NavLink key={link.label} label={link.label} href={link.href} />
+            <NavLink key={link.label} label={link.label} href={link.href} theme={theme} />
           ))}
-          <AboutNavDropdown active={activeLabel === "About"} />
+          <AboutNavDropdown active={activeLabel === "About"} theme={theme} />
         </div>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
