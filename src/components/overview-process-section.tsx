@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 import type { OverviewProcessContent } from "@/lib/overview-process-steps";
 
 type OverviewProcessSectionProps = {
@@ -5,14 +7,19 @@ type OverviewProcessSectionProps = {
 };
 
 export function OverviewProcessSection({ content }: OverviewProcessSectionProps) {
-  const { title, subtitle, steps } = content;
+  const { eyebrow, title, titleLine2, subtitle, steps } = content;
 
   return (
     <section className="border-t border-white/10 bg-black px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <header className="text-center">
+          <p className="mb-4 flex items-center justify-center gap-1.5 text-sm font-medium text-white sm:mb-5">
+            {eyebrow}
+            <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
+          </p>
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.5rem]">
-            {title}
+            <span className="block">{title}</span>
+            {titleLine2 ? <span className="block">{titleLine2}</span> : null}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/70 sm:text-[15px] sm:leading-7">
             {subtitle}

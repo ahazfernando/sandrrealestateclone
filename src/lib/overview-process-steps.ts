@@ -5,69 +5,108 @@ export type OverviewProcessStep = {
 };
 
 export type OverviewProcessContent = {
+  eyebrow: string;
   title: string;
+  titleLine2?: string;
   subtitle: string;
   steps: OverviewProcessStep[];
 };
 
 export const commercialProcessContent: OverviewProcessContent = {
-  title: "Proven process for success",
-  subtitle: "We guide you through every stage of your commercial transaction",
+  eyebrow: "Expert Real Estate",
+  title: "Proven process for",
+  titleLine2: "success with Expert Real Estate",
+  subtitle: "Market insight from brief to settlement across office, retail, and industrial assets",
   steps: [
     {
       number: "01",
-      title: "Consult & brief",
+      title: "Tailored brief",
       description:
-        "Share your asset, timeline, and objectives. We align on whether you are leasing, selling, or acquiring before any market work begins.",
+        "Share your asset, timeline, and goals. We align on leasing, sale, or acquisition before market work starts.",
     },
     {
       number: "02",
       title: "Appraisal & strategy",
       description:
-        "We analyse comparable sales, yields, and tenant demand to shape pricing, campaign timing, and the right approach for your property type.",
+        "Evidence-based valuation from comparables and tenancy data, then pricing and campaign timing for your asset.",
     },
     {
       number: "03",
       title: "Campaign & exposure",
       description:
-        "Targeted marketing, qualified enquiries, and structured inspections — with clear reporting so you stay informed throughout the campaign.",
+        "Targeted marketing and qualified enquiries with clear reporting from launch through to offer.",
     },
     {
       number: "04",
       title: "Negotiate & settle",
       description:
-        "From offer to contract and settlement, we manage negotiations, due diligence, and handover with transparency at every milestone.",
+        "We manage offers, due diligence, and handover with transparent updates through to settlement.",
     },
   ],
 };
 
 export const rentalProcessContent: OverviewProcessContent = {
-  title: "Proven process for success",
-  subtitle: "We help landlords and tenants at every step of the rental journey",
+  eyebrow: "Expert Real Estate",
+  title: "Proven process for",
+  titleLine2: "success with Expert Real Estate",
+  subtitle: "Professional leasing for landlords and tenants across Melbourne and Victoria",
   steps: [
     {
       number: "01",
       title: "Appraisal & advice",
       description:
-        "We assess your property, local rental demand, and achievable rent so expectations are clear before listing or search begins.",
+        "Clear rent expectations from local demand and comparable leases before listing or search begins.",
     },
     {
       number: "02",
-      title: "Marketing & matching",
+      title: "Presentation & marketing",
       description:
-        "Professional presentation, targeted advertising, and enquiry handling to attract quality tenants or the right home for you.",
+        "Professional photos, market-led pricing, and targeted ads to attract quality tenants.",
     },
     {
       number: "03",
       title: "Applications & screening",
       description:
-        "Thorough tenant checks, reference verification, and fair shortlisting so landlords can choose with confidence.",
+        "Thorough checks and fair shortlisting so landlords choose with confidence.",
     },
     {
       number: "04",
       title: "Lease & management",
       description:
-        "Lease preparation, bond registration, routine inspections, and ongoing support — keeping owners informed and tenants cared for.",
+        "Lease setup, inspections, and ongoing management with owners and tenants kept informed.",
+    },
+  ],
+};
+
+export const residentialProcessContent: OverviewProcessContent = {
+  eyebrow: "Expert Real Estate",
+  title: "Proven process for",
+  titleLine2: "success with Expert Real Estate",
+  subtitle: "A clear path from appraisal to settlement, built around your selling goals",
+  steps: [
+    {
+      number: "01",
+      title: "Accurate market appraisal",
+      description:
+        "Data-driven pricing from local sales so your home attracts the right buyers early.",
+    },
+    {
+      number: "02",
+      title: "Premium presentation",
+      description:
+        "Photography, styling, and copy that present your property at its best.",
+    },
+    {
+      number: "03",
+      title: "Targeted marketing",
+      description:
+        "Digital, print, and buyer-network campaigns to maximise qualified enquiry.",
+    },
+    {
+      number: "04",
+      title: "Negotiation & settlement",
+      description:
+        "Clear guidance on offers, contracts, and settlement through to completion.",
     },
   ],
 };

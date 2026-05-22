@@ -12,7 +12,7 @@ type CommercialMetricsSectionProps = {
 
 const metrics = [
   {
-    value: "$6B+",
+    value: "$6B+ AUD",
     label: "Transaction volume since 2017",
   },
   {
@@ -20,7 +20,7 @@ const metrics = [
     label: "Social media followers",
   },
   {
-    value: "$300M+",
+    value: "$300M+ AUD",
     label: "Worth current listing",
   },
 ] as const;
