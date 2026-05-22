@@ -78,7 +78,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
   return (
     <div className="min-h-screen w-full bg-white">
       {/* Hero backdrop visible behind overlapping content */}
-      <div className="relative h-[min(38vh,360px)] w-full sm:h-[400px] lg:h-[460px]">
+      <div id="page-hero" className="relative h-[min(38vh,360px)] w-full sm:h-[400px] lg:h-[460px]">
         <Image
           src={propertyHeroBackdrop}
           alt=""

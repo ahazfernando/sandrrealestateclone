@@ -9,7 +9,7 @@ import { HeroNavBar } from "@/components/hero-nav-bar";
 
 export function ServicesHero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-black">
+    <section id="page-hero" className="relative min-h-screen overflow-hidden bg-black">
       <HeroNavBar activeLabel="About" solid />
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">

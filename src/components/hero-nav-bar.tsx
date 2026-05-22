@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { useNavScrolled, usePastHero } from "@/hooks/use-nav-scrolled";
 import { Menu, Phone, X } from "lucide-react";
 
 import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
@@ -18,8 +20,6 @@ import type { NavTheme } from "@/lib/nav-link-styles";
 import { rentalNavLinks } from "@/lib/rental-nav-links";
 import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
-
-const SCROLL_THRESHOLD = 24;
 
 const rightLinks = [{ label: "Articles", href: "/#blogs" }] as const;
 
@@ -37,6 +37,8 @@ type HeroNavBarProps = {
   className?: string;
   /** Always show the solid dark background (e.g. property detail pages). */
   solid?: boolean;
+  /** When set, also show solid bg once this hero element scrolls out of view. */
+  heroId?: string;
 };
 
 function NavLink({
@@ -70,18 +72,38 @@ export function HeroNavBar({
   activeLabel = "Residential",
   className,
   solid = false,
+  heroId,
 }: HeroNavBarProps) {
-  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const scrolled = useNavScrolled();
+  const pastHero = usePastHero(heroId);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedSection, setExpandedSection] = useState<ActiveLabel | null>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+  const showSolidBg = solid || scrolled || pastHero;
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const applyBackground = () => {
+      const hero = heroId ? document.getElementById(heroId) : null;
+      const heroPast = hero
+        ? hero.getBoundingClientRect().bottom <= 0
+        : false;
+      const isSolid = solid || window.scrollY > 8 || heroPast;
+      nav.style.backgroundColor = isSolid ? "#000000" : "transparent";
+      nav.dataset.scrolled = isSolid ? "true" : "false";
+    };
+
+    applyBackground();
+    window.addEventListener("scroll", applyBackground, { passive: true });
+    window.addEventListener("resize", applyBackground, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", applyBackground);
+      window.removeEventListener("resize", applyBackground);
+    };
+  }, [solid, heroId]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -99,13 +121,15 @@ export function HeroNavBar({
   }, [mobileOpen, activeLabel]);
 
   const theme: NavTheme = "dark";
-  const showSolidBg = scrolled || solid;
 
   return (
     <nav
+      ref={navRef}
+      data-scrolled={showSolidBg ? "true" : "false"}
       className={cn(
-        "fixed inset-x-0 top-0 z-[100] flex w-full items-center justify-between gap-4 px-5 py-4 transition-all duration-300 sm:px-8 lg:px-12 lg:py-5",
-        showSolidBg ? "bg-black/90 shadow-md backdrop-blur-md" : "bg-transparent",
+        "hero-site-nav fixed inset-x-0 top-0 z-[100] flex w-full items-center justify-between gap-4 px-5 py-4 transition-[background-color,box-shadow] duration-300 sm:px-8 lg:px-12 lg:py-5",
+        solid && "hero-site-nav--solid",
+        showSolidBg ? "shadow-md" : "bg-transparent",
         className,
       )}
     >
@@ -196,17 +220,12 @@ export function HeroNavBar({
                     <button
                       type="button"
                       aria-expanded={isOpen}
-                      onClick={() =>
-                        setExpandedSection(isOpen ? null : section.label)
-                      }
+                      onClick={() => setExpandedSection(isOpen ? null : section.label)}
                       className="flex w-full cursor-pointer items-center justify-between px-2 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-foreground"
                     >
                       {section.label}
                       <span
-                        className={cn(
-                          "text-muted-foreground transition",
-                          isOpen && "rotate-45",
-                        )}
+                        className={cn("text-muted-foreground transition", isOpen && "rotate-45")}
                       >
                         +
                       </span>

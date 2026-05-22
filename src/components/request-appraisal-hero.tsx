@@ -19,7 +19,7 @@ export function RequestAppraisalHero({
   description = "Get a clear, no-obligation market appraisal backed by local sales data and trusted advisors who know Melbourne inside out.",
 }: RequestAppraisalHeroProps) {
   return (
-    <section className="relative w-full bg-white">
+    <section id="page-hero" className="relative w-full bg-white">
       <HeroNavBar activeLabel={activeLabel} solid />
 
       <div className="relative min-h-screen">

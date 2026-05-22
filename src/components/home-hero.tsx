@@ -14,7 +14,9 @@ const locations = [
 
 export function HomeHero() {
   return (
-    <section className="relative min-h-screen w-full">
+    <>
+      <HeroNavBar activeLabel="Residential" heroId="home-hero" />
+      <section id="home-hero" className="relative min-h-screen w-full">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <Image
           src={heroBackground}
@@ -26,8 +28,6 @@ export function HomeHero() {
         />
         <div aria-hidden className="absolute inset-0 bg-black/50" />
       </div>
-
-      <HeroNavBar activeLabel="Residential" />
 
       <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 text-center">
         <div className="pointer-events-auto flex flex-col items-center">
@@ -68,5 +68,6 @@ export function HomeHero() {
         <ChevronDown className="h-5 w-5 animate-bounce" strokeWidth={1.5} />
       </a>
     </section>
+    </>
   );
 }

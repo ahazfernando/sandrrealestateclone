@@ -53,7 +53,7 @@ export function FeaturedPropertyShowcase() {
     if (isPaused) return;
     const timer = setTimeout(next, AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex, isPaused]);
 
   const slide = slides[activeIndex];

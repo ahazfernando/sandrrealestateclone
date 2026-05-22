@@ -1,0 +1,87 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  LayoutDashboard,
+  MessageSquare,
+  ClipboardList,
+  Home,
+  Building2,
+  KeyRound,
+  FileText,
+  Store,
+  BarChart3,
+  Settings,
+  Newspaper,
+} from "lucide-react";
+
+export type AdminNavItem = {
+  label: string;
+  icon: LucideIcon;
+  href: string;
+  badge?: number;
+  /** Public site form/page to preview submissions */
+  publicHref?: string;
+};
+
+export const adminMainMenu: AdminNavItem[] = [
+  { label: "Dashboard Overview", icon: LayoutDashboard, href: "/admin" },
+  {
+    label: "Inquiries",
+    icon: MessageSquare,
+    href: "/admin/inquiries",
+    badge: 12,
+  },
+  {
+    label: "Residential Appraisal",
+    icon: ClipboardList,
+    href: "/admin/appraisals/residential",
+    publicHref: "/request-appraisal",
+  },
+  {
+    label: "Sell With Us",
+    icon: Home,
+    href: "/admin/leads/sell",
+    publicHref: "/sell-with-us",
+  },
+  {
+    label: "Lease With Us",
+    icon: KeyRound,
+    href: "/admin/leads/lease",
+    publicHref: "/lease-with-us",
+  },
+  {
+    label: "Rental Appraisal",
+    icon: FileText,
+    href: "/admin/appraisals/rental",
+    publicHref: "/rental/request-appraisal",
+  },
+  {
+    label: "Commercial Appraisal",
+    icon: Building2,
+    href: "/admin/appraisals/commercial",
+    publicHref: "/commercial/request-appraisal",
+  },
+  {
+    label: "Commercial Inquiries",
+    icon: Store,
+    href: "/admin/leads/commercial",
+    publicHref: "/commercial/sell-with-us",
+  },
+  {
+    label: "Listings",
+    icon: Home,
+    href: "/admin/listings",
+  },
+  {
+    label: "Articles & Media",
+    icon: Newspaper,
+    href: "/admin/articles",
+    publicHref: "/articles",
+  },
+];
+
+export const adminFinanceMenu: AdminNavItem[] = [
+  { label: "Reports", icon: BarChart3, href: "/admin/reports" },
+  { label: "Settings", icon: Settings, href: "/admin/settings" },
+];
+
+export const adminMenu = [...adminMainMenu, ...adminFinanceMenu];

@@ -30,6 +30,7 @@ export function SubPageHero({
 
   return (
     <section
+      id="page-hero"
       className={cn(
         "relative min-h-[min(52vh,480px)] w-full overflow-hidden sm:min-h-[min(58vh,520px)] lg:min-h-[min(64vh,580px)]",
         isLight && "min-h-screen bg-[#f5f0e8]",

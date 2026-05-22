@@ -9,7 +9,7 @@ import { HeroNavBar } from "@/components/hero-nav-bar";
 
 export function CommercialHero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white">
+    <section id="page-hero" className="relative min-h-screen overflow-hidden bg-white">
       <HeroNavBar activeLabel="Commercial" solid />
 
       {/* Full-width hero background */}

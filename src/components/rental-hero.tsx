@@ -14,7 +14,7 @@ const tenantAvatars = [agent01, agent02, agent03, agent04] as const;
 
 export function RentalHero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#f5f0e8]">
+    <section id="page-hero" className="relative min-h-screen overflow-hidden bg-[#f5f0e8]">
       <HeroNavBar activeLabel="Rental" solid />
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">

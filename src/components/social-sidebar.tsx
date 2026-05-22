@@ -1,4 +1,7 @@
+"use client";
+
 import { Mail } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const socialLinks = [
   {
@@ -54,6 +57,12 @@ const socialLinks = [
 ] as const;
 
 export function SocialSidebar() {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <nav
       aria-label="Social and contact links"
