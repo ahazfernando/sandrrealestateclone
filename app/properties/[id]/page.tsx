@@ -2,19 +2,23 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PropertyMasterview } from "@/components/property-masterview";
-import { getAllListingProperties, getPropertyById } from "@/lib/get-property";
+import { categoryToVariant } from "@/lib/listing-category";
+import { getAllListingProperties, getListingsForVariant, getPropertyById } from "@/lib/get-property";
+
+export const dynamic = "force-dynamic";
 
 type PageProps = {
   params: Promise<{ id: string }>;
 };
 
-export function generateStaticParams() {
-  return getAllListingProperties().map((p) => ({ id: p.id }));
+export async function generateStaticParams() {
+  const all = await getAllListingProperties();
+  return all.map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const property = getPropertyById(id);
+  const property = await getPropertyById(id);
 
   if (!property) {
     return { title: "Property Not Found" };
@@ -22,21 +26,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: property.title,
-    description: `${property.price}/month at ${property.location}. ${property.beds} beds, ${property.baths} baths.`,
+    description: `${property.price} at ${property.location}. ${property.beds} beds, ${property.baths} baths.`,
   };
 }
 
 export default async function PropertyPage({ params }: PageProps) {
   const { id } = await params;
-  const property = getPropertyById(id);
+  const property = await getPropertyById(id);
 
   if (!property) {
     notFound();
   }
 
+  const variant = property.listingCategory
+    ? categoryToVariant(property.listingCategory)
+    : "residential";
+  const catalogue = await getListingsForVariant(variant);
+  const similar = catalogue.filter((p) => p.id !== id).slice(0, 2);
+
   return (
     <main>
-      <PropertyMasterview property={property} />
+      <PropertyMasterview property={property} similar={similar} />
     </main>
   );
 }

@@ -310,7 +310,7 @@ export function FeaturedPropertyShowcase() {
 
             <div className="flex flex-1 flex-col p-5 lg:p-6">
               <p className="font-display text-xl font-bold text-foreground">
-                Pricing Start at $256K
+                Pricing starts at $256K AUD
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                 Premium residential properties across Melbourne&apos;s most sought-after suburbs.

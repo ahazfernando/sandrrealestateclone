@@ -1,0 +1,67 @@
+export type ListingCategory = "residential-sale" | "commercial-sale" | "rental-lease";
+
+export type ListingStatus = "published" | "draft";
+
+export type ListingRecord = {
+  id: string;
+  category: ListingCategory;
+  slug: string;
+  title: string;
+  type: string;
+  location: string;
+  address: string;
+  state: string;
+  city: string;
+  beds: number;
+  baths: number;
+  parking: number;
+  garage: number;
+  sqm: number;
+  features: string[];
+  description: string;
+  imageUrls: string[];
+  priceValue: number;
+  priceDisplay: string;
+  areaSafetyScore: number;
+  status: ListingStatus;
+  checkInDisplay?: string;
+  checkOutDisplay?: string;
+  maxGuests?: number;
+  cancellationNonRefundable?: string;
+  cancellationRefundable?: string;
+  cancellationRefundableNote?: string;
+  bookingUrgencyMessage?: string;
+  locationTagline?: string;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+};
+
+export type ListingFormValues = {
+  title: string;
+  slug: string;
+  type: string;
+  location: string;
+  address: string;
+  state: string;
+  city: string;
+  beds: number;
+  baths: number;
+  parking: number;
+  garage: number;
+  sqm: number;
+  features: string;
+  description: string;
+  imageUrls: string[];
+  priceValue: number;
+  priceDisplay: string;
+  areaSafetyScore: number;
+  status: ListingStatus;
+  checkInDisplay: string;
+  checkOutDisplay: string;
+  maxGuests: number;
+  cancellationNonRefundable: string;
+  cancellationRefundable: string;
+  cancellationRefundableNote: string;
+  bookingUrgencyMessage: string;
+  locationTagline: string;
+};

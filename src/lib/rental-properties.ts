@@ -1,3 +1,4 @@
+import { formatAudRentWeekly } from "@/lib/currency";
 import { properties, type Property } from "@/lib/properties";
 
 const rentalTypeMap: Record<string, "Apartment" | "House" | "Townhouse"> = {
@@ -12,7 +13,7 @@ export const rentalProperties: Property[] = properties.map((property, index) => 
   id: `rental-${property.id}`,
   type: rentalTypeMap[property.type] ?? "Apartment",
   priceValue: weeklyRentByIndex[index] ?? 800,
-  price: `$${weeklyRentByIndex[index] ?? 800}/wk`,
+  price: formatAudRentWeekly(weeklyRentByIndex[index] ?? 800),
 }));
 
 export function getRentalPropertyById(id: string): Property | undefined {

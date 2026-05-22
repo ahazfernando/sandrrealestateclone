@@ -12,7 +12,7 @@ export const adminInquiryPages = {
   all: {
     title: "All Inquiries",
     description:
-      "Every form submission from the public website — consultations, appraisals, leads, and off-market registrations.",
+      "Every form submission from the public website consultations, appraisals, leads, and off-market registrations.",
   },
   residentialAppraisal: {
     title: "Residential Appraisals",

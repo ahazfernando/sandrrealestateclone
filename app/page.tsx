@@ -1,5 +1,6 @@
 import Link from "next/link";
 import skyscraper from "@/assets/skyscraper.jpg";
+import { formatAudSalePrice } from "@/lib/currency";
 import { properties, type Property } from "@/lib/properties";
 import agent1 from "@/assets/agent-1.jpg";
 import { AgentsSection } from "@/components/agents-section";
@@ -217,8 +218,7 @@ function PropertyCard({ property }: { property: Property }) {
       <div className="p-5">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <span className="text-lg font-medium">{property.price}</span>
-            <span className="text-xs text-muted-foreground">/month</span>
+            <span className="text-lg font-medium">{formatAudSalePrice(property.priceValue)}</span>
           </div>
           <span className="border border-border rounded-full px-4 py-1 text-xs group-hover:bg-muted">
             View

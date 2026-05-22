@@ -9,26 +9,17 @@ import {
   ListingsSearchToolbar,
 } from "@/components/listings/listings-search-toolbar";
 import { PropertyListingCard } from "@/components/listings/property-listing-card";
-import { commercialProperties } from "@/lib/commercial-properties";
 import { ALL_LOCATIONS_VALUE } from "@/lib/australian-locations";
+import { useListings } from "@/hooks/use-listings";
 import { listingFilterConfigs, type ListingVariant } from "@/lib/listing-filters";
-import type { Property } from "@/lib/properties";
-import { properties } from "@/lib/properties";
-import { rentalProperties } from "@/lib/rental-properties";
 import { cn } from "@/lib/utils";
-
-const listingsByVariant: Record<ListingVariant, Property[]> = {
-  residential: properties,
-  commercial: commercialProperties,
-  rental: rentalProperties,
-};
 
 type PropertyListingsSectionProps = {
   variant: ListingVariant;
 };
 
 export function PropertyListingsSection({ variant }: PropertyListingsSectionProps) {
-  const sourceProperties = listingsByVariant[variant];
+  const { properties: sourceProperties, loading: listingsLoading } = useListings(variant);
   const filterConfig = listingFilterConfigs[variant];
 
   const [searchQuery, setSearchQuery] = useState("");

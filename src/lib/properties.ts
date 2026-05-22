@@ -13,10 +13,12 @@ import personalResidence2 from "@/personalresidence/c1a558441056f1e149d14fc779e1
 import personalResidence3 from "@/personalresidence/47120029fa623a7c04f3c6ca1c675f8b.webp";
 import personalResidence4 from "@/personalresidence/b829dd6dd3c7ae7d88236bf28ac2e14b.webp";
 
+export type PropertyImage = StaticImageData | string;
+
 export type Property = {
   id: string;
-  img: StaticImageData;
-  gallery: StaticImageData[];
+  img: PropertyImage;
+  gallery: PropertyImage[];
   title: string;
   price: string;
   /** Numeric sale price in AUD for filtering and sorting on the For Sale page */
@@ -34,6 +36,19 @@ export type Property = {
   sqm: number;
   type: string;
   features: string[];
+  /** Full description for detail page */
+  description?: string;
+  listingCategory?: import("@/types/listing").ListingCategory;
+  isRental?: boolean;
+  areaSafetyScore?: number;
+  checkInDisplay?: string;
+  checkOutDisplay?: string;
+  maxGuests?: number;
+  cancellationNonRefundable?: string;
+  cancellationRefundable?: string;
+  cancellationRefundableNote?: string;
+  bookingUrgencyMessage?: string;
+  locationTagline?: string;
 };
 
 export const properties: Property[] = [
@@ -161,13 +176,18 @@ export function getSimilarProperties(id: string, limit = 2): Property[] {
   return properties.filter((p) => p.id !== id).slice(0, limit);
 }
 
-export function getPropertyGalleryImages(property: Property, count = 5): StaticImageData[] {
+function imageKey(img: PropertyImage): string {
+  return typeof img === "string" ? img : img.src;
+}
+
+export function getPropertyGalleryImages(property: Property, count = 5): PropertyImage[] {
   const seen = new Set<string>();
-  const images: StaticImageData[] = [];
+  const images: PropertyImage[] = [];
 
   for (const img of [property.img, ...property.gallery]) {
-    if (!seen.has(img.src)) {
-      seen.add(img.src);
+    const key = imageKey(img);
+    if (!seen.has(key)) {
+      seen.add(key);
       images.push(img);
     }
   }

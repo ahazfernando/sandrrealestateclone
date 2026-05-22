@@ -67,9 +67,22 @@ export const adminMainMenu: AdminNavItem[] = [
     publicHref: "/commercial/sell-with-us",
   },
   {
-    label: "Listings",
+    label: "Residential Properties For Sale",
     icon: Home,
-    href: "/admin/listings",
+    href: "/admin/listings/residential",
+    publicHref: "/for-sale",
+  },
+  {
+    label: "Commercial For Sale",
+    icon: Building2,
+    href: "/admin/listings/commercial",
+    publicHref: "/commercial/for-sale",
+  },
+  {
+    label: "Rental For Lease",
+    icon: KeyRound,
+    href: "/admin/listings/rental",
+    publicHref: "/for-lease",
   },
   {
     label: "Blog",

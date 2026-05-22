@@ -219,6 +219,74 @@ export function formatInquiryDate(date: Date | null): string {
   })}`;
 }
 
+export function getInquiryLocationKey(record: InquiryRecord): string {
+  const location = formatInquiryLocation(record);
+  return location === "—" ? "" : location;
+}
+
+export type InquirySubmittedFilter =
+  | "all"
+  | "today"
+  | "last-7-days"
+  | "last-30-days"
+  | `month:${string}`;
+
+export function matchesInquirySubmittedFilter(
+  date: Date | null,
+  filter: InquirySubmittedFilter,
+): boolean {
+  if (filter === "all") return true;
+  if (!date) return false;
+
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  if (filter === "today") {
+    return date >= startOfToday;
+  }
+
+  if (filter === "last-7-days") {
+    const from = new Date(startOfToday);
+    from.setDate(from.getDate() - 7);
+    return date >= from;
+  }
+
+  if (filter === "last-30-days") {
+    const from = new Date(startOfToday);
+    from.setDate(from.getDate() - 30);
+    return date >= from;
+  }
+
+  if (filter.startsWith("month:")) {
+    const monthKey = filter.slice("month:".length);
+    const [year, month] = monthKey.split("-").map(Number);
+    if (!year || !month) return true;
+    return date.getFullYear() === year && date.getMonth() + 1 === month;
+  }
+
+  return true;
+}
+
+export function getInquiryMonthFilterOptions(
+  inquiries: InquiryRecord[],
+): { value: InquirySubmittedFilter; label: string }[] {
+  const months = new Map<string, string>();
+
+  for (const item of inquiries) {
+    if (!item.createdAt) continue;
+    const value = `month:${item.createdAt.getFullYear()}-${String(item.createdAt.getMonth() + 1).padStart(2, "0")}` as InquirySubmittedFilter;
+    const label = item.createdAt.toLocaleDateString("en-AU", {
+      month: "long",
+      year: "numeric",
+    });
+    months.set(value, label);
+  }
+
+  return Array.from(months.entries())
+    .map(([value, label]) => ({ value, label }))
+    .sort((a, b) => b.value.localeCompare(a.value));
+}
+
 export const INQUIRY_STATUS_STYLES: Record<string, string> = {
   new: "bg-primary text-primary-foreground",
   confirmed: "bg-secondary text-secondary-foreground",

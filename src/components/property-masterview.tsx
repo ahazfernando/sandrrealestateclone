@@ -24,10 +24,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { getPropertyGalleryImages, getSimilarProperties, type Property } from "@/lib/properties";
+import { formatAudRentWeekly, formatAudSalePrice } from "@/lib/currency";
+import { getPropertyImageSrc } from "@/lib/listing-mappers";
+import { getPropertyGalleryImages, type Property } from "@/lib/properties";
 
 type PropertyMasterviewProps = {
   property: Property;
+  similar?: Property[];
 };
 
 const BED_LABELS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
@@ -70,10 +73,17 @@ function PropertyBreadcrumb({ property }: { property: Property }) {
   );
 }
 
-export function PropertyMasterview({ property }: PropertyMasterviewProps) {
-  const galleryImages = getPropertyGalleryImages(property);
-  const similar = getSimilarProperties(property.id);
+export function PropertyMasterview({ property, similar = [] }: PropertyMasterviewProps) {
+  const galleryImages = getPropertyGalleryImages(property, 5);
   const parkingLabel = property.garage > 0 ? "Indoor" : "Outdoor";
+  const isRental = property.isRental ?? false;
+  const displayPrice = isRental
+    ? formatAudRentWeekly(property.priceValue)
+    : formatAudSalePrice(property.priceValue);
+  const safetyScore = property.areaSafetyScore ?? 4;
+  const description =
+    property.description ??
+    `${property.type} at ${property.location}. This ${property.beds}-bedroom, ${property.baths}-bathroom home offers ${property.sqm} m² of living space. Ideal for families and professionals seeking a premium address.`;
 
   return (
     <div className="min-h-screen w-full bg-white">
@@ -112,11 +122,12 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                     className="object-cover"
                     sizes="(max-width: 1024px) 33vw, 280px"
                     priority
+                    unoptimized={typeof galleryImages[0] === "string"}
                   />
                 </div>
                 {galleryImages.slice(1, 5).map((img, i) => (
                   <div
-                    key={`${img.src}-${i}`}
+                    key={`${getPropertyImageSrc(img)}-${i}`}
                     className="relative min-h-[140px] overflow-hidden rounded-xl sm:min-h-[170px] lg:min-h-[210px]"
                   >
                     <Image
@@ -125,6 +136,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                       fill
                       className="object-cover"
                       sizes="(max-width: 1024px) 33vw, 200px"
+                      unoptimized={typeof img === "string"}
                     />
                   </div>
                 ))}
@@ -187,10 +199,12 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                 <div className="col-span-2 flex flex-col justify-center px-4 py-3 sm:col-span-1">
                   <span className="text-xs text-neutral-500">Area safety</span>
                   <div className="mt-2 flex gap-1">
-                    {[1, 2, 3, 4].map((i) => (
-                      <div key={i} className="h-2 w-6 rounded bg-green-400" />
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className={`h-2 w-6 rounded ${i < safetyScore ? "bg-green-400" : "bg-neutral-200"}`}
+                      />
                     ))}
-                    <div className="h-2 w-6 rounded bg-neutral-200" />
                   </div>
                 </div>
               </div>
@@ -198,11 +212,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
               <div className="mt-8 lg:mt-10">
                 <h2 className="text-lg font-semibold lg:text-xl">Description</h2>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-                  {property.type} at {property.location}. This {property.beds}-bedroom,{" "}
-                  {property.baths}
-                  -bathroom home offers {property.sqm} m² of living space with{" "}
-                  {property.features.slice(-2).join(" and ").toLowerCase()}. Ideal for families and
-                  professionals seeking a premium address.{" "}
+                  {description}{" "}
                   <button type="button" className="font-medium text-neutral-900 underline">
                     Show More
                   </button>
@@ -227,6 +237,7 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
                           fill
                           className="object-cover transition duration-300 group-hover:scale-[1.02]"
                           sizes="(max-width: 1024px) 50vw, 280px"
+                          unoptimized={typeof p.img === "string"}
                         />
                       </Link>
                     ))}
@@ -238,70 +249,75 @@ export function PropertyMasterview({ property }: PropertyMasterviewProps) {
             <aside className="h-fit rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] lg:sticky lg:top-28 lg:p-7">
               <h3 className="text-xl font-semibold">{property.address}</h3>
               <p className="mt-1 text-xs text-neutral-500">
-                {property.type} • {property.features[0]} • Great location
+                {property.type} • {property.features[0] ?? property.type} •{" "}
+                {property.locationTagline ?? "Great location"}
               </p>
-              <p className="mt-3">
-                <span className="text-lg font-semibold">{property.price}</span>{" "}
-                <span className="text-sm text-neutral-500">/month</span>
-              </p>
+              <p className="mt-3 text-lg font-semibold">{displayPrice}</p>
 
-              <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-neutral-200 text-sm">
-                <div className="border-r border-neutral-200 p-3">
-                  <div className="text-xs font-medium">Check In</div>
-                  <div className="mt-1 text-neutral-500">11/09/2023</div>
-                </div>
-                <div className="p-3">
-                  <div className="text-xs font-medium">Check Out</div>
-                  <div className="mt-1 text-neutral-500">20/09/2023</div>
-                </div>
-                <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 p-3">
-                  <div>
-                    <div className="text-xs font-medium">Guests</div>
-                    <div className="mt-1 text-neutral-500">3 Guest</div>
+              {isRental ? (
+                <>
+                  <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-neutral-200 text-sm">
+                    <div className="border-r border-neutral-200 p-3">
+                      <div className="text-xs font-medium">Check In</div>
+                      <div className="mt-1 text-neutral-500">{property.checkInDisplay ?? "—"}</div>
+                    </div>
+                    <div className="p-3">
+                      <div className="text-xs font-medium">Check Out</div>
+                      <div className="mt-1 text-neutral-500">{property.checkOutDisplay ?? "—"}</div>
+                    </div>
+                    <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 p-3">
+                      <div>
+                        <div className="text-xs font-medium">Guests</div>
+                        <div className="mt-1 text-neutral-500">{property.maxGuests ?? 3} Guest</div>
+                      </div>
+                      <ChevronDown className="h-4 w-4 text-neutral-500" />
+                    </div>
                   </div>
-                  <ChevronDown className="h-4 w-4 text-neutral-500" />
-                </div>
-              </div>
 
-              <h4 className="mt-5 font-semibold">Cancellation Polices</h4>
-              <div className="mt-3 divide-y divide-neutral-200 rounded-xl border border-neutral-200">
-                <div className="p-3 text-sm">
-                  Non-Refundable - <span className="font-semibold">{property.price} Total</span>
-                </div>
-                <div className="p-3 text-sm">
-                  <div>
-                    Refundable - <span className="font-semibold">{property.price} Total</span>
+                  <h4 className="mt-5 font-semibold">Cancellation Polices</h4>
+                  <div className="mt-3 divide-y divide-neutral-200 rounded-xl border border-neutral-200">
+                    <div className="p-3 text-sm">
+                      {property.cancellationNonRefundable ??
+                        `Non-Refundable - ${displayPrice} Total`}
+                    </div>
+                    <div className="p-3 text-sm">
+                      <div>
+                        {property.cancellationRefundable ?? `Refundable - ${displayPrice} Total`}
+                      </div>
+                      <p className="mt-2 text-xs text-neutral-500">
+                        {property.cancellationRefundableNote ??
+                          "Free cancellation before your visit date; after that, the reservation is non-refundable."}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-2 text-xs text-neutral-500">
-                    Free cancellation before your visit date; after that, the reservation is
-                    non-refundable.
-                  </p>
-                </div>
-              </div>
+                </>
+              ) : (
+                <p className="mt-4 text-sm text-neutral-500">
+                  Contact S&amp;R Estate Agents to arrange a private inspection or request a
+                  contract of sale.
+                </p>
+              )}
 
               <div className="mt-4 flex items-center justify-between text-sm">
                 <span className="text-neutral-500">Total Before Taxes:</span>
-                <span className="font-semibold">{property.price}</span>
+                <span className="font-semibold">{displayPrice}</span>
               </div>
 
               <Link
                 href="/#contact"
                 className="mt-4 block w-full rounded-xl bg-neutral-900 py-3.5 text-center font-medium text-white transition hover:opacity-90"
               >
-                Book a Visit
+                {isRental ? "Book a Visit" : "Enquire Now"}
               </Link>
 
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-neutral-200 p-3 text-sm">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-100">
-                  <Clock className="h-4 w-4" />
+              {isRental && property.bookingUrgencyMessage ? (
+                <div className="mt-4 flex items-center gap-3 rounded-xl border border-neutral-200 p-3 text-sm">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-100">
+                    <Clock className="h-4 w-4" />
+                  </div>
+                  <p className="text-xs text-neutral-600">{property.bookingUrgencyMessage}</p>
                 </div>
-                <p className="text-xs">
-                  <span className="font-medium">Only 6 hours left to book.</span>{" "}
-                  <span className="text-neutral-500">
-                    the host will stop accepting bookings for your dates soon.
-                  </span>
-                </p>
-              </div>
+              ) : null}
 
               <button
                 type="button"
