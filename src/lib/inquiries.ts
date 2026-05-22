@@ -270,11 +270,12 @@ export function matchesInquirySubmittedFilter(
 export function getInquiryMonthFilterOptions(
   inquiries: InquiryRecord[],
 ): { value: InquirySubmittedFilter; label: string }[] {
-  const months = new Map<string, string>();
+  const months = new Map<InquirySubmittedFilter, string>();
 
   for (const item of inquiries) {
     if (!item.createdAt) continue;
-    const value = `month:${item.createdAt.getFullYear()}-${String(item.createdAt.getMonth() + 1).padStart(2, "0")}` as InquirySubmittedFilter;
+    const value =
+      `month:${item.createdAt.getFullYear()}-${String(item.createdAt.getMonth() + 1).padStart(2, "0")}` as InquirySubmittedFilter;
     const label = item.createdAt.toLocaleDateString("en-AU", {
       month: "long",
       year: "numeric",

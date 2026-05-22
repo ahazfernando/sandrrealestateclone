@@ -66,8 +66,7 @@ export const rentalProcessContent: OverviewProcessContent = {
     {
       number: "03",
       title: "Applications & screening",
-      description:
-        "Thorough checks and fair shortlisting so landlords choose with confidence.",
+      description: "Thorough checks and fair shortlisting so landlords choose with confidence.",
     },
     {
       number: "04",
@@ -93,20 +92,17 @@ export const residentialProcessContent: OverviewProcessContent = {
     {
       number: "02",
       title: "Premium presentation",
-      description:
-        "Photography, styling, and copy that present your property at its best.",
+      description: "Photography, styling, and copy that present your property at its best.",
     },
     {
       number: "03",
       title: "Targeted marketing",
-      description:
-        "Digital, print, and buyer-network campaigns to maximise qualified enquiry.",
+      description: "Digital, print, and buyer-network campaigns to maximise qualified enquiry.",
     },
     {
       number: "04",
       title: "Negotiation & settlement",
-      description:
-        "Clear guidance on offers, contracts, and settlement through to completion.",
+      description: "Clear guidance on offers, contracts, and settlement through to completion.",
     },
   ],
 };

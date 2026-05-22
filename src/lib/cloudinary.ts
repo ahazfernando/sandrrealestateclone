@@ -9,8 +9,8 @@ export { validateBlogImageFile };
 export function isCloudinaryConfigured(): boolean {
   return Boolean(
     process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET,
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET,
   );
 }
 
@@ -29,7 +29,10 @@ export async function uploadImageToCloudinary(
 
   const timestamp = Math.round(Date.now() / 1000);
   const paramsToSign = `folder=${folder}&timestamp=${timestamp}`;
-  const signature = crypto.createHash("sha1").update(paramsToSign + apiSecret).digest("hex");
+  const signature = crypto
+    .createHash("sha1")
+    .update(paramsToSign + apiSecret)
+    .digest("hex");
 
   const body = new FormData();
   body.append(

@@ -49,7 +49,8 @@ export default function AdminListingsHubPage() {
               Edit properties, photos, pricing, and detail page content.
             </p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-              Open editor <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Open editor{" "}
+              <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
             <p className="mt-3 text-xs text-muted-foreground">
               Public: {LISTING_CATEGORY_PUBLIC_PATH[category]}

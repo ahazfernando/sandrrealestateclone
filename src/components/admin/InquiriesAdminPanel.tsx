@@ -96,16 +96,11 @@ export function InquiriesAdminPanel({ config }: InquiriesAdminPanelProps) {
   }, [scoped]);
 
   const locationOptions = useMemo(() => {
-    const locations = new Set(
-      scoped.map((item) => getInquiryLocationKey(item)).filter(Boolean),
-    );
+    const locations = new Set(scoped.map((item) => getInquiryLocationKey(item)).filter(Boolean));
     return Array.from(locations).sort((a, b) => a.localeCompare(b));
   }, [scoped]);
 
-  const submittedMonthOptions = useMemo(
-    () => getInquiryMonthFilterOptions(scoped),
-    [scoped],
-  );
+  const submittedMonthOptions = useMemo(() => getInquiryMonthFilterOptions(scoped), [scoped]);
 
   const hasActiveFilters =
     statusFilter !== "all" ||

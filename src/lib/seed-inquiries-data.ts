@@ -1,8 +1,4 @@
-import {
-  INQUIRY_SOURCE_LABELS,
-  type InquirySource,
-  type InquiryStatus,
-} from "@/lib/inquiries";
+import { INQUIRY_SOURCE_LABELS, type InquirySource, type InquiryStatus } from "@/lib/inquiries";
 
 export type SeedInquiryRecord = {
   source: InquirySource;

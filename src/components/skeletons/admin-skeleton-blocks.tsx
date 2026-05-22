@@ -25,13 +25,7 @@ export function SkeletonAdminSidebar({ collapsed = false }: { collapsed?: boolea
         <div className="flex flex-1 flex-col gap-2">
           {!collapsed ? <Skeleton className="mb-1 h-3 w-20" /> : null}
           {Array.from({ length: 8 }).map((_, i) => (
-            <div
-              key={i}
-              className={cn(
-                "flex items-center gap-3",
-                collapsed && "justify-center",
-              )}
-            >
+            <div key={i} className={cn("flex items-center gap-3", collapsed && "justify-center")}>
               <Skeleton className="h-9 w-9 shrink-0 rounded-lg" />
               {!collapsed ? <Skeleton className="h-4 flex-1 max-w-[140px]" /> : null}
             </div>
@@ -69,11 +63,7 @@ export function SkeletonAdminTopHeader() {
   );
 }
 
-export function AdminPageHeaderSkeleton({
-  withPublicLink = false,
-}: {
-  withPublicLink?: boolean;
-}) {
+export function AdminPageHeaderSkeleton({ withPublicLink = false }: { withPublicLink?: boolean }) {
   return (
     <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
       <div className="space-y-2">
@@ -95,13 +85,7 @@ export function AdminToolbarSkeleton() {
   );
 }
 
-export function AdminTableSkeleton({
-  rows = 5,
-  columns = 5,
-}: {
-  rows?: number;
-  columns?: number;
-}) {
+export function AdminTableSkeleton({ rows = 5, columns = 5 }: { rows?: number; columns?: number }) {
   return (
     <div className="p-4 sm:p-6">
       <div className="flex gap-4 border-b border-border pb-4">
@@ -120,7 +104,11 @@ export function AdminTableSkeleton({
                 key={col}
                 className={cn(
                   "h-4",
-                  col === 0 ? "w-40 max-w-[40%]" : col === columns - 1 ? "ml-auto h-8 w-24" : "w-24 flex-1",
+                  col === 0
+                    ? "w-40 max-w-[40%]"
+                    : col === columns - 1
+                      ? "ml-auto h-8 w-24"
+                      : "w-24 flex-1",
                 )}
               />
             ))}

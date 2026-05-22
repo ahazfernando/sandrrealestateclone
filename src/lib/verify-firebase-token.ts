@@ -3,9 +3,7 @@ type VerifiedFirebaseUser = {
   email?: string;
 };
 
-export async function verifyFirebaseIdToken(
-  idToken: string,
-): Promise<VerifiedFirebaseUser | null> {
+export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseUser | null> {
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
   if (!apiKey) return null;
 

@@ -209,7 +209,7 @@ function PropertyCard({ property }: { property: Property }) {
     >
       <div className="relative aspect-[4/3]">
         <img
-          src={property.img.src}
+          src={imageSrc(property.img)}
           alt={property.title}
           className="w-full h-full object-cover transition duration-300 group-hover:scale-[1.02]"
           loading="lazy"

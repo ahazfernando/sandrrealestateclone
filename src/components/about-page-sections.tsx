@@ -1,13 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Building2,
-  ClipboardList,
-  Home,
-  KeyRound,
-  Users,
-} from "lucide-react";
+import { ArrowUpRight, Building2, ClipboardList, Home, KeyRound, Users } from "lucide-react";
 
 import agent01 from "@/estateagents/RealEstateAgent01.jpg";
 import agent02 from "@/estateagents/RealEstateAgent02.webp";

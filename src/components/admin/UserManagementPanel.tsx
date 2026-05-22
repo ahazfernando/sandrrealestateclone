@@ -129,34 +129,34 @@ export function UserManagementPanel() {
           </div>
         </div>
       ) : (
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
-          {pendingCount > 0 ? (
-            <span className="font-medium text-foreground">{pendingCount} pending</span>
-          ) : (
-            "No pending sign-ups"
-          )}{" "}
-          · Firestore collection{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">users</code>
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-                activeTab === tab.id
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
-              }`}
-            >
-              {tab.label}
-              {tab.id === "pending" && pendingCount > 0 ? ` (${pendingCount})` : ""}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">
+            {pendingCount > 0 ? (
+              <span className="font-medium text-foreground">{pendingCount} pending</span>
+            ) : (
+              "No pending sign-ups"
+            )}{" "}
+            · Firestore collection{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">users</code>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                  activeTab === tab.id
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-muted/80"
+                }`}
+              >
+                {tab.label}
+                {tab.id === "pending" && pendingCount > 0 ? ` (${pendingCount})` : ""}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
       )}
 
       {error ? (

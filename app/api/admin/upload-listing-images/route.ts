@@ -35,7 +35,10 @@ export async function POST(request: Request) {
   }
 
   if (files.length > MAX_IMAGES) {
-    return NextResponse.json({ error: `Maximum ${MAX_IMAGES} images per upload.` }, { status: 400 });
+    return NextResponse.json(
+      { error: `Maximum ${MAX_IMAGES} images per upload.` },
+      { status: 400 },
+    );
   }
 
   const urls: string[] = [];
@@ -46,7 +49,10 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Invalid image type." }, { status: 400 });
       }
       if (file.size > BLOG_IMAGE_MAX_BYTES) {
-        return NextResponse.json({ error: "Each image must be 10 MB or smaller." }, { status: 400 });
+        return NextResponse.json(
+          { error: "Each image must be 10 MB or smaller." },
+          { status: 400 },
+        );
       }
 
       const buffer = Buffer.from(await file.arrayBuffer());

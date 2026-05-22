@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 
 import { PropertyMasterview } from "@/components/property-masterview";
 import { categoryToVariant } from "@/lib/listing-category";
-import { getAllListingProperties, getListingsForVariant, getPropertyById } from "@/lib/get-property";
+import {
+  getAllListingProperties,
+  getListingsForVariant,
+  getPropertyById,
+} from "@/lib/get-property";
 
 export const dynamic = "force-dynamic";
 

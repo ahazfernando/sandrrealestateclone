@@ -184,16 +184,16 @@ export function BlogAdminPanel() {
       {loading ? (
         <AdminToolbarSkeleton />
       ) : (
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
-          {articles.length} post{articles.length === 1 ? "" : "s"} in Firestore collection{" "}
-          <code className="rounded bg-muted px-1.5 py-0.5 text-xs">blogs</code>
-        </p>
-        <Button type="button" onClick={openCreate}>
-          <Plus className="h-4 w-4" />
-          New post
-        </Button>
-      </div>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">
+            {articles.length} post{articles.length === 1 ? "" : "s"} in Firestore collection{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 text-xs">blogs</code>
+          </p>
+          <Button type="button" onClick={openCreate}>
+            <Plus className="h-4 w-4" />
+            New post
+          </Button>
+        </div>
       )}
 
       {error && !dialogOpen ? (
