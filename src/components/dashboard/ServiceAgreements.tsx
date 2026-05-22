@@ -38,7 +38,7 @@ const formSources = [
 ];
 
 export const ServiceAgreements = () => (
-  <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+  <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-card">
     <div className="mb-5 flex items-center justify-between">
       <div>
         <h2 className="text-xl font-bold">Website Forms</h2>
@@ -96,7 +96,7 @@ export const ServiceAgreements = () => (
             <Link
               href={a.href}
               target="_blank"
-              className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-primary py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-foreground"
+              className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-primary py-2 text-xs font-semibold text-primary-foreground transition-colors hover:opacity-90"
             >
               <ExternalLink className="h-3.5 w-3.5" /> Open form
             </Link>

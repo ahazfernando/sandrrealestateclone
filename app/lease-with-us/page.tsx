@@ -24,6 +24,7 @@ export default function LeaseWithUsPage() {
       />
       <RentalPropertyShowcase />
       <InquiryFormSection
+        formSource="lease-with-us"
         eyebrow="List for Lease"
         title="Put your property in expert hands"
         description="Partner with S&R for leasing campaigns backed by market data, professional photography, and rigorous tenant screening."

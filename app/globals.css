@@ -207,8 +207,49 @@
   }
 }
 
+/* Admin dashboard — Finexy-inspired palette (scoped, does not affect public site) */
 .admin-shell {
   font-family: var(--font-admin);
+  --radius: 1rem;
+  --background: #f4f7f6;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #ff5c39;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #eef1f0;
+  --muted-foreground: #717171;
+  --accent: #fff0ec;
+  --accent-foreground: #ff5c39;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ffffff;
+  --border: #e8edeb;
+  --input: #e8edeb;
+  --ring: #ff5c39;
+  --sidebar: #eef1f0;
+  --sidebar-foreground: #717171;
+  --sidebar-primary: #1a1a1a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #e0e5e3;
+  --sidebar-ring: #ff5c39;
+  --success: #28a745;
+  --warning: #f59e0b;
+  --chart-1: #ff5c39;
+  --chart-2: #1a1a1a;
+  --chart-3: #28a745;
+  --chart-4: #ff4d4d;
+  --chart-5: #717171;
+  --gradient-primary: linear-gradient(135deg, #ff5c39 0%, #ff7a55 55%, #ff9470 100%);
+  --gradient-sidebar-card: linear-gradient(135deg, #ff5c39 0%, #ff6e4a 100%);
+  --shadow-card: 0 4px 24px -6px rgba(26, 26, 26, 0.06);
+  --shadow-elevated: 0 8px 32px -8px rgba(26, 26, 26, 0.1);
+  --shadow-glow: 0 12px 36px -10px rgba(255, 92, 57, 0.42);
 }
 
 /* Site nav: solid black bar after scroll (no JS required in supporting browsers) */

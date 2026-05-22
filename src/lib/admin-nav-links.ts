@@ -11,6 +11,7 @@ import {
   BarChart3,
   Settings,
   Newspaper,
+  Users,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -28,7 +29,6 @@ export const adminMainMenu: AdminNavItem[] = [
     label: "Inquiries",
     icon: MessageSquare,
     href: "/admin/inquiries",
-    badge: 12,
   },
   {
     label: "Residential Appraisal",
@@ -72,14 +72,15 @@ export const adminMainMenu: AdminNavItem[] = [
     href: "/admin/listings",
   },
   {
-    label: "Articles & Media",
+    label: "Blog",
     icon: Newspaper,
-    href: "/admin/articles",
-    publicHref: "/articles",
+    href: "/admin/blog",
+    publicHref: "/blog",
   },
 ];
 
 export const adminFinanceMenu: AdminNavItem[] = [
+  { label: "User Management", icon: Users, href: "/admin/users" },
   { label: "Reports", icon: BarChart3, href: "/admin/reports" },
   { label: "Settings", icon: Settings, href: "/admin/settings" },
 ];

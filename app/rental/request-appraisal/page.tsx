@@ -20,6 +20,7 @@ export default function RentalRequestAppraisalPage() {
         description="Get an accurate rental appraisal backed by comparable leases and current demand in your suburb."
       />
       <InquiryFormSection
+        formSource="rental-appraisal"
         eyebrow="Rental Appraisal"
         title="Understand your rental return"
         description="Whether renewing a lease or preparing to list, we will provide a clear rental range based on current market evidence."

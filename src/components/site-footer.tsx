@@ -20,7 +20,7 @@ const footerLinks = {
     { name: "About Us", path: "/about" },
     { name: "Our Team", path: "/about/team" },
     { name: "Our Services", path: "/about/services" },
-    { name: "Articles", path: "/articles" },
+    { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/#contact" },
   ],
   support: [

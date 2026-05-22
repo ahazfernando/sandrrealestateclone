@@ -29,6 +29,7 @@ export default function PropertyManagementFaqPage() {
         items={rentalFaqItems}
       />
       <InquiryFormSection
+        formSource="property-management"
         eyebrow="Get in Touch"
         title="Speak with our management team"
         description="Submit your enquiry and a property manager will respond within one business day."

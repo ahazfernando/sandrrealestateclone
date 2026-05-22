@@ -1,12 +1,6 @@
-import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
+import { AdminInquiryPage } from "@/components/admin/AdminInquiryPage";
+import { adminInquiryPages } from "@/lib/admin-inquiry-pages";
 
 export default function AdminCommercialAppraisalPage() {
-  return (
-    <AdminPageHeader
-      title="Commercial Appraisals"
-      description="Office, retail, and industrial appraisal requests from the commercial section."
-      publicHref="/commercial/request-appraisal"
-      publicLabel="Open Commercial Appraisal form"
-    />
-  );
+  return <AdminInquiryPage config={adminInquiryPages.commercialAppraisal} />;
 }

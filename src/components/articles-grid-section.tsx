@@ -117,7 +117,7 @@ export function ArticlesGridSection({ variant = "articles" }: ArticlesGridSectio
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-xs text-muted-foreground">{article.date}</span>
                   <Link
-                    href="/articles"
+                    href="/blog"
                     className="inline-flex items-center gap-1 text-xs font-medium text-foreground transition hover:text-muted-foreground"
                   >
                     Read

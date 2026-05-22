@@ -1,6 +1,5 @@
-import { PerformanceChart } from "@/components/dashboard/PerformanceChart";
+import { ReportsAdminPanel } from "@/components/admin/ReportsAdminPanel";
 import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
-import { StatCards } from "@/components/dashboard/StatCards";
 
 export default function AdminReportsPage() {
   return (
@@ -9,10 +8,7 @@ export default function AdminReportsPage() {
         title="Reports"
         description="Performance metrics for inquiries, appraisals, and listings."
       />
-      <div className="space-y-6">
-        <StatCards />
-        <PerformanceChart />
-      </div>
+      <ReportsAdminPanel />
     </>
   );
 }

@@ -54,7 +54,10 @@ function StarRating({ rating = 4.5 }: { rating?: number }) {
 
 export function TestimonialsSection() {
   return (
-    <section className="mt-16 w-full bg-white px-4 py-12 sm:px-6 sm:py-14 md:py-16">
+    <section
+      id="testimonials"
+      className="mt-16 w-full scroll-mt-28 bg-white px-4 py-12 sm:px-6 sm:py-14 md:py-16"
+    >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
         <div>
           <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">

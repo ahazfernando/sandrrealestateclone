@@ -7,6 +7,7 @@ import easy1 from "@/assets/easy-1.jpg";
 import easy2 from "@/assets/easy-2.jpg";
 import easy3 from "@/assets/easy-3.jpg";
 import { HomeHero } from "@/components/home-hero";
+import { HomeDiscoverSection } from "@/components/home-discover-section";
 import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { KeyFeaturesSection } from "@/components/key-features-section";
@@ -32,6 +33,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <HomeHero />
+      <HomeDiscoverSection />
       <WhyChooseSection />
       <KeyFeaturesSection />
       <TestimonialsSection />

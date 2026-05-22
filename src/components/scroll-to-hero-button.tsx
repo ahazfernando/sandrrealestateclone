@@ -8,7 +8,12 @@ import { cn } from "@/lib/utils";
 
 const SHOW_AFTER_PX = 280;
 
-const HERO_SELECTORS = ["#home-hero", "#page-hero", "main > section:first-of-type", "main > div:first-of-type"];
+const HERO_SELECTORS = [
+  "#home-hero",
+  "#page-hero",
+  "main > section:first-of-type",
+  "main > div:first-of-type",
+];
 
 function getHeroElement(): HTMLElement | null {
   for (const selector of HERO_SELECTORS) {

@@ -39,10 +39,11 @@ export function usePastHero(heroId?: string) {
     const hero = document.getElementById(heroId);
     if (!hero) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setPastHero(!entry.isIntersecting),
-      { root: null, threshold: 0, rootMargin: "0px 0px 0px 0px" },
-    );
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), {
+      root: null,
+      threshold: 0,
+      rootMargin: "0px 0px 0px 0px",
+    });
 
     observer.observe(hero);
     return () => observer.disconnect();

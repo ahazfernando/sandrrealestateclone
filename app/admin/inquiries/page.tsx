@@ -1,14 +1,6 @@
-import { InquiriesTable } from "@/components/dashboard/InquiriesTable";
-import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
+import { AdminInquiryPage } from "@/components/admin/AdminInquiryPage";
+import { adminInquiryPages } from "@/lib/admin-inquiry-pages";
 
 export default function AdminInquiriesPage() {
-  return (
-    <>
-      <AdminPageHeader
-        title="Inquiries"
-        description="All form submissions from residential, commercial, rental, and lease pages."
-      />
-      <InquiriesTable />
-    </>
-  );
+  return <AdminInquiryPage config={adminInquiryPages.all} />;
 }

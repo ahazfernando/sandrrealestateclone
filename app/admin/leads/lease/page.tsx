@@ -1,12 +1,6 @@
-import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
+import { AdminInquiryPage } from "@/components/admin/AdminInquiryPage";
+import { adminInquiryPages } from "@/lib/admin-inquiry-pages";
 
 export default function AdminLeaseLeadsPage() {
-  return (
-    <AdminPageHeader
-      title="Lease With Us"
-      description="Landlord inquiries from the rental lease form."
-      publicHref="/lease-with-us"
-      publicLabel="Open Lease With Us form"
-    />
-  );
+  return <AdminInquiryPage config={adminInquiryPages.leaseWithUs} />;
 }

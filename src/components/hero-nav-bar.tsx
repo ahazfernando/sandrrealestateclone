@@ -21,7 +21,7 @@ import { rentalNavLinks } from "@/lib/rental-nav-links";
 import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
 
-const rightLinks = [{ label: "Articles", href: "/#blogs" }] as const;
+const rightLinks = [{ label: "Blog", href: "/blog" }] as const;
 
 const mobileNavSections = [
   { label: "Residential" as const, links: residentialNavLinks },
@@ -88,9 +88,7 @@ export function HeroNavBar({
 
     const applyBackground = () => {
       const hero = heroId ? document.getElementById(heroId) : null;
-      const heroPast = hero
-        ? hero.getBoundingClientRect().bottom <= 0
-        : false;
+      const heroPast = hero ? hero.getBoundingClientRect().bottom <= 0 : false;
       const isSolid = solid || window.scrollY > 8 || heroPast;
       nav.style.backgroundColor = isSolid ? "#000000" : "transparent";
       nav.dataset.scrolled = isSolid ? "true" : "false";
@@ -251,11 +249,11 @@ export function HeroNavBar({
 
               <div className="border-b border-border/60 px-2 py-3.5">
                 <Link
-                  href="/#blogs"
+                  href="/blog"
                   onClick={() => setMobileOpen(false)}
                   className="text-sm font-medium uppercase tracking-[0.14em] text-foreground"
                 >
-                  Articles
+                  Blog
                 </Link>
               </div>
             </nav>

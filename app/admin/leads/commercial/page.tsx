@@ -1,12 +1,6 @@
-import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
+import { AdminInquiryPage } from "@/components/admin/AdminInquiryPage";
+import { adminInquiryPages } from "@/lib/admin-inquiry-pages";
 
 export default function AdminCommercialLeadsPage() {
-  return (
-    <AdminPageHeader
-      title="Commercial Inquiries"
-      description="Sell and inquiry leads from the commercial Sell With Us page."
-      publicHref="/commercial/sell-with-us"
-      publicLabel="Open Commercial Sell form"
-    />
-  );
+  return <AdminInquiryPage config={adminInquiryPages.commercialInquiries} />;
 }

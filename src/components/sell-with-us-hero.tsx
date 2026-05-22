@@ -5,7 +5,10 @@ import { HeroNavBar } from "@/components/hero-nav-bar";
 
 export function SellWithUsHero() {
   return (
-    <section id="page-hero" className="relative min-h-[min(52vh,480px)] w-full overflow-hidden sm:min-h-[min(58vh,520px)] lg:min-h-[min(64vh,580px)]">
+    <section
+      id="page-hero"
+      className="relative min-h-[min(52vh,480px)] w-full overflow-hidden sm:min-h-[min(58vh,520px)] lg:min-h-[min(64vh,580px)]"
+    >
       <Image
         src={heroBackground}
         alt="Luxury residential property interior"

@@ -24,7 +24,7 @@ export function AdminPageHeader({
         <Link
           href={publicHref}
           target="_blank"
-          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-foreground"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:opacity-90"
         >
           {publicLabel}
           <ExternalLink className="h-4 w-4" />

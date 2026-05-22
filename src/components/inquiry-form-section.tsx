@@ -4,6 +4,9 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { FormFeedback } from "@/components/form-feedback";
+import { useFormSubmit } from "@/hooks/use-form-submit";
+import type { InquirySource } from "@/lib/inquiries";
 import logo from "@/logo/S&REstateAgentsLogoD1Z1.png";
 
 const inputClassName =
@@ -11,6 +14,7 @@ const inputClassName =
 
 type InquiryFormSectionProps = {
   id?: string;
+  formSource: InquirySource;
   eyebrow: string;
   title: string;
   description: string;
@@ -21,6 +25,7 @@ type InquiryFormSectionProps = {
 
 export function InquiryFormSection({
   id = "inquiry-form",
+  formSource,
   eyebrow,
   title,
   description,
@@ -29,9 +34,12 @@ export function InquiryFormSection({
   showTitleArrow = false,
 }: InquiryFormSectionProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const { onFormSubmit, status, errorMessage, isSubmitting, clearFeedback } =
+    useFormSubmit(formSource);
 
   const handleClear = () => {
     formRef.current?.reset();
+    clearFeedback();
   };
 
   return (
@@ -63,12 +71,14 @@ export function InquiryFormSection({
           </p>
         </div>
 
-        <form ref={formRef} className="space-y-3 sm:space-y-4" onSubmit={(e) => e.preventDefault()}>
+        <form ref={formRef} className="space-y-3 sm:space-y-4" onSubmit={onFormSubmit} noValidate>
           <input
             type="text"
             name="fullName"
             placeholder="Full Name"
             autoComplete="name"
+            required
+            disabled={isSubmitting}
             className={inputClassName}
           />
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
@@ -77,6 +87,7 @@ export function InquiryFormSection({
               name="phone"
               placeholder="Phone"
               autoComplete="tel"
+              disabled={isSubmitting}
               className={inputClassName}
             />
             <input
@@ -84,6 +95,8 @@ export function InquiryFormSection({
               name="email"
               placeholder="Email"
               autoComplete="email"
+              required
+              disabled={isSubmitting}
               className={inputClassName}
             />
           </div>
@@ -93,6 +106,7 @@ export function InquiryFormSection({
               name="address"
               placeholder="Property Address"
               autoComplete="street-address"
+              disabled={isSubmitting}
               className={inputClassName}
             />
             <input
@@ -100,6 +114,7 @@ export function InquiryFormSection({
               name="suburb"
               placeholder="Suburb"
               autoComplete="address-level2"
+              disabled={isSubmitting}
               className={inputClassName}
             />
           </div>
@@ -107,14 +122,19 @@ export function InquiryFormSection({
             name="message"
             placeholder={messagePlaceholder}
             rows={6}
+            disabled={isSubmitting}
             className={`${inputClassName} resize-none`}
           />
+
+          <FormFeedback status={status} errorMessage={errorMessage} />
+
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:opacity-90"
+              disabled={isSubmitting}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitLabel}
+              {isSubmitting ? "Submitting…" : submitLabel}
               <ArrowRight className="h-4 w-4" strokeWidth={2} />
             </button>
             <button

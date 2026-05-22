@@ -20,6 +20,7 @@ export default function CommercialRequestAppraisalPage() {
         description="Understand your asset's true position with an evidence-based commercial appraisal from our experienced advisory team."
       />
       <InquiryFormSection
+        formSource="commercial-appraisal"
         eyebrow="Free Commercial Appraisal"
         title="Know What Your Asset Is Worth"
         showTitleArrow

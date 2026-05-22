@@ -6,7 +6,7 @@ export const siteNavLinks = [
   { label: "Home", href: "/" },
   { label: "Properties", href: "#properties" },
   { label: "About Us", href: "/about" },
-  { label: "Blogs", href: "#blogs" },
+  { label: "Blog", href: "/blog" },
 ] as const;
 
 type SiteNavLinksProps = {

@@ -21,7 +21,7 @@ export const StatCards = () => (
         className={`rounded-2xl border p-5 transition-all hover:-translate-y-0.5 ${
           s.highlight
             ? "border-transparent bg-gradient-primary text-primary-foreground shadow-glow"
-            : "border-border bg-card shadow-card hover:shadow-elevated"
+            : "border-border/80 bg-card shadow-card hover:shadow-elevated"
         }`}
       >
         <div className="mb-4 flex items-start justify-between">
@@ -32,7 +32,7 @@ export const StatCards = () => (
           </span>
           <div
             className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-              s.highlight ? "bg-white/15" : "bg-accent text-primary"
+              s.highlight ? "bg-white/20" : "bg-accent text-primary"
             }`}
           >
             <s.icon className="h-4 w-4" />

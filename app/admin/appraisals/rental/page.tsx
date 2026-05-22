@@ -1,12 +1,6 @@
-import { AdminPageHeader } from "@/components/dashboard/AdminPageHeader";
+import { AdminInquiryPage } from "@/components/admin/AdminInquiryPage";
+import { adminInquiryPages } from "@/lib/admin-inquiry-pages";
 
 export default function AdminRentalAppraisalPage() {
-  return (
-    <AdminPageHeader
-      title="Rental Appraisals"
-      description="Investment property rental appraisals submitted via the rental section."
-      publicHref="/rental/request-appraisal"
-      publicLabel="Open Rental Appraisal form"
-    />
-  );
+  return <AdminInquiryPage config={adminInquiryPages.rentalAppraisal} />;
 }

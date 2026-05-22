@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
+import { FormFeedback } from "@/components/form-feedback";
 import contactMapBg from "@/estateagents/ChatGPT Image May 19, 2026, 07_19_59 PM.png";
+import { useFormSubmit } from "@/hooks/use-form-submit";
 
 const contactInfo = [
   {
@@ -26,14 +28,9 @@ const contactInfo = [
   },
 ] as const;
 
-const formFields = [
-  { placeholder: "Your Name", type: "text" },
-  { placeholder: "Your Email", type: "email" },
-  { placeholder: "Your Phone", type: "tel" },
-  { placeholder: "Property Interest", type: "text" },
-] as const;
-
 export function ContactSection() {
+  const { onFormSubmit, status, errorMessage, isSubmitting } = useFormSubmit("consultation");
+
   return (
     <section
       id="contact"
@@ -86,7 +83,8 @@ export function ContactSection() {
 
         <form
           className="rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-lg md:p-10"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={onFormSubmit}
+          noValidate
         >
           <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
             Request A Consultation
@@ -94,26 +92,56 @@ export function ContactSection() {
           <p className="mt-2 text-sm text-muted-foreground">We&apos;ll respond within 24 hours.</p>
 
           <div className="mt-6 space-y-4">
-            {formFields.map((field) => (
-              <input
-                key={field.placeholder}
-                type={field.type}
-                placeholder={field.placeholder}
-                className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
-              />
-            ))}
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Your Name"
+              autoComplete="name"
+              required
+              disabled={isSubmitting}
+              className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground disabled:opacity-60"
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              autoComplete="email"
+              required
+              disabled={isSubmitting}
+              className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground disabled:opacity-60"
+            />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Your Phone"
+              autoComplete="tel"
+              disabled={isSubmitting}
+              className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground disabled:opacity-60"
+            />
+            <input
+              type="text"
+              name="propertyInterest"
+              placeholder="Property Interest"
+              disabled={isSubmitting}
+              className="w-full border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground disabled:opacity-60"
+            />
             <textarea
+              name="message"
               placeholder="Message"
               rows={3}
-              className="w-full resize-none border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground"
+              disabled={isSubmitting}
+              className="w-full resize-none border-b border-border bg-transparent py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-foreground disabled:opacity-60"
             />
           </div>
 
+          <FormFeedback status={status} errorMessage={errorMessage} />
+
           <button
             type="submit"
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+            disabled={isSubmitting}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send Message
+            {isSubmitting ? "Sending…" : "Send Message"}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>

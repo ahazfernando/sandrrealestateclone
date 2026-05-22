@@ -1,19 +1,23 @@
 "use client";
 
-import { CalendarCard } from "@/components/dashboard/CalendarCard";
+import { AdminCalendarPanel } from "@/components/dashboard/AdminCalendarPanel";
+import { useAuth } from "@/hooks/use-auth";
+import { getFirstName } from "@/lib/users";
 import { InquiriesTable } from "@/components/dashboard/InquiriesTable";
 import { PerformanceChart } from "@/components/dashboard/PerformanceChart";
 import { ServiceAgreements } from "@/components/dashboard/ServiceAgreements";
 import { StatCards } from "@/components/dashboard/StatCards";
-import { UpcomingPickups } from "@/components/dashboard/UpcomingPickups";
 import { VehicleAvailability } from "@/components/dashboard/VehicleAvailability";
 
 export default function AdminDashboard() {
+  const { user, profile } = useAuth();
+  const firstName = getFirstName(profile, user);
+
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-          Hello, Admin! <span className="inline-block animate-pulse">👋</span>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          Hello, {firstName}!
         </h1>
         <p className="mt-1 text-sm text-muted-foreground md:text-base">
           S&amp;R Estate Agents — leads, appraisals &amp; listings across Australia
@@ -29,8 +33,7 @@ export default function AdminDashboard() {
         </div>
 
         <div className="space-y-5 md:space-y-6">
-          <CalendarCard />
-          <UpcomingPickups />
+          <AdminCalendarPanel />
           <VehicleAvailability />
         </div>
       </div>

@@ -23,7 +23,7 @@ export const PerformanceChart = () => {
   const max = 110;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+    <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-card">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold">Lead &amp; Appraisal Performance</h2>
@@ -38,7 +38,7 @@ export const PerformanceChart = () => {
               Inquiries
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-muted-foreground" />
+              <span className="h-2.5 w-2.5 rounded-sm bg-secondary" />
               Appraisals
             </div>
           </div>
@@ -69,7 +69,7 @@ export const PerformanceChart = () => {
               onMouseEnter={() => setHover(i)}
             >
               {hover === i && (
-                <div className="animate-fade-in absolute -top-16 z-10 whitespace-nowrap rounded-xl bg-foreground px-3 py-2 text-xs text-background shadow-elevated">
+                <div className="animate-fade-in absolute -top-16 z-10 whitespace-nowrap rounded-xl bg-secondary px-3 py-2 text-xs text-secondary-foreground shadow-elevated">
                   <div className="flex gap-3">
                     <div>
                       <div className="text-[10px] opacity-60">Inquiries</div>
@@ -88,7 +88,7 @@ export const PerformanceChart = () => {
                   style={{ height: `${(d.inquiries / max) * 100}%` }}
                 />
                 <div
-                  className={`w-2 rounded-t-md transition-all md:w-3 ${hover === i ? "bg-muted-foreground" : "bg-muted-foreground/60 group-hover:bg-muted-foreground"}`}
+                  className={`w-2 rounded-t-md transition-all md:w-3 ${hover === i ? "bg-secondary" : "bg-secondary/50 group-hover:bg-secondary"}`}
                   style={{ height: `${(d.appraisals / max) * 100}%` }}
                 />
               </div>

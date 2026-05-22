@@ -25,14 +25,14 @@ const pipeline = [
     value: 24,
     total: 86,
     icon: Building2,
-    color: "bg-foreground",
+    color: "bg-secondary",
     change: "Stable",
     href: "/commercial/for-sale",
   },
 ];
 
 export const VehicleAvailability = () => (
-  <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+  <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-card">
     <div className="mb-5 flex items-center justify-between">
       <div>
         <h3 className="font-bold">Listing Pipeline</h3>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 
-import { ScrollToHeroButton } from "@/components/scroll-to-hero-button";
-import { SocialSidebar } from "@/components/social-sidebar";
+import { AppChrome } from "@/components/app-chrome";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -49,8 +48,7 @@ export default function RootLayout({
           storageKey="sr-admin-theme"
         >
           {children}
-          <SocialSidebar />
-          <ScrollToHeroButton />
+          <AppChrome />
         </ThemeProvider>
       </body>
     </html>
