@@ -3,20 +3,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Phone } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 
 import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
+import navLogoDark from "@/logo/S&REstateAgentsLogoD1Z1.png";
 import { AboutNavDropdown } from "@/components/about-nav-dropdown";
 import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
 import { RentalNavDropdown } from "@/components/rental-nav-dropdown";
 import { ResidentialNavDropdown } from "@/components/residential-nav-dropdown";
+import { aboutNavLinks } from "@/lib/about-nav-links";
+import { commercialNavLinks } from "@/lib/commercial-nav-links";
 import { navActiveDotClass, navTriggerClass } from "@/lib/nav-link-styles";
 import type { NavTheme } from "@/lib/nav-link-styles";
+import { rentalNavLinks } from "@/lib/rental-nav-links";
+import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 24;
 
 const rightLinks = [{ label: "Articles", href: "/#blogs" }] as const;
+
+const mobileNavSections = [
+  { label: "Residential" as const, links: residentialNavLinks },
+  { label: "Commercial" as const, links: commercialNavLinks },
+  { label: "Rental" as const, links: rentalNavLinks },
+  { label: "About" as const, links: aboutNavLinks },
+];
 
 type ActiveLabel = "Residential" | "Commercial" | "Rental" | "About";
 
@@ -60,6 +72,8 @@ export function HeroNavBar({
   solid = false,
 }: HeroNavBarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedSection, setExpandedSection] = useState<ActiveLabel | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -68,6 +82,21 @@ export function HeroNavBar({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      setExpandedSection(activeLabel);
+    } else {
+      setExpandedSection(null);
+    }
+  }, [mobileOpen, activeLabel]);
 
   const theme: NavTheme = "dark";
   const showSolidBg = scrolled || solid;
@@ -95,7 +124,7 @@ export function HeroNavBar({
         />
       </Link>
 
-      <div className="ml-auto flex items-center gap-5 sm:gap-6 lg:gap-8">
+      <div className="ml-auto flex items-center gap-3 sm:gap-4 md:gap-5 lg:gap-8">
         <div className="hidden items-center gap-4 md:flex lg:gap-5">
           <ResidentialNavDropdown active={activeLabel === "Residential"} theme={theme} />
           <CommercialNavDropdown active={activeLabel === "Commercial"} theme={theme} />
@@ -106,22 +135,131 @@ export function HeroNavBar({
           <AboutNavDropdown active={activeLabel === "About"} theme={theme} />
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
-          <a
-            href="tel:+61395559991"
-            aria-label="Call us"
-            className="text-white/90 transition hover:text-white"
-          >
-            <Phone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
-          </a>
-          <Link
-            href="/about"
-            className="whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/20 sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
-          >
-            Book a Consultation
-          </Link>
-        </div>
+        <button
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen(true)}
+          className="grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-white/10 text-white backdrop-blur-sm transition hover:bg-white/20 md:hidden"
+        >
+          <Menu className="h-5 w-5" strokeWidth={1.5} />
+        </button>
+
+        <a
+          href="tel:+61395559991"
+          aria-label="Call us"
+          className="text-white/90 transition hover:text-white"
+        >
+          <Phone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.5} />
+        </a>
+        <Link
+          href="/#contact"
+          className="hidden whitespace-nowrap rounded-full border border-white/70 bg-white/10 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/20 sm:inline-flex sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
+        >
+          Book a Consultation
+        </Link>
       </div>
+
+      {mobileOpen ? (
+        <div className="fixed inset-0 z-[110] md:hidden">
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="absolute inset-0 bg-black/80"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="absolute inset-y-0 right-0 flex w-[min(100vw,20rem)] flex-col overflow-y-auto border-l border-border bg-background shadow-xl">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <Image
+                src={navLogoDark}
+                alt="S&R Estate Agents"
+                width={140}
+                height={42}
+                className="h-8 w-auto object-contain object-left"
+              />
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
+                className="grid h-9 w-9 place-items-center rounded-full text-foreground transition hover:bg-muted"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <nav className="flex-1 px-3 py-4" aria-label="Mobile">
+              {mobileNavSections.map((section) => {
+                const isOpen = expandedSection === section.label;
+
+                return (
+                  <div key={section.label} className="border-b border-border/60">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() =>
+                        setExpandedSection(isOpen ? null : section.label)
+                      }
+                      className="flex w-full cursor-pointer items-center justify-between px-2 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-foreground"
+                    >
+                      {section.label}
+                      <span
+                        className={cn(
+                          "text-muted-foreground transition",
+                          isOpen && "rotate-45",
+                        )}
+                      >
+                        +
+                      </span>
+                    </button>
+                    {isOpen ? (
+                      <ul className="space-y-0.5 pb-3 pl-2">
+                        {section.links.map((link) => (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block rounded-lg px-2 py-2.5 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                );
+              })}
+
+              <div className="border-b border-border/60 px-2 py-3.5">
+                <Link
+                  href="/#blogs"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-sm font-medium uppercase tracking-[0.14em] text-foreground"
+                >
+                  Articles
+                </Link>
+              </div>
+            </nav>
+
+            <div className="space-y-3 border-t border-border p-5">
+              <Link
+                href="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className="flex w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+              >
+                Book a Consultation
+              </Link>
+              <a
+                href="tel:+61395559991"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-foreground transition hover:bg-muted"
+              >
+                <Phone className="h-4 w-4" strokeWidth={1.5} />
+                Call 03 9555 9991
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </nav>
   );
 }
