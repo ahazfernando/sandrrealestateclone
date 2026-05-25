@@ -15,6 +15,7 @@ import {
 
 import propertyHeroBackdrop from "@/assets/realtorteam/6181ff8342d912a3ef2e960d931d32cd.webp";
 import { HeroNavBar } from "@/components/hero-nav-bar";
+import { PropertyListingCard } from "@/components/listings/property-listing-card";
 import { PropertyRealtorsSection } from "@/components/property-realtors-section";
 import {
   Breadcrumb,
@@ -24,6 +25,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { categoryToVariant } from "@/lib/listing-category";
 import { formatAudRentWeekly, formatAudSalePrice } from "@/lib/currency";
 import { getPropertyImageSrc } from "@/lib/listing-mappers";
 import { getPropertyGalleryImages, type Property } from "@/lib/properties";
@@ -75,6 +77,9 @@ function PropertyBreadcrumb({ property }: { property: Property }) {
 
 export function PropertyMasterview({ property, similar = [] }: PropertyMasterviewProps) {
   const galleryImages = getPropertyGalleryImages(property, 5);
+  const listingVariant = property.listingCategory
+    ? categoryToVariant(property.listingCategory)
+    : "residential";
   const isRental = property.isRental ?? false;
   const displayPrice = isRental
     ? formatAudRentWeekly(property.priceValue)
@@ -220,22 +225,13 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
                   <h2 className="mb-4 text-lg font-semibold lg:text-xl">
                     Properties available in the same area
                   </h2>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     {similar.map((p) => (
-                      <Link
+                      <PropertyListingCard
                         key={p.id}
-                        href={`/properties/${p.id}`}
-                        className="group relative block h-52 overflow-hidden rounded-xl sm:h-56 lg:h-64"
-                      >
-                        <Image
-                          src={p.img}
-                          alt={p.title}
-                          fill
-                          className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                          sizes="(max-width: 1024px) 50vw, 280px"
-                          unoptimized={typeof p.img === "string"}
-                        />
-                      </Link>
+                        property={p}
+                        variant={listingVariant}
+                      />
                     ))}
                   </div>
                 </div>
@@ -243,12 +239,23 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
             </div>
 
             <aside className="h-fit rounded-2xl border border-neutral-200 bg-white p-6 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] lg:sticky lg:top-28 lg:p-7">
-              <h3 className="text-xl font-semibold">{property.address}</h3>
-              <p className="mt-1 text-xs text-neutral-500">
-                {property.type} • {property.features[0] ?? property.type} •{" "}
-                {property.locationTagline ?? "Great location"}
-              </p>
-              <p className="mt-3 text-lg font-semibold">{displayPrice}</p>
+              <h3 className="text-xl font-semibold leading-snug">{property.address}</h3>
+              <p className="mt-2 font-medium text-neutral-800">{property.title}</p>
+              <p className="mt-1 text-sm text-neutral-500">{property.location}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-neutral-900 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white">
+                  {property.type}
+                </span>
+                {property.locationTagline ? (
+                  <span className="text-xs text-neutral-500">{property.locationTagline}</span>
+                ) : null}
+              </div>
+              <p className="mt-4 text-lg font-semibold">{displayPrice}</p>
+
+              <PropertySidebarSpecs
+                property={property}
+                isCommercial={listingVariant === "commercial"}
+              />
 
               {isRental ? (
                 <>
@@ -341,6 +348,88 @@ function Feature({ icon, label, value }: { icon: React.ReactNode; label: string;
         {icon}
         {value}
       </span>
+    </div>
+  );
+}
+
+function SidebarSpec({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-xl border border-neutral-200 bg-neutral-50/60 px-3 py-2.5">
+      <span className="text-[11px] text-neutral-500">{label}</span>
+      <span className="mt-1 flex items-center gap-1.5 text-sm font-medium text-neutral-900">
+        {icon}
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function PropertySidebarSpecs({
+  property,
+  isCommercial,
+}: {
+  property: Property;
+  isCommercial: boolean;
+}) {
+  const specs = isCommercial
+    ? [
+        {
+          icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "House Area",
+          value: formatSqm(property.sqm),
+        },
+        {
+          icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Land Area",
+          value: formatSqm(property.landSqm ?? 0),
+        },
+        {
+          icon: <Car className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Parking",
+          value: formatMetricCount(property.parking),
+        },
+      ]
+    : [
+        {
+          icon: <Bed className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Bedrooms",
+          value: formatMetricCount(property.beds),
+        },
+        {
+          icon: <Bath className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Bathrooms",
+          value: formatMetricCount(property.baths),
+        },
+        {
+          icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "House Area",
+          value: formatSqm(property.sqm),
+        },
+        {
+          icon: <Car className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Parking",
+          value: formatMetricCount(property.parking),
+        },
+        {
+          icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
+          label: "Land Area",
+          value: formatSqm(property.landSqm ?? 0),
+        },
+      ];
+
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-2.5">
+      {specs.map((spec) => (
+        <SidebarSpec key={spec.label} icon={spec.icon} label={spec.label} value={spec.value} />
+      ))}
     </div>
   );
 }

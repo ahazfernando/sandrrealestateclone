@@ -8,25 +8,6 @@ import type { Property } from "@/lib/properties";
 
 export const commercialProperties: Property[] = [
   {
-    id: "collins-street-tower-level-24",
-    img: listingOne,
-    gallery: [listingOne, galleryOne],
-    title: "Collins Street Tower, Level 24",
-    price: "$4.2M",
-    priceValue: 4_200_000,
-    location: "Collins St, Melbourne CBD VIC 3000",
-    address: "LEVEL 24, 120 COLLINS ST, MELBOURNE VIC 3000",
-    state: "VIC",
-    city: "melbourne",
-    beds: 0,
-    baths: 0,
-    parking: 4,
-    garage: 0,
-    sqm: 1240,
-    type: "Office",
-    features: ["Office", "1,240 sqm", "CBD", "Fitted"],
-  },
-  {
     id: "southbank-waterfront-retail",
     img: listingTwo,
     gallery: [listingTwo, galleryTwo],

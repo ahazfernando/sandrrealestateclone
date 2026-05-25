@@ -22,10 +22,13 @@ import { rentalNavLinks } from "@/lib/rental-nav-links";
 import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
 
-const rightLinks = [
-  { label: "Off Market", href: "/off-market" },
-  { label: "Blog", href: "/blog" },
-] as const;
+const offMarketLink = { label: "Off Market", href: "/off-market" } as const;
+
+const rightLinks = [{ label: "Blog", href: "/blog" }] as const;
+
+function isNavPathActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 const mobileNavSections = [
   { label: "Residential" as const, links: residentialNavLinks },
@@ -124,9 +127,9 @@ export function HeroNavBar({
 
   const theme: NavTheme = "dark";
   const pathname = usePathname();
-  const rightLinkActive = rightLinks.some(
-    (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
-  );
+  const offMarketActive = isNavPathActive(pathname, offMarketLink.href);
+  const rightLinkActive =
+    offMarketActive || rightLinks.some((link) => isNavPathActive(pathname, link.href));
 
   return (
     <nav
@@ -160,6 +163,12 @@ export function HeroNavBar({
             active={!rightLinkActive && activeLabel === "Residential"}
             theme={theme}
           />
+          <NavLink
+            label={offMarketLink.label}
+            href={offMarketLink.href}
+            theme={theme}
+            active={offMarketActive}
+          />
           <CommercialNavDropdown
             active={!rightLinkActive && activeLabel === "Commercial"}
             theme={theme}
@@ -171,7 +180,7 @@ export function HeroNavBar({
               label={link.label}
               href={link.href}
               theme={theme}
-              active={pathname === link.href || pathname.startsWith(`${link.href}/`)}
+              active={isNavPathActive(pathname, link.href)}
             />
           ))}
           <AboutNavDropdown active={!rightLinkActive && activeLabel === "About"} theme={theme} />
@@ -230,38 +239,54 @@ export function HeroNavBar({
             </div>
 
             <nav className="flex-1 px-3 py-4" aria-label="Mobile">
-              {mobileNavSections.map((section) => {
+              {mobileNavSections.map((section, index) => {
                 const isOpen = expandedSection === section.label;
 
                 return (
-                  <div key={section.label} className="border-b border-border/60">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setExpandedSection(isOpen ? null : section.label)}
-                      className="flex w-full cursor-pointer items-center justify-between px-2 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-foreground"
-                    >
-                      {section.label}
-                      <span
-                        className={cn("text-muted-foreground transition", isOpen && "rotate-45")}
+                  <div key={section.label}>
+                    <div className="border-b border-border/60">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setExpandedSection(isOpen ? null : section.label)}
+                        className="flex w-full cursor-pointer items-center justify-between px-2 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-foreground"
                       >
-                        +
-                      </span>
-                    </button>
-                    {isOpen ? (
-                      <ul className="space-y-0.5 pb-3 pl-2">
-                        {section.links.map((link) => (
-                          <li key={link.href}>
-                            <Link
-                              href={link.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="block rounded-lg px-2 py-2.5 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
-                            >
-                              {link.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                        {section.label}
+                        <span
+                          className={cn("text-muted-foreground transition", isOpen && "rotate-45")}
+                        >
+                          +
+                        </span>
+                      </button>
+                      {isOpen ? (
+                        <ul className="space-y-0.5 pb-3 pl-2">
+                          {section.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                href={link.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block rounded-lg px-2 py-2.5 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                              >
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                    {index === 0 ? (
+                      <div className="border-b border-border/60 px-2 py-3.5">
+                        <Link
+                          href={offMarketLink.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={cn(
+                            "text-sm font-medium uppercase tracking-[0.14em] text-foreground",
+                            offMarketActive && "text-primary",
+                          )}
+                        >
+                          {offMarketLink.label}
+                        </Link>
+                      </div>
                     ) : null}
                   </div>
                 );
@@ -274,8 +299,7 @@ export function HeroNavBar({
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "text-sm font-medium uppercase tracking-[0.14em] text-foreground",
-                      (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
-                        "text-primary",
+                      isNavPathActive(pathname, link.href) && "text-primary",
                     )}
                   >
                     {link.label}

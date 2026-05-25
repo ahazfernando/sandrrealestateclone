@@ -2,18 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import listingOne from "@/assets/realtorteam/fa3b630537e7c62e9797b11ed41710df 1.png";
 import listingTwo from "@/assets/realtorteam/6181ff8342d912a3ef2e960d931d32cd.webp";
 import listingThree from "@/personalresidence/b829dd6dd3c7ae7d88236bf28ac2e14b.webp";
 
 const listings = [
-  {
-    image: listingOne,
-    title: "Collins Street Tower, Level 24",
-    location: "Melbourne CBD, VIC",
-    type: "Office",
-    size: "1,240 sqm",
-  },
   {
     image: listingTwo,
     title: "Southbank Waterfront Retail",

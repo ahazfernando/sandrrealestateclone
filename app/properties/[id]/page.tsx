@@ -46,7 +46,13 @@ export default async function PropertyPage({ params }: PageProps) {
     ? categoryToVariant(property.listingCategory)
     : "residential";
   const catalogue = await getListingsForVariant(variant);
-  const similar = catalogue.filter((p) => p.id !== id).slice(0, 2);
+  const others = catalogue.filter((p) => p.id !== id);
+  const sameArea = others.filter(
+    (p) =>
+      (property.city && p.city === property.city) ||
+      (property.state && p.state === property.state),
+  );
+  const similar = (sameArea.length > 0 ? sameArea : others).slice(0, 4);
 
   return (
     <main>

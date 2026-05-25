@@ -12,16 +12,27 @@ const staticByVariant: Record<ListingVariant, Property[]> = {
   rental: rentalProperties,
 };
 
+/** Retired demo listing — exclude from catalogues and similar-property rows */
+const EXCLUDED_PROPERTY_IDS = new Set(["collins-street-tower-level-24"]);
+
+function withoutExcluded(properties: Property[]): Property[] {
+  return properties.filter((p) => !EXCLUDED_PROPERTY_IDS.has(p.id));
+}
+
 export async function getListingsForVariant(variant: ListingVariant): Promise<Property[]> {
   const category = variantToCategory(variant);
   const fromDb = await fetchListingsByCategory(category);
   if (fromDb.length > 0) {
-    return fromDb.map(listingToProperty);
+    return withoutExcluded(fromDb.map(listingToProperty));
   }
-  return getStaticPropertiesForVariant(variant);
+  return withoutExcluded(getStaticPropertiesForVariant(variant));
 }
 
 export async function getPropertyById(id: string): Promise<Property | undefined> {
+  if (EXCLUDED_PROPERTY_IDS.has(id)) {
+    return undefined;
+  }
+
   const fromDb = await fetchListingBySlug(id);
   if (fromDb) {
     return listingToProperty(fromDb);
