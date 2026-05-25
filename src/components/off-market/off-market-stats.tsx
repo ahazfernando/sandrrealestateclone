@@ -3,8 +3,8 @@ import { Eye, Lock, Shield, Users } from "lucide-react";
 const stats = [
   { icon: Lock, value: "100%", label: "Discreet campaigns" },
   { icon: Users, value: "2,400+", label: "Registered buyers" },
-  { icon: Eye, value: "48hr", label: "Avg. briefing turnaround" },
-  { icon: Shield, value: "15+", label: "Years off-market expertise" },
+  { icon: Eye, value: "24H", label: "Avg. briefing turnaround" },
+  { icon: Shield, value: "10+", label: "Years off-market expertise" },
 ] as const;
 
 export function OffMarketStats() {

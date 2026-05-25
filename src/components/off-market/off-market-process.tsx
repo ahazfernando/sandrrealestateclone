@@ -33,7 +33,7 @@ const steps = [
 
 export function OffMarketProcess() {
   return (
-    <section className="border-t border-border bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+    <section className="border-t border-border bg-muted/15 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">

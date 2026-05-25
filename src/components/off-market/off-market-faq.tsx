@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "How quickly will I hear about new stock?",
     answer:
-      "When a listing aligns with your brief, we aim to contact you within 48 hours with a summary pack. High-demand briefs may receive multiple introductions in a single week.",
+      "When a listing aligns with your brief, we aim to contact you within 24 hours with a summary pack. High-demand briefs may receive multiple introductions in a single week.",
   },
   {
     question: "Can I sell my property off-market too?",

@@ -1,12 +1,11 @@
-import Link from "next/link";
 // import skyscraper from "@/assets/skyscraper.jpg";
-import { formatAudSalePrice } from "@/lib/currency";
-import { properties, type Property } from "@/lib/properties";
 import agent1 from "@/assets/agent-1.jpg";
 import { AgentsSection } from "@/components/agents-section";
 import easy1 from "@/assets/easy-1.jpg";
 import easy2 from "@/assets/easy-2.jpg";
 import easy3 from "@/assets/easy-3.jpg";
+import { HomeExplorePropertiesSection } from "@/components/home-explore-properties-section";
+import { HomeOffMarketSection } from "@/components/home-off-market-section";
 import { HomeHero } from "@/components/home-hero";
 import { HomeDiscoverSection } from "@/components/home-discover-section";
 import { ContactSection } from "@/components/contact-section";
@@ -14,12 +13,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { KeyFeaturesSection } from "@/components/key-features-section";
 // import { TestimonialsSection } from "@/components/testimonials-section";
 import { WhyChooseSection } from "@/components/why-choose-section";
+import { getExploreTabProperties } from "@/lib/home-explore-listings";
 import {
   MapPin,
-  Plus,
-  Bed,
-  Bath,
-  Maximize,
   MessageSquare,
   Calendar,
   ChevronLeft,
@@ -30,7 +26,9 @@ function imageSrc(img: string | { src: string }) {
   return typeof img === "string" ? img : img.src;
 }
 
-export default function Home() {
+export default async function Home() {
+  const exploreListings = await getExploreTabProperties();
+
   return (
     <main className="min-h-screen bg-white text-foreground">
       <HomeHero />
@@ -39,7 +37,8 @@ export default function Home() {
       <KeyFeaturesSection />
       {/* <TestimonialsSection /> */}
       <HowItWorks />
-      <ExploreProperties />
+      <HomeExplorePropertiesSection listings={exploreListings} />
+      <HomeOffMarketSection />
       {/* <Brokerage /> */}
       <AgentsSection />
       <ContactSection />
@@ -47,16 +46,6 @@ export default function Home() {
     </main>
   );
 }
-
-const Pill = ({ children, active = false }: { children: React.ReactNode; active?: boolean }) => (
-  <button
-    className={`px-5 py-2 rounded-full text-sm whitespace-nowrap transition ${
-      active ? "bg-primary text-primary-foreground" : "bg-card border border-border hover:bg-muted"
-    }`}
-  >
-    {children}
-  </button>
-);
 
 // Previous home Hero section replaced by <HomeHero /> (see src/components/home-hero.tsx)
 
@@ -156,89 +145,6 @@ function HowItWorks() {
         </div>
       </div>
     </section>
-  );
-}
-
-function ExploreProperties() {
-  const types = [
-    "All Type",
-    "Industrial House",
-    "Apartment",
-    "Apartment",
-    "Villa",
-    "Duplex",
-    "Warehouse",
-    "Resort",
-  ];
-  return (
-    <section id="properties" className="scroll-mt-28 px-4 mt-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-end justify-between mb-8">
-          <h2 className="font-display text-4xl md:text-5xl">Explore Our Latest property</h2>
-          <a href="#" className="text-sm underline underline-offset-4">
-            See all
-          </a>
-        </div>
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8">
-          {types.map((t, i) => (
-            <Pill key={i} active={i === 0}>
-              {t}
-            </Pill>
-          ))}
-          <button className="w-9 h-9 rounded-full bg-card border border-border flex items-center justify-center shrink-0">
-            <Plus className="w-4 h-4" />
-          </button>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {properties.map((p) => (
-            <PropertyCard key={p.id} property={p} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PropertyCard({ property }: { property: Property }) {
-  const href = `/properties/${property.id}`;
-
-  return (
-    <Link
-      href={href}
-      className="group block bg-card rounded-2xl overflow-hidden border border-border transition hover:border-foreground/20 hover:shadow-md"
-    >
-      <div className="relative aspect-[4/3]">
-        <img
-          src={imageSrc(property.img)}
-          alt={property.title}
-          className="w-full h-full object-cover transition duration-300 group-hover:scale-[1.02]"
-          loading="lazy"
-        />
-      </div>
-      <div className="p-5">
-        <div className="flex items-start justify-between mb-3">
-          <div>
-            <span className="text-lg font-medium">{formatAudSalePrice(property.priceValue)}</span>
-          </div>
-          <span className="border border-border rounded-full px-4 py-1 text-xs group-hover:bg-muted">
-            View
-          </span>
-        </div>
-        <h3 className="font-medium mb-1">{property.title}</h3>
-        <p className="text-xs text-muted-foreground mb-4">{property.location}</p>
-        <div className="flex items-center gap-4 text-xs text-muted-foreground border-t border-border pt-3">
-          <span className="flex items-center gap-1">
-            <Bed className="w-3.5 h-3.5" /> {property.beds} Beds
-          </span>
-          <span className="flex items-center gap-1">
-            <Bath className="w-3.5 h-3.5" /> {property.baths} Bathrooms
-          </span>
-          <span className="flex items-center gap-1">
-            <Maximize className="w-3.5 h-3.5" /> {property.sqm} ㎡
-          </span>
-        </div>
-      </div>
-    </Link>
   );
 }
 

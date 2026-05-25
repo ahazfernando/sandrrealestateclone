@@ -16,14 +16,14 @@ export function OffMarketPropertyCard({ property, featured = false }: OffMarketP
     <Link
       href={`/properties/${property.id}`}
       className={cn(
-        "group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-white/25 hover:bg-white/[0.06]",
-        featured && "lg:col-span-2 lg:row-span-2",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-white/25 hover:bg-white/[0.06]",
+        featured && "lg:col-span-2",
       )}
     >
       <div
         className={cn(
-          "relative overflow-hidden bg-black/40",
-          featured ? "aspect-[16/11] lg:aspect-auto lg:min-h-[420px]" : "aspect-[4/3]",
+          "relative shrink-0 overflow-hidden bg-black/40",
+          featured ? "aspect-[2/1] sm:aspect-[21/9]" : "aspect-[4/3]",
         )}
       >
         <Image
@@ -49,12 +49,7 @@ export function OffMarketPropertyCard({ property, featured = false }: OffMarketP
         </div>
       </div>
 
-      <div
-        className={cn(
-          "p-5 text-white sm:p-6",
-          featured && "lg:absolute lg:bottom-0 lg:left-0 lg:right-0",
-        )}
-      >
+      <div className="flex flex-1 flex-col p-5 text-white sm:p-6">
         <p className="text-lg font-semibold sm:text-xl">
           {formatSalePrice(property.priceValue)}
           <span className="ml-2 text-xs font-normal uppercase tracking-[0.14em] text-white/50">
@@ -71,7 +66,7 @@ export function OffMarketPropertyCard({ property, featured = false }: OffMarketP
         </h3>
         <p className="mt-1 text-sm text-white/60">{property.location}</p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
           <div className="flex items-center gap-4 text-xs text-white/55">
             <span className="flex items-center gap-1">
               <Bed className="h-3.5 w-3.5" />

@@ -40,7 +40,7 @@ export function OffMarketListings({ properties }: OffMarketListingsProps) {
         </div>
 
         {properties.length > 0 ? (
-          <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:grid-rows-2">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
             {featured ? <OffMarketPropertyCard property={featured} featured /> : null}
             {rest.map((property) => (
               <OffMarketPropertyCard key={property.id} property={property} />

@@ -1,5 +1,5 @@
 import { getListingsForVariant } from "@/lib/get-property";
-import { leasedProperties, soldProperties } from "@/lib/page-properties";
+import { soldProperties } from "@/lib/page-properties";
 import { properties, type Property } from "@/lib/properties";
 import { rentalProperties } from "@/lib/rental-properties";
 
