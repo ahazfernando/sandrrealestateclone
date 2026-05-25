@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 
 import colomboPortCity from "@/home/ColomboPortCity.jpeg";
-import heroImage from "@/home/generate_me_this_image_2K_202605222145.jpeg";
+import heroImage from "@/home/OffshoreStaffing.jpeg";
 import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 import { HeroNavBar } from "@/components/hero-nav-bar";
 import { OFF_MARKET_AUSTRALIA_INTRO } from "@/lib/off-market-regions";

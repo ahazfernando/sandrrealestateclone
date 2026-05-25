@@ -10,7 +10,7 @@ const stats = [
 export function OffMarketStats() {
   return (
     <section className="border-b border-border bg-[#070A0D] text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-[100rem] grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
         {stats.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
