@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { AgentsSection } from "@/components/agents-section";
-import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { ForSaleHero } from "@/components/for-sale-hero";
 import { ForSaleListings } from "@/components/for-sale-listings";
@@ -28,7 +27,6 @@ export default function ForSalePage() {
         backgroundAlt="S&R Estate Agents residential specialists"
       />
       <OverviewProcessSection content={residentialProcessContent} />
-      <ClientReviewsSection />
       <AgentsSection className="mt-0 border-t border-border bg-white py-16 sm:py-20 lg:py-24" />
       <SiteFooter />
     </main>

@@ -17,6 +17,7 @@ export type ListingRecord = {
   parking: number;
   garage: number;
   sqm: number;
+  landSqm: number;
   features: string[];
   description: string;
   imageUrls: string[];
@@ -49,6 +50,7 @@ export type ListingFormValues = {
   parking: number;
   garage: number;
   sqm: number;
+  landSqm: number;
   features: string;
   description: string;
   imageUrls: string[];

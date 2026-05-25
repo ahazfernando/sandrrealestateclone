@@ -27,7 +27,7 @@ export default function AboutPage() {
       <AboutTeamSection />
       <AboutServicesSection />
       <AboutCtaSection />
-      <PageFooterStack metricsAlt="S&R Estate Agents team" showReviews={false} />
+      <PageFooterStack metricsAlt="S&R Estate Agents team" />
     </main>
   );
 }

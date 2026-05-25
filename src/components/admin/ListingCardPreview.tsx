@@ -32,7 +32,7 @@ function formToPreviewProperty(category: ListingCategory, form: ListingFormValue
     parking: form.parking,
     garage: form.garage,
     sqm: form.sqm,
-    type: form.type.trim() || "House",
+    type: form.type.trim() || "For Sale",
     features: parseFeaturesInput(form.features),
     listingCategory: category,
     isRental: isRentalCategory(category),

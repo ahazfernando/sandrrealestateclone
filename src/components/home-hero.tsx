@@ -8,8 +8,9 @@ import heroLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 
 const locations = [
   { label: "Melbourne", href: "/#properties" },
-  { label: "Victoria", href: "/#properties" },
-  { label: "Sydney", href: "/#properties" },
+  { label: "Brisbane", href: "/#properties" },
+  { label: "Gold Coast", href: "/#properties" },
+  { label: "Overseas investments", href: "/off-market" },
 ] as const;
 
 export function HomeHero() {
@@ -44,13 +45,15 @@ export function HomeHero() {
               The most followed luxury real estate brand in Australia
             </p>
 
-            <div className="mt-10 flex items-stretch overflow-hidden rounded-sm border border-white/20 bg-black/35 backdrop-blur-sm">
+            <div className="mt-10 flex max-w-[min(100%,36rem)] flex-wrap items-stretch justify-center overflow-hidden rounded-sm border border-white/20 bg-black/35 backdrop-blur-sm sm:max-w-none sm:flex-nowrap">
               {locations.map((location, index) => (
                 <div key={location.label} className="flex items-stretch">
-                  {index > 0 && <span aria-hidden className="w-px self-stretch bg-white/25" />}
+                  {index > 0 && (
+                    <span aria-hidden className="hidden w-px self-stretch bg-white/25 sm:block" />
+                  )}
                   <Link
                     href={location.href}
-                    className="px-6 py-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-white/10 sm:px-8 sm:text-[11px] sm:tracking-[0.24em]"
+                    className="px-4 py-3 text-[10px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-white/10 sm:px-6 sm:text-[11px] sm:tracking-[0.24em] lg:px-8"
                   >
                     {location.label}
                   </Link>

@@ -33,14 +33,14 @@ type PropertyMasterviewProps = {
   similar?: Property[];
 };
 
-const BED_LABELS = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
-
-function bedLabel(count: number) {
-  return BED_LABELS[count] ?? String(count);
+function formatMetricCount(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  return Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
 }
 
-function sqftFromSqm(sqm: number) {
-  return Math.round(sqm * 10.764).toLocaleString();
+function formatSqm(value: number): string {
+  if (!value) return "—";
+  return `${value.toLocaleString("en-AU")} m²`;
 }
 
 function PropertyBreadcrumb({ property }: { property: Property }) {
@@ -75,12 +75,10 @@ function PropertyBreadcrumb({ property }: { property: Property }) {
 
 export function PropertyMasterview({ property, similar = [] }: PropertyMasterviewProps) {
   const galleryImages = getPropertyGalleryImages(property, 5);
-  const parkingLabel = property.garage > 0 ? "Indoor" : "Outdoor";
   const isRental = property.isRental ?? false;
   const displayPrice = isRental
     ? formatAudRentWeekly(property.priceValue)
     : formatAudSalePrice(property.priceValue);
-  const safetyScore = property.areaSafetyScore ?? 4;
   const description =
     property.description ??
     `${property.type} at ${property.location}. This ${property.beds}-bedroom, ${property.baths}-bathroom home offers ${property.sqm} m² of living space. Ideal for families and professionals seeking a premium address.`;
@@ -179,34 +177,32 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
                 </div>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 divide-x divide-neutral-200 rounded-2xl border border-neutral-200 sm:grid-cols-5 lg:mt-10">
+              <div className="mt-8 grid grid-cols-2 divide-x divide-y divide-neutral-200 rounded-2xl border border-neutral-200 sm:grid-cols-5 sm:divide-y-0 lg:mt-10">
                 <Feature
                   icon={<Bed className="h-4 w-4" />}
                   label="Bedroom"
-                  value={bedLabel(property.beds)}
+                  value={formatMetricCount(property.beds)}
                 />
                 <Feature
                   icon={<Bath className="h-4 w-4" />}
                   label="Bathroom"
-                  value={bedLabel(property.baths)}
+                  value={formatMetricCount(property.baths)}
                 />
                 <Feature
                   icon={<Square className="h-4 w-4" />}
-                  label="Area"
-                  value={`${sqftFromSqm(property.sqm)} ft`}
+                  label="House Area"
+                  value={formatSqm(property.sqm)}
                 />
-                <Feature icon={<Car className="h-4 w-4" />} label="Parking" value={parkingLabel} />
-                <div className="col-span-2 flex flex-col justify-center px-4 py-3 sm:col-span-1">
-                  <span className="text-xs text-neutral-500">Area safety</span>
-                  <div className="mt-2 flex gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`h-2 w-6 rounded ${i < safetyScore ? "bg-green-400" : "bg-neutral-200"}`}
-                      />
-                    ))}
-                  </div>
-                </div>
+                <Feature
+                  icon={<Car className="h-4 w-4" />}
+                  label="Parking"
+                  value={formatMetricCount(property.parking)}
+                />
+                <Feature
+                  icon={<Square className="h-4 w-4" />}
+                  label="Land Area"
+                  value={formatSqm(property.landSqm ?? 0)}
+                />
               </div>
 
               <div className="mt-8 lg:mt-10">

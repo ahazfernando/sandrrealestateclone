@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useNavScrolled, usePastHero } from "@/hooks/use-nav-scrolled";
@@ -21,7 +22,10 @@ import { rentalNavLinks } from "@/lib/rental-nav-links";
 import { residentialNavLinks } from "@/lib/residential-nav-links";
 import { cn } from "@/lib/utils";
 
-const rightLinks = [{ label: "Blog", href: "/blog" }] as const;
+const rightLinks = [
+  { label: "Off Market", href: "/off-market" },
+  { label: "Blog", href: "/blog" },
+] as const;
 
 const mobileNavSections = [
   { label: "Residential" as const, links: residentialNavLinks },
@@ -119,6 +123,10 @@ export function HeroNavBar({
   }, [mobileOpen, activeLabel]);
 
   const theme: NavTheme = "dark";
+  const pathname = usePathname();
+  const rightLinkActive = rightLinks.some(
+    (link) => pathname === link.href || pathname.startsWith(`${link.href}/`),
+  );
 
   return (
     <nav
@@ -148,13 +156,25 @@ export function HeroNavBar({
 
       <div className="ml-auto flex items-center gap-3 sm:gap-4 md:gap-5 lg:gap-8">
         <div className="hidden items-center gap-4 md:flex lg:gap-5">
-          <ResidentialNavDropdown active={activeLabel === "Residential"} theme={theme} />
-          <CommercialNavDropdown active={activeLabel === "Commercial"} theme={theme} />
-          <RentalNavDropdown active={activeLabel === "Rental"} theme={theme} />
+          <ResidentialNavDropdown
+            active={!rightLinkActive && activeLabel === "Residential"}
+            theme={theme}
+          />
+          <CommercialNavDropdown
+            active={!rightLinkActive && activeLabel === "Commercial"}
+            theme={theme}
+          />
+          <RentalNavDropdown active={!rightLinkActive && activeLabel === "Rental"} theme={theme} />
           {rightLinks.map((link) => (
-            <NavLink key={link.label} label={link.label} href={link.href} theme={theme} />
+            <NavLink
+              key={link.label}
+              label={link.label}
+              href={link.href}
+              theme={theme}
+              active={pathname === link.href || pathname.startsWith(`${link.href}/`)}
+            />
           ))}
-          <AboutNavDropdown active={activeLabel === "About"} theme={theme} />
+          <AboutNavDropdown active={!rightLinkActive && activeLabel === "About"} theme={theme} />
         </div>
 
         <button
@@ -247,15 +267,21 @@ export function HeroNavBar({
                 );
               })}
 
-              <div className="border-b border-border/60 px-2 py-3.5">
-                <Link
-                  href="/blog"
-                  onClick={() => setMobileOpen(false)}
-                  className="text-sm font-medium uppercase tracking-[0.14em] text-foreground"
-                >
-                  Blog
-                </Link>
-              </div>
+              {rightLinks.map((link) => (
+                <div key={link.href} className="border-b border-border/60 px-2 py-3.5">
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      "text-sm font-medium uppercase tracking-[0.14em] text-foreground",
+                      (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
+                        "text-primary",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </div>
+              ))}
             </nav>
 
             <div className="space-y-3 border-t border-border p-5">

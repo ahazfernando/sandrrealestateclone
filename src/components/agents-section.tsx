@@ -1,27 +1,32 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { ArrowUpRight, Building2, ChevronLeft, ChevronRight, UserRound } from "lucide-react";
 
-import agent01 from "@/estateagents/RealEstateAgent01.jpg";
-import agent02 from "@/estateagents/RealEstateAgent02.webp";
-import agent03 from "@/estateagents/RealEstateAgent03.jpg";
-import agent04 from "@/estateagents/RealEstateAgent04.jpg";
-import agent05 from "@/estateagents/RealEstateAgent05.jpg";
+import { AgentExperienceModal } from "@/components/agent-experience-modal";
 import personRealEstate from "@/people/PersonRealEstate.png";
+import { estateAgents, type EstateAgent } from "@/lib/estate-agents";
 import { cn } from "@/lib/utils";
-
-const agents = [
-  { name: "James Mitchell", image: agent01, alt: "James Mitchell, estate agent" },
-  { name: "Olivia Carter", image: agent02, alt: "Olivia Carter, estate agent" },
-  { name: "Daniel Brooks", image: agent03, alt: "Daniel Brooks, estate agent" },
-  { name: "Emily Lawson", image: agent04, alt: "Emily Lawson, estate agent" },
-  { name: "Michael Torres", image: agent05, alt: "Michael Torres, estate agent" },
-] as const;
 
 type AgentsSectionProps = {
   className?: string;
 };
 
 export function AgentsSection({ className }: AgentsSectionProps = {}) {
+  const [selectedAgent, setSelectedAgent] = useState<EstateAgent | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const openAgentModal = (agent: EstateAgent) => {
+    setSelectedAgent(agent);
+    setModalOpen(true);
+  };
+
+  const handleModalOpenChange = (open: boolean) => {
+    setModalOpen(open);
+    if (!open) setSelectedAgent(null);
+  };
+
   return (
     <section className={cn("mt-24 px-4 sm:px-6 lg:px-8", className)}>
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-10">
@@ -68,9 +73,9 @@ export function AgentsSection({ className }: AgentsSectionProps = {}) {
         <div className="flex flex-col lg:col-span-8 xl:col-span-9">
           <div className="mb-6 flex items-start justify-between">
             <h2 className="font-display text-4xl md:text-5xl">
-              Contact With
+              Our Roster of
               <br />
-              Our Top Agents
+              Talented Agents
             </h2>
             <div className="flex gap-2">
               <button
@@ -91,12 +96,19 @@ export function AgentsSection({ className }: AgentsSectionProps = {}) {
           </div>
 
           <p className="mb-8 max-w-md text-sm text-muted-foreground">
-            Our expert real estate agents are here to guide you every step of the way.
+            Our expert real estate agents are here to guide you every step of the way. Select an
+            agent to view their career timeline.
           </p>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {agents.map((agent) => (
-              <div key={agent.name} className="rounded-2xl border border-border bg-card p-3">
+            {estateAgents.map((agent) => (
+              <button
+                key={agent.name}
+                type="button"
+                onClick={() => openAgentModal(agent)}
+                className="group origin-center rounded-2xl border border-border bg-card p-3 text-left transition duration-300 ease-out hover:scale-[1.04] hover:border-foreground/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                aria-label={`View experience timeline for ${agent.name}`}
+              >
                 <div className="relative mb-3 aspect-square overflow-hidden rounded-xl">
                   <Image
                     src={agent.image}
@@ -107,13 +119,13 @@ export function AgentsSection({ className }: AgentsSectionProps = {}) {
                   />
                 </div>
                 <div className="text-xs font-medium">{agent.name}</div>
-                <div className="text-[10px] text-muted-foreground">Agents</div>
-              </div>
+                <div className="text-[10px] text-muted-foreground">{agent.role}</div>
+              </button>
             ))}
           </div>
 
           <h1 className="font-display mt-10 flex max-w-3xl flex-wrap items-center gap-2 text-3xl leading-tight md:mt-12 md:gap-3 md:text-4xl lg:text-[2.75rem]">
-            Trusted advisors for Melbourne, Victoria, and beyond
+            Trusted dealers for Melbourne, Victoria, and beyond
             <ArrowUpRight
               className="h-7 w-7 shrink-0 md:h-8 md:w-8"
               strokeWidth={1.75}
@@ -122,6 +134,12 @@ export function AgentsSection({ className }: AgentsSectionProps = {}) {
           </h1>
         </div>
       </div>
+
+      <AgentExperienceModal
+        agent={selectedAgent}
+        open={modalOpen}
+        onOpenChange={handleModalOpenChange}
+      />
     </section>
   );
 }

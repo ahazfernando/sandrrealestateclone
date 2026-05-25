@@ -20,7 +20,7 @@ export default function AdminDashboard() {
           Hello, {firstName}!
         </h1>
         <p className="mt-1 text-sm text-muted-foreground md:text-base">
-          S&amp;R Estate Agents — leads, appraisals &amp; listings across Australia
+          S&amp;R Estate Agents leads, appraisals &amp; listings across Australia
         </p>
       </div>
 

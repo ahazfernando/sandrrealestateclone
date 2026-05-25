@@ -59,6 +59,14 @@ import type { ListingCategory, ListingFormValues, ListingRecord } from "@/types/
 
 const PAGE_SIZE = 10;
 
+const PROPERTY_TYPE_OPTIONS = ["For Sale", "Sold", "Leased/Rent"] as const;
+
+function normalizePropertyType(type: string): (typeof PROPERTY_TYPE_OPTIONS)[number] {
+  return (PROPERTY_TYPE_OPTIONS as readonly string[]).includes(type)
+    ? (type as (typeof PROPERTY_TYPE_OPTIONS)[number])
+    : "For Sale";
+}
+
 type PropertyListingsAdminPanelProps = {
   category: ListingCategory;
 };
@@ -380,11 +388,21 @@ export function PropertyListingsAdminPanel({ category }: PropertyListingsAdminPa
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="listing-type">Property type</Label>
-                    <Input
-                      id="listing-type"
-                      value={form.type}
-                      onChange={(e) => setForm((p) => ({ ...p, type: e.target.value }))}
-                    />
+                    <Select
+                      value={normalizePropertyType(form.type)}
+                      onValueChange={(value) => setForm((p) => ({ ...p, type: value }))}
+                    >
+                      <SelectTrigger id="listing-type">
+                        <SelectValue placeholder="Select property type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PROPERTY_TYPE_OPTIONS.map((option) => (
+                          <SelectItem key={option} value={option}>
+                            {option}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="grid gap-2 sm:col-span-2">
                     <Label htmlFor="listing-location">Location line</Label>
@@ -438,18 +456,29 @@ export function PropertyListingsAdminPanel({ category }: PropertyListingsAdminPa
                       id="listing-baths"
                       type="number"
                       min={0}
+                      step={0.5}
                       value={form.baths}
                       onChange={(e) => setForm((p) => ({ ...p, baths: Number(e.target.value) }))}
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="listing-sqm">Area (m²)</Label>
+                    <Label htmlFor="listing-sqm">House area (m²)</Label>
                     <Input
                       id="listing-sqm"
                       type="number"
                       min={0}
                       value={form.sqm}
                       onChange={(e) => setForm((p) => ({ ...p, sqm: Number(e.target.value) }))}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="listing-land-sqm">Land area (m²)</Label>
+                    <Input
+                      id="listing-land-sqm"
+                      type="number"
+                      min={0}
+                      value={form.landSqm}
+                      onChange={(e) => setForm((p) => ({ ...p, landSqm: Number(e.target.value) }))}
                     />
                   </div>
                   <div className="grid gap-2">
@@ -470,19 +499,6 @@ export function PropertyListingsAdminPanel({ category }: PropertyListingsAdminPa
                       min={0}
                       value={form.garage}
                       onChange={(e) => setForm((p) => ({ ...p, garage: Number(e.target.value) }))}
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="listing-safety">Area safety (1–5)</Label>
-                    <Input
-                      id="listing-safety"
-                      type="number"
-                      min={1}
-                      max={5}
-                      value={form.areaSafetyScore}
-                      onChange={(e) =>
-                        setForm((p) => ({ ...p, areaSafetyScore: Number(e.target.value) }))
-                      }
                     />
                   </div>
                 </div>

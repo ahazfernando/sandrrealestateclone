@@ -34,6 +34,8 @@ export type Property = {
   parking: number;
   garage: number;
   sqm: number;
+  /** Total land area in square metres */
+  landSqm?: number;
   type: string;
   features: string[];
   /** Full description for detail page */

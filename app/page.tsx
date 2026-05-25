@@ -1,5 +1,5 @@
 import Link from "next/link";
-import skyscraper from "@/assets/skyscraper.jpg";
+// import skyscraper from "@/assets/skyscraper.jpg";
 import { formatAudSalePrice } from "@/lib/currency";
 import { properties, type Property } from "@/lib/properties";
 import agent1 from "@/assets/agent-1.jpg";
@@ -12,7 +12,7 @@ import { HomeDiscoverSection } from "@/components/home-discover-section";
 import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { KeyFeaturesSection } from "@/components/key-features-section";
-import { TestimonialsSection } from "@/components/testimonials-section";
+// import { TestimonialsSection } from "@/components/testimonials-section";
 import { WhyChooseSection } from "@/components/why-choose-section";
 import {
   MapPin,
@@ -37,10 +37,10 @@ export default function Home() {
       <HomeDiscoverSection />
       <WhyChooseSection />
       <KeyFeaturesSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <HowItWorks />
       <ExploreProperties />
-      <Brokerage />
+      {/* <Brokerage /> */}
       <AgentsSection />
       <ContactSection />
       <SiteFooter />
@@ -242,7 +242,7 @@ function PropertyCard({ property }: { property: Property }) {
   );
 }
 
-function Brokerage() {
+/* function Brokerage() {
   return (
     <section id="about" className="scroll-mt-28 px-4 mt-24">
       <div className="mx-auto max-w-7xl">
@@ -295,4 +295,4 @@ function Brokerage() {
       </div>
     </section>
   );
-}
+} */

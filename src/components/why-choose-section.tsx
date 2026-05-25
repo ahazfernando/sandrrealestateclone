@@ -41,33 +41,49 @@ const services = [
 
 function ServiceCard({ item, index }: { item: (typeof services)[number]; index: number }) {
   return (
-    <article className="relative h-[min(420px,70vh)] w-full overflow-hidden rounded-3xl">
+    <article className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl lg:aspect-[3/5]">
       <Image
         src={item.image}
         alt={item.imageAlt}
         fill
         className="object-cover"
-        sizes="(max-width: 768px) 72vw, 42vw"
+        sizes="(max-width: 1024px) 72vw, 28vw"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" />
 
-      <div className="absolute right-5 top-5 text-right">
-        <p className="text-sm font-medium text-white">{item.category}</p>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">What we offer</p>
+      <div className="absolute right-3 top-3 text-right sm:right-4 sm:top-4">
+        <p className="text-[10px] font-medium text-white sm:text-xs">{item.category}</p>
+        <p className="text-[9px] uppercase tracking-[0.2em] text-white/60 sm:text-[10px]">
+          What we offer
+        </p>
       </div>
 
       <span
         aria-hidden
-        className="pointer-events-none absolute bottom-5 right-5 font-display text-6xl font-bold leading-none text-white/15"
+        className="pointer-events-none absolute bottom-3 right-3 font-display text-4xl font-bold leading-none text-white/15 sm:bottom-4 sm:right-4 sm:text-5xl"
       >
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      <div className="absolute bottom-0 left-0 right-0 p-6 pr-20">
-        <h3 className="text-xl font-semibold text-white md:text-2xl">{item.title}</h3>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/75">{item.description}</p>
+      <div className="absolute bottom-0 left-0 right-0 p-4 pr-14 sm:p-5 sm:pr-16 lg:p-6 lg:pr-20">
+        <h3 className="font-display text-base font-semibold leading-tight text-white sm:text-lg lg:text-xl">
+          {item.title}
+        </h3>
+        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-white/75 sm:text-sm">
+          {item.description}
+        </p>
       </div>
     </article>
+  );
+}
+
+function ServicesGrid() {
+  return (
+    <div className="hidden min-w-0 grid-cols-3 gap-3 lg:grid lg:gap-4">
+      {services.map((item, index) => (
+        <ServiceCard key={item.title} item={item} index={index} />
+      ))}
+    </div>
   );
 }
 
@@ -94,13 +110,13 @@ function ServicesCarousel() {
   }, [emblaApi, onSelect]);
 
   return (
-    <div className="min-w-0">
+    <div className="min-w-0 lg:hidden">
       <div ref={emblaRef} className="overflow-hidden">
-        <div className="-ml-4 flex">
+        <div className="-ml-3 flex sm:-ml-4">
           {services.map((item, index) => (
             <div
               key={item.title}
-              className="min-w-0 shrink-0 grow-0 basis-[72%] pl-4 sm:basis-[52%] md:basis-[46%] lg:basis-[40%]"
+              className="min-w-0 shrink-0 grow-0 basis-[78%] pl-3 sm:basis-[58%] sm:pl-4 md:basis-[42%]"
             >
               <ServiceCard item={item} index={index} />
             </div>
@@ -138,12 +154,21 @@ function ServicesCarousel() {
   );
 }
 
+function ServicesCards() {
+  return (
+    <>
+      <ServicesGrid />
+      <ServicesCarousel />
+    </>
+  );
+}
+
 export function WhyChooseSection() {
   return (
     <section className="mt-20 px-4 sm:px-6 md:px-8 lg:px-12">
       <div className="mx-auto w-full max-w-screen-2xl py-10 md:py-12 lg:py-14">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:items-stretch lg:gap-16 xl:grid-cols-[minmax(0,30rem)_1fr]">
-          <div className="flex min-h-[min(420px,70vh)] flex-col lg:min-h-full">
+          <div className="flex flex-col lg:min-h-full">
             <div>
               <div className="mb-8 flex items-center gap-4">
                 <span className="text-sm font-medium tabular-nums text-muted-foreground">02</span>
@@ -177,7 +202,7 @@ export function WhyChooseSection() {
             </div>
           </div>
 
-          <ServicesCarousel />
+          <ServicesCards />
         </div>
       </div>
     </section>
