@@ -52,13 +52,24 @@ export function OffMarketRegionsSection() {
               Select a market to view indicative opportunities and regional context. Full addresses
               and campaign detail are shared after buyer registration.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full bg-foreground px-3.5 py-1.5 text-xs font-semibold text-background">
-                24H briefing turnaround
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-foreground">
-                10+ years expertise
-              </span>
+            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-foreground/10 pt-6 sm:gap-10">
+              <div>
+                <p className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  24H
+                </p>
+                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  Avg. briefing turnaround
+                </p>
+              </div>
+              <div className="hidden h-12 w-px shrink-0 bg-border sm:block" aria-hidden />
+              <div>
+                <p className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  10+
+                </p>
+                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                  Years off-market expertise
+                </p>
+              </div>
             </div>
           </div>
           <Link

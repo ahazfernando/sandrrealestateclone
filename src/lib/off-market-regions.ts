@@ -1,5 +1,10 @@
+import houseCoastal from "@/assets/house-coastal.jpg";
+import projectTropical from "@/assets/project-tropical.jpg";
 import colomboPortCity from "@/home/ColomboPortCity.jpeg";
+import sriLankaResidences from "@/home/Generate_me_this_image_so_202605252111.jpeg";
+import sriLankaWaterfront from "@/home/Give_the_image_again_2K_202605182232.jpeg";
 import melbourneHero from "@/home/generate_me_this_image_2K_202605222145.jpeg";
+import personalResidence3 from "@/personalresidence/47120029fa623a7c04f3c6ca1c675f8b.webp";
 import { offMarketProperties } from "@/lib/page-properties";
 import { properties, type Property, type PropertyImage } from "@/lib/properties";
 
@@ -63,11 +68,20 @@ const sriLankaListings: Property[] = [
     address: "ROSEMEAD PLACE, COLOMBO 07",
     state: "WP",
     city: "colombo",
-    type: "For Sale",
+    type: "House",
     img: colomboPortCity,
-    gallery: [colomboPortCity],
+    gallery: [colomboPortCity, sriLankaResidences],
     priceValue: 1_850_000,
     price: "$1.85M",
+    beds: 4,
+    baths: 3.5,
+    parking: 2,
+    garage: 1,
+    sqm: 380,
+    landSqm: 520,
+    features: ["House", "Colombo 07", "4 bed", "Heritage precinct"],
+    description:
+      "Off-market terrace residence in Colombo 07 with period character, secure parking, and walkable access to diplomatic and retail corridors.",
   }),
   cloneProperty(properties[1], {
     id: "off-market-galle-coastal",
@@ -76,11 +90,20 @@ const sriLankaListings: Property[] = [
     address: "CHURCH STREET, GALLE FORT",
     state: "SP",
     city: "galle",
-    type: "For Sale",
-    img: colomboPortCity,
-    gallery: [colomboPortCity],
+    type: "Villa",
+    img: projectTropical,
+    gallery: [projectTropical, houseCoastal],
     priceValue: 2_400_000,
     price: "$2.4M",
+    beds: 3,
+    baths: 2,
+    parking: 1,
+    garage: 0,
+    sqm: 290,
+    landSqm: 410,
+    features: ["Villa", "Galle Fort", "Coastal", "3 bed"],
+    description:
+      "Discreet villa briefing within the Galle Fort UNESCO precinct — courtyard living, ocean glimpses, and strong short-stay investment appeal.",
   }),
   cloneProperty(properties[2], {
     id: "off-market-mount-lavinia",
@@ -89,11 +112,20 @@ const sriLankaListings: Property[] = [
     address: "BEACH ROAD, MOUNT LAVINIA",
     state: "WP",
     city: "mount-lavinia",
-    type: "For Sale",
-    img: colomboPortCity,
-    gallery: [colomboPortCity],
+    type: "Estate",
+    img: personalResidence3,
+    gallery: [personalResidence3, sriLankaWaterfront, houseCoastal],
     priceValue: 3_200_000,
     price: "$3.2M",
+    beds: 5,
+    baths: 4,
+    parking: 3,
+    garage: 2,
+    sqm: 520,
+    landSqm: 890,
+    features: ["Estate", "Oceanfront", "5 bed", "Pool terrace"],
+    description:
+      "Expansive off-market estate on Mount Lavinia’s beach road with dual living zones, entertainer’s terrace, and direct coastal frontage.",
   }),
 ];
 
