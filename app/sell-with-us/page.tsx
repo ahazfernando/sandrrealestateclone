@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { SellWithUsBenefits } from "@/components/sell-with-us-benefits";
 import { SellWithUsCta } from "@/components/sell-with-us-cta";
@@ -21,7 +20,6 @@ export default function SellWithUsPage() {
       <SellWithUsHero />
       <SellWithUsForm />
       <SellWithUsBenefits />
-      <ClientReviewsSection />
       <CommercialMetricsSection
         backgroundImage={ourRealtorsBg}
         backgroundAlt="S&R Estate Agents selling team"

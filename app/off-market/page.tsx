@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 
-import { ClientReviewsSection } from "@/components/client-reviews-section";
-import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { InquiryFormSection } from "@/components/inquiry-form-section";
 import { OffMarketAudience } from "@/components/off-market/off-market-audience";
 import { OffMarketFaq } from "@/components/off-market/off-market-faq";
@@ -12,7 +10,6 @@ import { OffMarketTrust } from "@/components/off-market/off-market-trust";
 import { PageFooterStack } from "@/components/page-footer-stack";
 import { SubPageHero } from "@/components/sub-page-hero";
 import heroImage from "@/home/generate_me_this_image_2K_202605222145.jpeg";
-import discreetSaleImage from "@/personalresidence/OurRealtorsImage.jpeg";
 import { offMarketProperties } from "@/lib/page-properties";
 
 export const metadata: Metadata = {
@@ -46,11 +43,6 @@ export default function OffMarketPage() {
         description="Share your property brief and our off-market specialists will contact you with matched opportunities. All enquiries are handled confidentially."
         messagePlaceholder="Budget, preferred suburbs, property type, and timeline"
         submitLabel="Join the register"
-      />
-      <ClientReviewsSection />
-      <CommercialMetricsSection
-        backgroundImage={discreetSaleImage}
-        backgroundAlt="S&R Estate Agents off-market team"
       />
       <PageFooterStack metricsAlt="S&R Estate Agents off-market specialists" />
     </main>
