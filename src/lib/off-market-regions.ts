@@ -19,7 +19,7 @@ export type OffMarketRegion = {
 };
 
 export const OFF_MARKET_AUSTRALIA_INTRO =
-  "S&R Estate Agents runs off-market campaigns with the same due diligence as on-market sales: clear pricing guidance, structured inspections, and transparent contracts — without sacrificing discretion.";
+  "S&R Estate Agents runs off-market campaigns with the same due diligence as on-market sales: clear pricing guidance, structured inspections, and transparent contracts, without sacrificing discretion.";
 
 export const OFF_MARKET_REGIONS: OffMarketRegion[] = [
   {
@@ -103,7 +103,7 @@ const sriLankaListings: Property[] = [
     landSqm: 410,
     features: ["Villa", "Galle Fort", "Coastal", "3 bed"],
     description:
-      "Discreet villa briefing within the Galle Fort UNESCO precinct — courtyard living, ocean glimpses, and strong short-stay investment appeal.",
+      "Discreet villa briefing within the Galle Fort UNESCO precinct, courtyard living, ocean glimpses, and strong short-stay investment appeal.",
   }),
   cloneProperty(properties[2], {
     id: "off-market-mount-lavinia",

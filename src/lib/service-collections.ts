@@ -22,7 +22,7 @@ export const serviceCollections: ServiceCollection[] = [
     imageAlt: "Family in their home",
     path: "/for-sale",
     accent:
-      "Browse premium residences across Melbourne and Victoria, from first homes to luxury estates tailored to how you live.",
+      "Browse premium residences across Melbourne, Victoria, from first homes to luxury estates tailored to how you live.",
   },
   {
     category: "Commercial Advisory",

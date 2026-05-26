@@ -97,7 +97,7 @@ const highlights = [
     category: "Apartments",
     headline: "Apartments & city living",
     accent:
-      "Inner-city apartments and penthouses—from first-home buyers to investors seeking lock-and-leave convenience.",
+      "Inner-city apartments and penthouses, from first-home buyers to investors seeking lock-and-leave convenience.",
     index: "02",
   },
   {

@@ -12,7 +12,7 @@ const staticByVariant: Record<ListingVariant, Property[]> = {
   rental: rentalProperties,
 };
 
-/** Retired demo listing — exclude from catalogues and similar-property rows */
+/** Retired demo listing - exclude from catalogues and similar-property rows */
 const EXCLUDED_PROPERTY_IDS = new Set(["collins-street-tower-level-24"]);
 
 function withoutExcluded(properties: Property[]): Property[] {

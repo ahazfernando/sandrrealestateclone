@@ -3,8 +3,8 @@ import type { ListingVariant } from "@/lib/listing-filters";
 
 export const LISTING_CATEGORY_LABELS: Record<ListingCategory, string> = {
   "residential-sale": "Residential Properties For Sale",
-  "commercial-sale": "Commercial — For Sale",
-  "rental-lease": "Rental — For Lease",
+  "commercial-sale": "Commercial - For Sale",
+  "rental-lease": "Rental - For Lease",
 };
 
 export const LISTING_CATEGORY_PUBLIC_PATH: Record<ListingCategory, string> = {

@@ -46,7 +46,7 @@ export function RentalHero() {
           </div>
 
           <h1 className="font-serif-display text-[2rem] font-semibold leading-[1.14] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            A new way to live across Melbourne and Victoria
+            A new way to live across Melbourne, Victoria
           </h1>
 
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-foreground/75 sm:text-[15px] sm:leading-7">

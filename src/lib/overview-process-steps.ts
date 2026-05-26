@@ -49,7 +49,7 @@ export const rentalProcessContent: OverviewProcessContent = {
   eyebrow: "Expert Real Estate",
   title: "Proven process for",
   titleLine2: "success with Expert Real Estate",
-  subtitle: "Professional leasing for landlords and tenants across Melbourne and Victoria",
+  subtitle: "Professional leasing for landlords and tenants across Melbourne, Victoria",
   steps: [
     {
       number: "01",

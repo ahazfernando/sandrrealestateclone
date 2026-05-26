@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Search, Star, User } from "lucide-react";
 
 import avatar1 from "@/estateagents/RealEstateAgent01.jpg";
@@ -10,35 +11,37 @@ import avatar2 from "@/estateagents/RealEstateAgent02.webp";
 import avatar3 from "@/estateagents/RealEstateAgent03.jpg";
 import villaMelbourne from "@/home/Give_the_image_again_2K_202605182232.jpeg";
 import villaFeatured from "@/personalresidence/c1a558441056f1e149d14fc779e17cc8.jpg";
-import { CountUp } from "@/components/count-up";
 import { HeroNavBar } from "@/components/hero-nav-bar";
-
-const stats = [
-  { value: "197k+", label: "Satisfied Clients" },
-  { value: "2,400+", label: "Properties Sold" },
-  { value: "47K+", label: "Property Options" },
-] as const;
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const propertyTypeOptions = [
-  { label: "Residential", href: "/for-sale" },
-  { label: "Commercial", href: "/commercial/for-sale" },
-  { label: "Rental", href: "/for-lease" },
+  { value: "residential", label: "Residential", href: "/for-sale" },
+  { value: "lease", label: "Lease only", href: "/for-lease" },
 ] as const;
 
-const locationOptions = [
-  { label: "Melbourne", href: "/for-sale" },
-  { label: "Victoria", href: "/for-lease" },
-  { label: "Commercial", href: "/commercial" },
-] as const;
+const locationOptions = [{ value: "melbourne", label: "Melbourne" }] as const;
 
-const selectClassName =
-  "h-11 min-w-[9.5rem] cursor-pointer appearance-none rounded-full border-0 bg-card py-3 pl-5 pr-10 text-sm font-medium text-foreground shadow-sm transition hover:bg-card/90 focus:outline-none focus:ring-2 focus:ring-white/40";
+const selectTriggerClassName =
+  "h-11 !w-[9.5rem] shrink-0 rounded-full border-0 bg-card px-5 text-sm font-medium text-foreground shadow-sm transition hover:bg-card/90 focus:ring-2 focus:ring-white/40";
 
 export function AboutUsHero() {
   const router = useRouter();
+  const [propertyType, setPropertyType] = useState<string>();
+  const [location, setLocation] = useState<string>();
 
-  const handleNavigate = (href: string) => {
-    if (href) router.push(href);
+  const handleSearch = () => {
+    const typeHref = propertyTypeOptions.find((option) => option.value === propertyType)?.href;
+    if (typeHref) {
+      router.push(typeHref);
+      return;
+    }
+    router.push("/for-sale");
   };
 
   return (
@@ -76,8 +79,8 @@ export function AboutUsHero() {
           <div className="mt-6 grid grid-cols-[auto_1fr_auto] items-start gap-5">
             <span className="mt-1 text-xs font-medium text-muted-foreground">01</span>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:max-w-lg">
-              Premium residential, commercial, and rental properties across Melbourne and Victoria,
-              guided by trusted local expertise.
+              Premium residential and rental properties across Melbourne, Victoria, guided by
+              trusted local expertise.
             </p>
             <Link
               href="/about/founders"
@@ -85,19 +88,6 @@ export function AboutUsHero() {
             >
               More <ArrowUpRight className="h-4 w-4" />
             </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="mt-10 grid grid-cols-3 gap-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <CountUp
-                  value={stat.value}
-                  className="font-display text-3xl text-foreground md:text-4xl"
-                />
-                <div className="mt-1 text-xs text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
           </div>
 
           {/* Featured property card */}
@@ -201,50 +191,39 @@ export function AboutUsHero() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <label className="relative">
-                <span className="sr-only">Property type</span>
-                <select
-                  className={selectClassName}
-                  defaultValue=""
-                  onChange={(e) => handleNavigate(e.target.value)}
-                >
-                  <option value="" disabled>
-                    Select Type
-                  </option>
+              <Select value={propertyType} onValueChange={setPropertyType}>
+                <SelectTrigger className={selectTriggerClassName} aria-label="Property type">
+                  <SelectValue placeholder="Select Type" />
+                </SelectTrigger>
+                <SelectContent>
                   {propertyTypeOptions.map((option) => (
-                    <option key={option.href} value={option.href}>
+                    <SelectItem key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" />
-              </label>
+                </SelectContent>
+              </Select>
 
-              <label className="relative">
-                <span className="sr-only">Location</span>
-                <select
-                  className={selectClassName}
-                  defaultValue=""
-                  onChange={(e) => handleNavigate(e.target.value)}
-                >
-                  <option value="" disabled>
-                    Location
-                  </option>
+              <Select value={location} onValueChange={setLocation}>
+                <SelectTrigger className={selectTriggerClassName} aria-label="Location">
+                  <SelectValue placeholder="Location" />
+                </SelectTrigger>
+                <SelectContent>
                   {locationOptions.map((option) => (
-                    <option key={option.href} value={option.href}>
+                    <SelectItem key={option.value} value={option.value}>
                       {option.label}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground" />
-              </label>
+                </SelectContent>
+              </Select>
 
-              <Link
-                href="/for-sale"
+              <button
+                type="button"
+                onClick={handleSearch}
                 className="ml-auto inline-flex items-center gap-2 rounded-full border border-white/70 bg-transparent px-6 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-foreground"
               >
                 <Search className="h-4 w-4" /> Search
-              </Link>
+              </button>
             </div>
           </div>
         </div>

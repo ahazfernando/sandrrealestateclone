@@ -59,7 +59,7 @@ export function ShopByServiceSection() {
             Explore our expertise
           </h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Residential, commercial, rental, and advisory services united by local market
+            Residential, rental, and advisory services united by local market
             intelligence and a commitment to exceptional client outcomes.
           </p>
         </motion.div>

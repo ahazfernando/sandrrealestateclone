@@ -255,7 +255,7 @@ export function UserManagementPanel() {
                         ) : null}
                         {isSelf ? (
                           <span className="inline-flex items-center px-2 text-xs text-muted-foreground">
-                            <UserX className="mr-1 h-3.5 w-3.5" />—
+                            <UserX className="mr-1 h-3.5 w-3.5" />-
                           </span>
                         ) : null}
                       </div>

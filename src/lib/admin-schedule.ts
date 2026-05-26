@@ -10,7 +10,7 @@ export type ScheduleEvent = {
   status: "Ready" | "On time" | "Pending" | "Delayed";
 };
 
-/** Demo schedule — replace with Firestore/API when wired up */
+/** Demo schedule - replace with Firestore/API when wired up */
 export const adminScheduleEvents: ScheduleEvent[] = [
   {
     id: "1",

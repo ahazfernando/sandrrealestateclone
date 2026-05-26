@@ -78,7 +78,7 @@ export function ListingImagesDropzone({
       ) : null}
 
       <p className="text-xs text-muted-foreground">
-        {imageUrls.length} / {MAX_IMAGES} images — first image is the listing card hero.
+        {imageUrls.length} / {MAX_IMAGES} images - first image is the listing card hero.
       </p>
 
       <div
@@ -129,7 +129,7 @@ export function ListingImagesDropzone({
           {atLimit ? "Maximum images reached" : "Upload property photos"}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Drag &amp; drop up to {MAX_IMAGES} images — {BLOG_IMAGE_EXTENSIONS_LABEL}, 10 MB each
+          Drag &amp; drop up to {MAX_IMAGES} images - {BLOG_IMAGE_EXTENSIONS_LABEL}, 10 MB each
         </p>
         <Button
           type="button"

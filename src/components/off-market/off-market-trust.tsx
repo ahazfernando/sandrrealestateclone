@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import teamImage from "@/assets/rentalpage/RealEstateAgents.png";
 
 const points = [
-  "Qualified buyers only — finance and readiness confirmed before briefings",
+  "Qualified buyers only, finance and readiness confirmed before briefings",
   "No public advertising until you approve a wider campaign",
   "Dedicated agent for every off-market brief, not a shared inbox",
   "Melbourne-wide network across residential, coastal, and prestige stock",
@@ -44,7 +44,7 @@ export function OffMarketTrust() {
             Discretion without compromising results
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-            Off-market is how many of Melbourne&apos;s best homes change hands — quietly, quickly,
+            Off-market is how many of Melbourne&apos;s best homes change hands, quietly, quickly,
             and with buyers who are ready to act. We run the process with the same rigour as a
             public campaign, without the billboards.
           </p>

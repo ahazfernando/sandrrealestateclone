@@ -10,7 +10,7 @@ import heroImage from "@/personalresidence/c1a558441056f1e149d14fc779e17cc8.jpg"
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Market insights, selling guides, and property news from the S&R Estate Agents team across Melbourne and Victoria.",
+    "Market insights, selling guides, and property news from the S&R Estate Agents team across Melbourne, Victoria.",
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: `Blog | ${SITE_NAME}`,
@@ -36,7 +36,7 @@ export default async function BlogPage() {
         activeLabel="About"
         eyebrow="Insights"
         title="Blog"
-        description="Expert perspectives on buying, selling, leasing, and investing, curated by our residential and commercial specialists."
+        description="Expert perspectives on buying, selling, leasing, and investing, curated by our residential specialists."
         image={heroImage}
       />
       <BlogPageClient allArticles={allArticles} />

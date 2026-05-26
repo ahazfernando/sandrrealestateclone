@@ -39,7 +39,7 @@ export function ServicesProcessSection() {
   return (
     <section className="relative overflow-x-clip border-t border-border bg-muted/20 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
       <div className="mx-auto max-w-7xl">
-        {/* Header row — 2-col so paragraph aligns with the image column below */}
+        {/* Header row - 2-col so paragraph aligns with the image column below */}
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-start">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -47,7 +47,7 @@ export function ServicesProcessSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            {/* Badge — no bg, no border, upright arrow */}
+            {/* Badge - no bg, no border, upright arrow */}
             <div className="mb-4 flex items-center gap-1.5 text-sm font-medium text-foreground">
               <ArrowUp className="h-4 w-4" strokeWidth={2} />
               <span>Our Process</span>
@@ -89,7 +89,7 @@ export function ServicesProcessSection() {
           </motion.div>
         </div>
 
-        {/* Bottom row — steps left, image right, image stretches to match steps height */}
+        {/* Bottom row - steps left, image right, image stretches to match steps height */}
         <div className="mt-14 grid gap-8 lg:mt-16 lg:grid-cols-2 lg:gap-12 lg:items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

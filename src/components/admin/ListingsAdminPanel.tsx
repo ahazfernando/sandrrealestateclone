@@ -114,7 +114,7 @@ export function ListingsAdminPanel() {
           <div>
             <h2 className="text-lg font-bold">Featured properties</h2>
             <p className="text-sm text-muted-foreground">
-              Quick preview of catalogue — full CMS listing editor coming soon.
+              Quick preview of catalogue - full CMS listing editor coming soon.
             </p>
           </div>
           <Link

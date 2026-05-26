@@ -208,7 +208,7 @@ export function formatInquiryLocation(record: InquiryRecord): string {
   if (record.suburb && record.address) {
     return `${record.suburb}`;
   }
-  return record.suburb ?? record.address ?? "—";
+  return record.suburb ?? record.address ?? "-";
 }
 
 export function formatInquiryDate(date: Date | null): string {
@@ -221,7 +221,7 @@ export function formatInquiryDate(date: Date | null): string {
 
 export function getInquiryLocationKey(record: InquiryRecord): string {
   const location = formatInquiryLocation(record);
-  return location === "—" ? "" : location;
+  return location === "-" ? "" : location;
 }
 
 export type InquirySubmittedFilter =

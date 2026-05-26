@@ -12,7 +12,7 @@ import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 export const metadata: Metadata = {
   title: "Sell With Us",
   description:
-    "List your property with S&R Estate Agents. Expert marketing, local market insight, and a seamless selling experience across Melbourne and Victoria.",
+    "List your property with S&R Estate Agents. Expert marketing, local market insight, and a seamless selling experience across Melbourne, Victoria.",
 };
 
 export default function SellWithUsPage() {

@@ -8,7 +8,7 @@ import heroImage from "@/assets/commercialpage/CommercialPropertyIMageD12.jpg";
 export const metadata: Metadata = {
   title: "Commercial Sold",
   description:
-    "View recently sold commercial properties: office, retail, and industrial transactions across Melbourne and Victoria.",
+    "View recently sold commercial properties: office, retail, and industrial transactions across Melbourne, Victoria.",
 };
 
 export default function CommercialSoldPage() {

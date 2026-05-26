@@ -228,7 +228,7 @@ export function BlogAdminPanel() {
                   <TableCell className="text-muted-foreground">
                     {formatArticleDate(article.date)}
                   </TableCell>
-                  <TableCell>{article.isPopular ? "Yes" : "—"}</TableCell>
+                  <TableCell>{article.isPopular ? "Yes" : "-"}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       <Button

@@ -378,7 +378,7 @@ export function AdminShellSkeleton() {
   );
 }
 
-/** @deprecated Use AdminPanelPageSkeleton — kept as alias for existing imports */
+/** @deprecated Use AdminPanelPageSkeleton - kept as alias for existing imports */
 export function AdminSimplePageSkeleton() {
   return <AdminPanelPageSkeleton />;
 }

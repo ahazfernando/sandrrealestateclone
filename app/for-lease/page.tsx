@@ -9,7 +9,7 @@ import heroImage from "@/assets/rentalpage/eec8dfedb4e84597c3ad7b41432e4a55 1.pn
 export const metadata: Metadata = {
   title: "For Lease",
   description:
-    "Discover premium rental homes and apartments for lease across Melbourne and Victoria with S&R Estate Agents.",
+    "Discover premium rental homes and apartments for lease across Melbourne, Victoria with S&R Estate Agents.",
 };
 
 export default function ForLeasePage() {

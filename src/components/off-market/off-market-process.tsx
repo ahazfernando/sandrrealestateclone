@@ -20,7 +20,7 @@ const steps = [
     step: "03",
     title: "Private inspections",
     description:
-      "View properties by appointment with qualified buyers only — no open crowds or campaign noise.",
+      "View properties by appointment with qualified buyers only, no open crowds or campaign noise.",
   },
   {
     icon: Sparkles,
@@ -43,7 +43,7 @@ export function OffMarketProcess() {
             Access before the market does
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-            Off-market is not a hidden list — it is a relationship-led process. We connect serious
+            Off-market is not a hidden list, it is a relationship-led process. We connect serious
             buyers with vendors who want discretion, speed, or privacy from day one.
           </p>
         </div>

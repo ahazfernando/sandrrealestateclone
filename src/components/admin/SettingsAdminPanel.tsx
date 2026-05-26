@@ -36,11 +36,11 @@ export function SettingsAdminPanel() {
           </div>
           <div className="flex justify-between gap-4 border-b border-border pb-3">
             <dt className="text-muted-foreground">Role</dt>
-            <dd className="font-medium capitalize">{profile?.role ?? "—"}</dd>
+            <dd className="font-medium capitalize">{profile?.role ?? "-"}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-muted-foreground">Status</dt>
-            <dd className="font-medium capitalize">{profile?.status ?? "—"}</dd>
+            <dd className="font-medium capitalize">{profile?.status ?? "-"}</dd>
           </div>
         </dl>
       </section>

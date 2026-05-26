@@ -207,7 +207,7 @@
   }
 }
 
-/* Admin dashboard — Finexy-inspired palette (scoped, does not affect public site) */
+/* Admin dashboard - Finexy-inspired palette (scoped, does not affect public site) */
 .admin-shell {
   font-family: var(--font-admin);
   --radius: 1rem;

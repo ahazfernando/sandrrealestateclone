@@ -10,7 +10,7 @@ import { soldProperties } from "@/lib/page-properties";
 export const metadata: Metadata = {
   title: "Sold Properties",
   description:
-    "Explore recently sold residential properties across Melbourne and Victoria with S&R Estate Agents.",
+    "Explore recently sold residential properties across Melbourne, Victoria with S&R Estate Agents.",
 };
 
 export default function SoldPage() {

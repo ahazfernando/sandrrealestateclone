@@ -53,7 +53,7 @@ export function OffMarketListings({ properties }: OffMarketListingsProps) {
         )}
 
         <p className="mt-10 text-center text-xs text-white/45">
-          Indicative pricing only. Availability changes daily — register to receive current briefs.
+          Indicative pricing only. Availability changes daily, register to receive current briefs.
         </p>
       </div>
     </section>

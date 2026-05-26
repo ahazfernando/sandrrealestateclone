@@ -22,8 +22,8 @@ export function TeamAccordionSection() {
           Meet the people behind every outcome
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-          Hover or select a profile to explore our leadership and specialists across residential,
-          commercial, and rental property.
+          Hover or select a profile to explore our leadership and specialists across residential and
+          rental property.
         </p>
 
         <div className="mt-12 hidden gap-2 md:flex md:h-[min(520px,68vh)] md:min-h-[420px]">

@@ -105,7 +105,7 @@ export function FeaturedPropertyShowcase() {
 
         {/* 3-column grid */}
         <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr_1fr] lg:gap-5">
-          {/* LEFT — image carousel */}
+          {/* LEFT - image carousel */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -137,7 +137,7 @@ export function FeaturedPropertyShowcase() {
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent rounded-2xl pointer-events-none" />
 
-              {/* Slide label + suburb — bottom left */}
+              {/* Slide label + suburb - bottom left */}
               <div className="absolute bottom-14 left-4">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -159,7 +159,7 @@ export function FeaturedPropertyShowcase() {
                 </AnimatePresence>
               </div>
 
-              {/* Thumbnail strip — bottom right, vertical */}
+              {/* Thumbnail strip - bottom right, vertical */}
               <div className="absolute bottom-4 right-4 flex flex-col gap-1.5">
                 {slides.map((s, i) => (
                   <button
@@ -192,7 +192,7 @@ export function FeaturedPropertyShowcase() {
             </div>
           </motion.div>
 
-          {/* CENTRE — content card */}
+          {/* CENTRE - content card */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -284,7 +284,7 @@ export function FeaturedPropertyShowcase() {
             </div>
           </motion.div>
 
-          {/* RIGHT — pricing card */}
+          {/* RIGHT - pricing card */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}

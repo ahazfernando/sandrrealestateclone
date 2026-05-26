@@ -54,8 +54,8 @@ export function SiteFooter() {
               />
             </Link>
             <p className="mb-6 max-w-sm leading-relaxed text-background/70">
-              Discover exceptional residential and commercial properties across Melbourne and
-              Victoria, guided by local expertise, transparent advice, and service you can trust.
+              Discover exceptional residential properties across Melbourne, Victoria, guided by local
+              expertise, transparent advice, and service you can trust.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map(({ icon: Icon, href, label }) => (

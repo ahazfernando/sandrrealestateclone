@@ -9,7 +9,7 @@ import { leasedProperties } from "@/lib/page-properties";
 export const metadata: Metadata = {
   title: "Leased Properties",
   description:
-    "View recently leased rental properties across Melbourne and Victoria with S&R Estate Agents.",
+    "View recently leased rental properties across Melbourne, Victoria with S&R Estate Agents.",
 };
 
 export default function LeasedPage() {

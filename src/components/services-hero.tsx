@@ -46,7 +46,7 @@ export function ServicesHero() {
 
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-[15px] sm:leading-7">
               From first home purchases to portfolio divestments, tailored strategies across
-              residential, commercial, and rental markets.
+              residential and rental markets.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7 sm:gap-5">

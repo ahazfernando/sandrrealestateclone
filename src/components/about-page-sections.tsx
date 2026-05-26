@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, ClipboardList, Home, KeyRound, Users } from "lucide-react";
+import { ArrowUpRight, ClipboardList, Globe2, Home, KeyRound, Users } from "lucide-react";
 
 import agent01 from "@/estateagents/RealEstateAgent01.jpg";
 import agent02 from "@/estateagents/RealEstateAgent02.webp";
@@ -15,7 +15,7 @@ const founders = [
     role: "Co-Founder & Principal",
     image: agent01,
     bio: "Two decades guiding Melbourne families through premium residential sales with clarity, discretion, and results that speak for themselves.",
-    quote: "Every home has a story — our job is to tell it with integrity.",
+    quote: "Every home has a story, our job is to tell it with integrity.",
   },
   {
     name: "Michael Reynolds",
@@ -35,11 +35,11 @@ const services = [
     href: "/sell-with-us",
   },
   {
-    icon: Building2,
-    title: "Commercial Advisory",
+    icon: Globe2,
+    title: "Investment Overseas",
     description:
-      "Office, retail, and industrial leasing and divestment strategies aligned with your portfolio goals.",
-    href: "/commercial",
+      "Curated international opportunities with local due diligence and end-to-end advisory support.",
+    href: "/off-market",
   },
   {
     icon: KeyRound,
@@ -82,7 +82,7 @@ export function AboutCompanySection() {
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
               S&amp;R Estate Agents was founded on a simple belief: exceptional property experiences
               come from listening first. We combine local expertise with refined marketing to help
-              clients buy, sell, lease, and invest with confidence across Melbourne and Victoria.
+              clients buy, sell, lease, and invest with confidence across Melbourne, Victoria.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
               Whether you are searching for a family home, divesting a commercial asset, or building
@@ -121,31 +121,7 @@ export function AboutCompanySection() {
                 className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
               />
             </div>
-            <div className="absolute bottom-4 left-4 z-10 w-[min(100%,260px)] overflow-hidden rounded-xl border border-border bg-card p-5 shadow-elevated sm:bottom-5 sm:left-5">
-              <p className="font-display text-3xl font-bold tracking-tight text-foreground">15+</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                Years serving Melbourne
-              </p>
-            </div>
           </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
-          {[
-            { value: "$6B+", label: "Transaction volume" },
-            { value: "2,400+", label: "Properties transacted" },
-            { value: "750K+", label: "Community reach" },
-            { value: "98%", label: "Client satisfaction" },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-card px-5 py-8 text-center sm:px-6">
-              <p className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -174,7 +150,7 @@ export function AboutStorySection() {
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
             From a single Bayside office to a full-service agency, we have grown by staying close to
-            our clients — not by chasing volume for its own sake.
+            our clients, not by chasing volume for its own sake.
           </p>
           <ol className="mt-10 space-y-0">
             {milestones.map((item, index) => (
@@ -213,7 +189,7 @@ export function AboutFoundersSection() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
               Sarah and Michael established S&amp;R to offer a more personal alternative to
-              volume-driven agencies — where every vendor and buyer works directly with principals
+              volume-driven agencies, where every vendor and buyer works directly with principals
               who know their market.
             </p>
           </div>
@@ -348,7 +324,7 @@ export function AboutServicesSection() {
             Full-spectrum property expertise
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-            One agency for residential, commercial, leasing, and management — so your strategy stays
+            One agency for residential, leasing, and management so your strategy stays
             coherent across every asset class.
           </p>
         </div>

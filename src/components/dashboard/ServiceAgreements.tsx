@@ -43,7 +43,7 @@ export const ServiceAgreements = () => (
       <div>
         <h2 className="text-xl font-bold">Website Forms</h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Live forms on the public site — open to preview or test submissions
+          Live forms on the public site - open to preview or test submissions
         </p>
       </div>
       <Link

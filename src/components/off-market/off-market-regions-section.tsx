@@ -228,7 +228,7 @@ export function OffMarketRegionsSection() {
           )}
 
           <p className="mt-8 text-center text-xs text-white/45">
-            Indicative pricing only. Availability changes daily — register for current briefs in{" "}
+            Indicative pricing only. Availability changes daily, register for current briefs in{" "}
             {region.label}.
           </p>
         </div>

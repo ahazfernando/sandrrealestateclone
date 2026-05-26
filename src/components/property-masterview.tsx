@@ -36,12 +36,12 @@ type PropertyMasterviewProps = {
 };
 
 function formatMetricCount(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "-";
   return Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
 }
 
 function formatSqm(value: number): string {
-  if (!value) return "—";
+  if (!value) return "-";
   return `${value.toLocaleString("en-AU")} m²`;
 }
 
@@ -262,11 +262,11 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
                   <div className="mt-4 grid grid-cols-2 overflow-hidden rounded-xl border border-neutral-200 text-sm">
                     <div className="border-r border-neutral-200 p-3">
                       <div className="text-xs font-medium">Check In</div>
-                      <div className="mt-1 text-neutral-500">{property.checkInDisplay ?? "—"}</div>
+                      <div className="mt-1 text-neutral-500">{property.checkInDisplay ?? "-"}</div>
                     </div>
                     <div className="p-3">
                       <div className="text-xs font-medium">Check Out</div>
-                      <div className="mt-1 text-neutral-500">{property.checkOutDisplay ?? "—"}</div>
+                      <div className="mt-1 text-neutral-500">{property.checkOutDisplay ?? "-"}</div>
                     </div>
                     <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 p-3">
                       <div>

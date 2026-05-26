@@ -418,7 +418,7 @@ export function InquiriesAdminPanel({ config }: InquiriesAdminPanelProps) {
                       <TableCell className="text-muted-foreground">{item.sourceLabel}</TableCell>
                     ) : null}
                     <TableCell className="text-muted-foreground">
-                      {getInquiryLocationKey(item) || "—"}
+                      {getInquiryLocationKey(item) || "-"}
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-muted-foreground">
                       {formatInquiryDate(item.createdAt)}

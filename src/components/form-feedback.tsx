@@ -7,7 +7,7 @@ type FormFeedbackProps = {
 export function FormFeedback({
   status,
   errorMessage,
-  successMessage = "Thank you — we've received your enquiry and will be in touch shortly.",
+  successMessage = "Thank you, we've received your enquiry and will be in touch shortly.",
 }: FormFeedbackProps) {
   if (status === "success") {
     return (

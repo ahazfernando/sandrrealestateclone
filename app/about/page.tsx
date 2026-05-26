@@ -5,7 +5,6 @@ import {
   AboutCtaSection,
   AboutFoundersSection,
   AboutServicesSection,
-  AboutStorySection,
   AboutTeamSection,
 } from "@/components/about-page-sections";
 import { AboutUsHero } from "@/components/about-us-hero";
@@ -22,7 +21,7 @@ export default function AboutPage() {
     <main className="min-h-screen bg-white text-foreground">
       <AboutUsHero />
       <AboutCompanySection />
-      <AboutStorySection />
+      {/* <AboutStorySection /> */}
       <AboutFoundersSection />
       <AboutTeamSection />
       <AboutServicesSection />

@@ -11,8 +11,8 @@ export default function AdminRentalListingsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Rental — For Lease"
-        description="Manage rental properties with booking sidebar fields — check-in, check-out, guests, and cancellation policies."
+        title="Rental - For Lease"
+        description="Manage rental properties with booking sidebar fields - check-in, check-out, guests, and cancellation policies."
         publicHref={LISTING_CATEGORY_PUBLIC_PATH["rental-lease"]}
         publicLabel="View For Lease"
       />

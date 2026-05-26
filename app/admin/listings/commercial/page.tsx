@@ -11,8 +11,8 @@ export default function AdminCommercialListingsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Commercial — For Sale"
-        description="Manage commercial listings — office, retail, and industrial assets on the public For Sale page."
+        title="Commercial - For Sale"
+        description="Manage commercial listings - office, retail, and industrial assets on the public For Sale page."
         publicHref={LISTING_CATEGORY_PUBLIC_PATH["commercial-sale"]}
         publicLabel="View Commercial For Sale"
       />

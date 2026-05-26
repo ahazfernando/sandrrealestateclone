@@ -8,7 +8,7 @@ import heroImage from "@/assets/commercialpage/CommercialPropertyIMageD1.jpg";
 export const metadata: Metadata = {
   title: "Commercial For Sale",
   description:
-    "Browse premium commercial properties for sale: office, retail, and industrial opportunities across Melbourne and Victoria.",
+    "Browse premium commercial properties for sale: office, retail, and industrial opportunities across Melbourne, Victoria.",
 };
 
 export default function CommercialForSalePage() {

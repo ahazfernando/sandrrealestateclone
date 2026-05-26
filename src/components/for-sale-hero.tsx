@@ -51,7 +51,7 @@ export function ForSaleHero() {
 
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-foreground/75 sm:text-[15px] sm:leading-7">
             From coastal retreats to city residences explore our curated residential listings across
-            Melbourne and Victoria with local expertise at every step.
+            Melbourne, Victoria with local expertise at every step.
           </p>
 
           <div className="mt-8 sm:mt-9">

@@ -1,4 +1,4 @@
-/** Australian dollar — use these helpers so every price shows AUD explicitly. */
+/** Australian dollar - use these helpers so every price shows AUD explicitly. */
 
 export const CURRENCY_CODE = "AUD";
 

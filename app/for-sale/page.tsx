@@ -13,7 +13,7 @@ import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 export const metadata: Metadata = {
   title: "For Sale",
   description:
-    "Browse premium residential properties for sale across Melbourne and Victoria with S&R Estate Agents.",
+    "Browse premium residential properties for sale across Melbourne, Victoria with S&R Estate Agents.",
 };
 
 export default function ForSalePage() {

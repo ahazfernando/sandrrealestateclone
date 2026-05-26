@@ -14,7 +14,7 @@ import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 export const metadata: Metadata = {
   title: "Rental",
   description:
-    "Discover premium rental homes across Melbourne and Victoria. S&R Estate Agents connects tenants and landlords with exceptional properties.",
+    "Discover premium rental homes across Melbourne, Victoria. S&R Estate Agents connects tenants and landlords with exceptional properties.",
 };
 
 export default function RentalPage() {

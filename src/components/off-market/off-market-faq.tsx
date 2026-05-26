@@ -16,7 +16,7 @@ const faqs = [
   {
     question: "Does off-market mean a discount?",
     answer:
-      "Not necessarily. Many vendors choose discretion for privacy or timing — pricing reflects current market evidence, not a fire sale. Your agent will explain comparable sales with every briefing.",
+      "Not necessarily. Many vendors choose discretion for privacy or timing, pricing reflects current market evidence, not a fire sale. Your agent will explain comparable sales with every briefing.",
   },
   {
     question: "How quickly will I hear about new stock?",
@@ -26,7 +26,7 @@ const faqs = [
   {
     question: "Can I sell my property off-market too?",
     answer:
-      "Yes. Speak with our team about a discreet sale strategy — we can test buyer demand privately before committing to a full public campaign.",
+      "Yes. Speak with our team about a discreet sale strategy, we can test buyer demand privately before committing to a full public campaign.",
   },
 ] as const;
 
