@@ -150,8 +150,8 @@ const brisbaneListings: Property[] = offMarketProperties.map((p) =>
 const REGION_PROPERTIES: Record<OffMarketRegionId, Property[]> = {
   melbourne: offMarketProperties,
   "sri-lanka": sriLankaListings,
-  "gold-coast": goldCoastListings.slice(0, 3),
-  brisbane: brisbaneListings.slice(0, 3),
+  "gold-coast": goldCoastListings.slice(0, 4),
+  brisbane: brisbaneListings.slice(0, 4),
 };
 
 export function getOffMarketPropertiesByRegion(regionId: OffMarketRegionId): Property[] {

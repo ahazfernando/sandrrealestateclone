@@ -1,9 +1,11 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ClipboardList, Globe2, Home, KeyRound, Users } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import agent01 from "@/estateagents/RealEstateAgent01.jpg";
 import agent02 from "@/estateagents/RealEstateAgent02.webp";
+import colomboPortCity from "@/home/ColomboPortCity.jpeg";
 import heroBackground from "@/home/generate_me_this_image_2K_202605222145.jpeg";
 import familyImage from "@/home/FamilyImageD1.jpeg";
 import { teamMembers } from "@/lib/team-members";
@@ -26,7 +28,16 @@ const founders = [
   },
 ] as const;
 
-const services = [
+type AboutService = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  href: string;
+  image?: StaticImageData;
+  imageAlt?: string;
+};
+
+const services: AboutService[] = [
   {
     icon: Home,
     title: "Residential Sales",
@@ -40,6 +51,8 @@ const services = [
     description:
       "Curated international opportunities with local due diligence and end-to-end advisory support.",
     href: "/off-market",
+    image: colomboPortCity,
+    imageAlt: "Overseas investment property briefing",
   },
   {
     icon: KeyRound,
@@ -55,7 +68,7 @@ const services = [
       "Evidence-based valuations grounded in comparable sales and current demand across Victoria.",
     href: "/request-appraisal",
   },
-] as const;
+];
 
 const milestones = [
   { year: "2008", label: "S&R founded in Melbourne's Bayside corridor" },
@@ -313,49 +326,81 @@ export function AboutServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-28 border-t border-border bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      className="scroll-mt-28 border-t border-border bg-muted/30 px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
-            Our Services
-          </p>
-          <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Full-spectrum property expertise
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
-            One agency for residential, leasing, and management so your strategy stays
-            coherent across every asset class.
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-[11px]">
+              Our Services
+            </p>
+            <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Full-spectrum property expertise
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px] sm:leading-7">
+              One agency for residential sales, overseas investment, leasing, and management so your
+              strategy stays coherent across every asset class.
+            </p>
+          </div>
+          <Link
+            href="/about/services"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm transition hover:border-foreground/20 hover:bg-muted/50"
+          >
+            View all services
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {services.map(({ icon: Icon, title, description, href }, index) => (
+        <div className="mt-12 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:gap-8">
+          {services.map(({ icon: Icon, title, description, href, image, imageAlt }, index) => (
             <Link
               key={title}
               href={href}
-              className="group flex gap-5 rounded-2xl border border-border bg-muted/20 p-6 transition hover:border-foreground/15 hover:bg-muted/40 sm:p-8"
+              className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:border-foreground/15 hover:shadow-lg"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
-                <Icon className="h-5 w-5" strokeWidth={1.5} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-semibold text-foreground transition group-hover:text-muted-foreground">
-                    {title}
-                  </h3>
+              {image ? (
+                <div className="relative h-40 w-full shrink-0 sm:h-44">
+                  <Image
+                    src={image}
+                    alt={imageAlt ?? title}
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent"
+                  />
+                  <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-foreground/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-background backdrop-blur-sm">
+                    <Globe2 className="h-3 w-3" aria-hidden />
+                    Global
+                  </span>
+                </div>
+              ) : null}
+
+              <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-foreground text-background shadow-md transition group-hover:scale-105">
+                    <Icon className="h-5 w-5" strokeWidth={1.5} />
+                  </div>
                   <span
                     aria-hidden
-                    className="font-display text-2xl font-bold leading-none text-foreground/10"
+                    className="rounded-full bg-muted px-3 py-1 font-display text-sm font-bold tabular-nums text-foreground/25 transition group-hover:bg-foreground/5 group-hover:text-foreground/40"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-                  Learn more
-                  <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+
+                <div className="flex flex-1 flex-col">
+                  <h3 className="text-lg font-semibold tracking-tight text-foreground">{title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
+                  <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition group-hover:border-foreground/20 group-hover:bg-foreground group-hover:text-background">
+                    Learn more
+                    <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

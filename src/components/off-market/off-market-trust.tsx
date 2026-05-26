@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Shield, Timer, Users } from "lucide-react";
 
-import teamImage from "@/assets/rentalpage/RealEstateAgents.png";
+import teamImage from "@/assets/rentalpage/make_them_look_younger_2K_202605262147.jpeg";
 
 const points = [
   "Qualified buyers only, finance and readiness confirmed before briefings",
@@ -10,11 +10,17 @@ const points = [
   "Melbourne-wide network across residential, coastal, and prestige stock",
 ] as const;
 
+const metrics = [
+  { icon: Shield, value: "100%", label: "Discreet campaigns" },
+  { icon: Timer, value: "24H", label: "Briefing turnaround" },
+  { icon: Users, value: "2,400+", label: "Registered buyers" },
+] as const;
+
 export function OffMarketTrust() {
   return (
     <section className="border-t border-border bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[5/6] lg:aspect-auto lg:min-h-[480px]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border/60 bg-muted sm:aspect-[5/6] lg:aspect-auto lg:min-h-[480px]">
           <Image
             src={teamImage}
             alt="S&R Estate Agents off-market specialists"
@@ -24,15 +30,26 @@ export function OffMarketTrust() {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-transparent"
+            className="absolute inset-0 bg-gradient-to-tr from-black/65 via-black/20 to-transparent"
           />
-          <div className="absolute bottom-6 left-6 right-6 rounded-xl border border-white/20 bg-black/40 p-5 backdrop-blur-md">
+          <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-black/55 p-5 shadow-xl backdrop-blur-md sm:inset-x-6 sm:bottom-6">
             <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/70">
               Confidential by design
             </p>
-            <p className="mt-2 font-display text-xl font-bold text-white">
+            <p className="mt-1.5 font-display text-lg font-semibold text-white sm:text-xl">
               Your brief stays between you and your agent
             </p>
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              {metrics.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="flex flex-col gap-1 text-left">
+                  <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-white/70">
+                    <Icon className="h-3 w-3" strokeWidth={1.6} />
+                    <span>{value}</span>
+                  </div>
+                  <p className="text-[11px] leading-snug text-white/80">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

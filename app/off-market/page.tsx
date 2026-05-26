@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 // import { ClientReviewsSection } from "@/components/client-reviews-section";
+import { offMarketFooterMetrics } from "@/components/commercial-metrics-section";
 import { InquiryFormSection } from "@/components/inquiry-form-section";
 import { OffMarketAudience } from "@/components/off-market/off-market-audience";
 import { OffMarketFaq } from "@/components/off-market/off-market-faq";
@@ -9,6 +10,7 @@ import { OffMarketProcess } from "@/components/off-market/off-market-process";
 import { OffMarketRegionsSection } from "@/components/off-market/off-market-regions-section";
 import { OffMarketTrust } from "@/components/off-market/off-market-trust";
 import { PageFooterStack } from "@/components/page-footer-stack";
+import teamImage from "@/assets/rentalpage/make_them_look_younger_2K_202605262147.jpeg";
 
 export const metadata: Metadata = {
   title: "Off Market",
@@ -35,7 +37,11 @@ export default function OffMarketPage() {
         submitLabel="Join the register"
       />
       {/* <ClientReviewsSection /> */}
-      <PageFooterStack metricsAlt="S&R Estate Agents off-market specialists" />
+      <PageFooterStack
+        backgroundImage={teamImage}
+        metrics={offMarketFooterMetrics}
+        metricsAlt="S&R Estate Agents off-market specialists"
+      />
     </main>
   );
 }

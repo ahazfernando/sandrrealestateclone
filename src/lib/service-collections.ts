@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 
-import commercialImage from "@/assets/commercialpage/CommercialPropertyIMageD1.jpg";
+import overseasImage from "@/home/ColomboPortCity.jpeg";
 import rentalImage from "@/assets/rentalpage/rental-hero.png";
 import appraisalsImage from "@/assets/realtorteam/AppraisalsFormHeader.png";
 import familyImage from "@/home/FamilyImageD1.jpeg";
@@ -25,13 +25,13 @@ export const serviceCollections: ServiceCollection[] = [
       "Browse premium residences across Melbourne, Victoria, from first homes to luxury estates tailored to how you live.",
   },
   {
-    category: "Commercial Advisory",
-    headline: "Guidance for every commercial move",
-    image: commercialImage,
-    imageAlt: "Commercial property in Melbourne",
-    path: "/commercial/for-sale",
+    category: "Investment Overseas",
+    headline: "Global opportunities, local guidance",
+    image: overseasImage,
+    imageAlt: "Overseas investment property briefing",
+    path: "/off-market",
     accent:
-      "Office, retail, and industrial leasing and divestments backed by local market intelligence.",
+      "Curated international opportunities with local due diligence and end-to-end advisory support.",
   },
   {
     category: "Property Management",

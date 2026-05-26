@@ -9,8 +9,6 @@ type OffMarketListingsProps = {
 };
 
 export function OffMarketListings({ properties }: OffMarketListingsProps) {
-  const [featured, ...rest] = properties;
-
   return (
     <section
       id="listings"
@@ -40,9 +38,8 @@ export function OffMarketListings({ properties }: OffMarketListingsProps) {
         </div>
 
         {properties.length > 0 ? (
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
-            {featured ? <OffMarketPropertyCard property={featured} featured /> : null}
-            {rest.map((property) => (
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch">
+            {properties.map((property) => (
               <OffMarketPropertyCard key={property.id} property={property} />
             ))}
           </div>

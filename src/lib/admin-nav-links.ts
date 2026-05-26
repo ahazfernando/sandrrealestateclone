@@ -12,6 +12,7 @@ import {
   Settings,
   Newspaper,
   Users,
+  HelpCircle,
 } from "lucide-react";
 
 export type AdminNavItem = {
@@ -89,6 +90,12 @@ export const adminMainMenu: AdminNavItem[] = [
     icon: Newspaper,
     href: "/admin/blog",
     publicHref: "/blog",
+  },
+  {
+    label: "Off Market FAQ",
+    icon: HelpCircle,
+    href: "/admin/off-market-faq",
+    publicHref: "/off-market",
   },
 ];
 

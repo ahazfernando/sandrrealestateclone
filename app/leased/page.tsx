@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PageFooterStack } from "@/components/page-footer-stack";
 import { PropertyGridSection } from "@/components/property-grid-section";
 import { SubPageHero } from "@/components/sub-page-hero";
-import heroImage from "@/assets/rentalpage/rental-hero.png";
+import heroImage from "@/assets/rentalpage/RealEstateAgents.png";
 import { leasedProperties } from "@/lib/page-properties";
 
 export const metadata: Metadata = {
