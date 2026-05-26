@@ -16,7 +16,7 @@ export default function LeasedPage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <SubPageHero
-        activeLabel="Rental"
+        activeLabel="Lease"
         eyebrow="Rental"
         title="Leased"
         description="Recent leasing results demonstrating strong tenant demand and efficient campaign management across our portfolio."

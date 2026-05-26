@@ -17,7 +17,7 @@ export default function PropertyManagementFaqPage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <SubPageHero
-        activeLabel="Rental"
+        activeLabel="Lease"
         eyebrow="Property Management"
         title="FAQ"
         description="Everything you need to know about our landlord services, tenant management, and rental property care."

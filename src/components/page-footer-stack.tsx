@@ -1,7 +1,7 @@
 // import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { SiteFooter } from "@/components/site-footer";
-import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
+import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 
 type PageFooterStackProps = {
   metricsAlt?: string;

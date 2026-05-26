@@ -31,14 +31,6 @@ export const OFF_MARKET_REGIONS: OffMarketRegion[] = [
     heroImage: melbourneHero,
   },
   {
-    id: "sri-lanka",
-    label: "Sri Lanka",
-    tagline: "Colombo & coastal corridors",
-    overview:
-      "Confidential introductions across Colombo 07, waterfront precincts, and established residential enclaves for local and overseas investors.",
-    heroImage: colomboPortCity,
-  },
-  {
     id: "gold-coast",
     label: "Gold Coast",
     tagline: "Queensland, Australia",
@@ -53,6 +45,14 @@ export const OFF_MARKET_REGIONS: OffMarketRegion[] = [
     overview:
       "River-city apartments and family homes in growth corridors, matched to buyer briefs before wider market release.",
     heroImage: properties[2]?.img ?? melbourneHero,
+  },
+  {
+    id: "sri-lanka",
+    label: "Sri Lanka",
+    tagline: "Colombo & coastal corridors",
+    overview:
+      "Confidential introductions across Colombo 07, waterfront precincts, and established residential enclaves for local and overseas investors.",
+    heroImage: colomboPortCity,
   },
 ];
 

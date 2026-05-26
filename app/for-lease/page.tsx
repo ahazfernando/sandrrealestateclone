@@ -16,7 +16,7 @@ export default function ForLeasePage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <SubPageHero
-        activeLabel="Rental"
+        activeLabel="Lease"
         eyebrow="Rental"
         title="For Lease"
         description="From inner-city apartments to family homes, curated rentals vetted for quality, location, and liveability."

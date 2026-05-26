@@ -4,7 +4,7 @@ import { InquiryFormSection } from "@/components/inquiry-form-section";
 import { PageFooterStack } from "@/components/page-footer-stack";
 import { RentalPropertyShowcase } from "@/components/rental-property-showcase";
 import { SubPageHero } from "@/components/sub-page-hero";
-import heroImage from "@/personalresidence/OurRealtorsImage.jpeg";
+import heroImage from "@/assets/rentalpage/RealEstateAgents.png";
 
 export const metadata: Metadata = {
   title: "Lease With Us",
@@ -16,7 +16,7 @@ export default function LeaseWithUsPage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <SubPageHero
-        activeLabel="Rental"
+        activeLabel="Lease"
         eyebrow="Landlords"
         title="Lease With Us"
         description="Maximise your rental return with professional leasing, quality tenant selection, and ongoing property management."

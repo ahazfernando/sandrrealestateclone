@@ -101,9 +101,9 @@ export function SiteFooter() {
               <div>
                 <p className="text-sm text-background/50">Visit Us</p>
                 <p className="text-sm">
-                  888 Nepean Hwy,
+                  Office 4478, Ground floor,
                   <br />
-                  Hampton East, VIC 3188
+                  470 St Kilda Road, Melbourne VIC 3004
                 </p>
               </div>
             </div>
@@ -114,10 +114,10 @@ export function SiteFooter() {
               <div>
                 <p className="text-sm text-background/50">Call Us</p>
                 <a
-                  href="tel:+61395559991"
+                  href="tel:+61430143660"
                   className="text-sm transition-colors hover:text-background/90"
                 >
-                  03 9555 9991
+                  0430 143 660
                 </a>
               </div>
             </div>
@@ -128,10 +128,10 @@ export function SiteFooter() {
               <div>
                 <p className="text-sm text-background/50">Email Us</p>
                 <a
-                  href="mailto:enquiries@sandrealestate.com.au"
+                  href="mailto:info@sandrestateagents.com.au"
                   className="text-sm transition-colors hover:text-background/90"
                 >
-                  enquiries@sandrealestate.com.au
+                  info@sandrestateagents.com.au
                 </a>
               </div>
             </div>

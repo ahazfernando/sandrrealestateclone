@@ -9,7 +9,7 @@ import { OverviewProcessSection } from "@/components/overview-process-section";
 import { RentalPropertyShowcase } from "@/components/rental-property-showcase";
 import { SiteFooter } from "@/components/site-footer";
 import { rentalProcessContent } from "@/lib/overview-process-steps";
-import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
+import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 
 export const metadata: Metadata = {
   title: "Rental",

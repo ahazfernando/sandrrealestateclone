@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
 
-import teamImage from "@/personalresidence/OurRealtorsImage.jpeg";
+import teamImage from "@/assets/rentalpage/RealEstateAgents.png";
 
 const points = [
   "Qualified buyers only — finance and readiness confirmed before briefings",

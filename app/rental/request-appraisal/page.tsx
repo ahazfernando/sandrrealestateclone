@@ -14,7 +14,7 @@ export default function RentalRequestAppraisalPage() {
   return (
     <main className="min-h-screen bg-white text-foreground">
       <RequestAppraisalHero
-        activeLabel="Rental"
+        activeLabel="Lease"
         eyebrow="Rental Valuation"
         title="Know Exactly What Your|Property Can Earn"
         description="Get an accurate rental appraisal backed by comparable leases and current demand in your suburb."

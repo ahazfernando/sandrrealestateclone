@@ -195,7 +195,7 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
                 />
                 <Feature
                   icon={<Square className="h-4 w-4" />}
-                  label="House Area"
+                  label="House Size"
                   value={formatSqm(property.sqm)}
                 />
                 <Feature
@@ -205,7 +205,7 @@ export function PropertyMasterview({ property, similar = [] }: PropertyMastervie
                 />
                 <Feature
                   icon={<Square className="h-4 w-4" />}
-                  label="Land Area"
+                  label="Land Size"
                   value={formatSqm(property.landSqm ?? 0)}
                 />
               </div>
@@ -383,12 +383,12 @@ function PropertySidebarSpecs({
     ? [
         {
           icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
-          label: "House Area",
+          label: "House Size",
           value: formatSqm(property.sqm),
         },
         {
           icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
-          label: "Land Area",
+          label: "Land Size",
           value: formatSqm(property.landSqm ?? 0),
         },
         {
@@ -410,7 +410,7 @@ function PropertySidebarSpecs({
         },
         {
           icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
-          label: "House Area",
+          label: "House Size",
           value: formatSqm(property.sqm),
         },
         {
@@ -420,7 +420,7 @@ function PropertySidebarSpecs({
         },
         {
           icon: <Square className="h-3.5 w-3.5 text-neutral-500" />,
-          label: "Land Area",
+          label: "Land Size",
           value: formatSqm(property.landSqm ?? 0),
         },
       ];

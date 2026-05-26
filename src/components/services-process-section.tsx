@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUp, ClipboardList, KeyRound, Search } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import servicesImage from "@/personalresidence/OurRealtorsImage.jpeg";
+import servicesImage from "@/assets/rentalpage/RealEstateAgents.png";
 
 type ProcessStep = {
   icon: LucideIcon;

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 import { HeroNavBar } from "@/components/hero-nav-bar";
-import heroBackground from "@/home/Instead_of_a_BMW,_have_202605252242.jpeg";
+import heroBackground from "@/assets/rentalpage/RealEstateAgents.png";
 import heroLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 
 const locations = [
@@ -21,7 +21,7 @@ export function HomeHero() {
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
             src={heroBackground}
-            alt="Luxury waterfront estate at dusk"
+            alt="S&R Estate Agents team"
             fill
             priority
             className="object-cover object-center"

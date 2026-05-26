@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import teamImage from "@/personalresidence/OurRealtorsImage.jpeg";
+import teamImage from "@/assets/rentalpage/RealEstateAgents.png";
 
 export function RentalCtaSection() {
   return (

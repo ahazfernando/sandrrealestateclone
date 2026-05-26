@@ -62,5 +62,5 @@ export async function getExploreTabProperties(): Promise<Record<ExploreTabId, Pr
 export const EXPLORE_TAB_LINKS: Record<ExploreTabId, { label: string; href: string }> = {
   sell: { label: "Sell", href: "/for-sale" },
   sold: { label: "Sold", href: "/sold" },
-  lease: { label: "Lease or Rent", href: "/for-lease" },
+  lease: { label: "Lease", href: "/for-lease" },
 };

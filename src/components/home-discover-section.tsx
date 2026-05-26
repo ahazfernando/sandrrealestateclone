@@ -84,12 +84,20 @@ const highlights = [
     index: "01",
   },
   {
+    image: affordableHousingImage,
+    alt: "Affordable apartment and housing community",
+    category: "Affordable Housing",
+    headline: "Homes within your Reach",
+    accent: "Affordable and Convenient Living",
+    index: "04",
+  },
+  {
     image: apartmentsImage,
-    alt: "Melbourne city prestige residences and skyline",
-    category: "City Prestige",
-    headline: "Melbourne city prestige",
+    alt: "Modern apartment living with city skyline views",
+    category: "Apartments",
+    headline: "Apartments & city living",
     accent:
-      "Architectural residences and penthouses at the heart of Victoria's cultural capital.",
+      "Inner-city apartments and penthouses—from first-home buyers to investors seeking lock-and-leave convenience.",
     index: "02",
   },
   {
@@ -98,14 +106,6 @@ const highlights = [
     headline: "Coastal & lifestyle homes",
     accent: "Bayside retreats and weekend escapes where light, water, and outdoor living meet.",
     index: "03",
-  },
-  {
-    image: affordableHousingImage,
-    alt: "Affordable apartment and housing community",
-    category: "Affordable Housing",
-    headline: "Homes within your Reach",
-    accent: "Affordable and Convenient Living",
-    index: "04",
   },
   {
     image: colomboPortCity,

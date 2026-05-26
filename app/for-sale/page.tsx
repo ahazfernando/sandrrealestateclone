@@ -8,7 +8,7 @@ import { ForSaleListings } from "@/components/for-sale-listings";
 import { OverviewProcessSection } from "@/components/overview-process-section";
 import { SiteFooter } from "@/components/site-footer";
 import { residentialProcessContent } from "@/lib/overview-process-steps";
-import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
+import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 
 export const metadata: Metadata = {
   title: "For Sale",

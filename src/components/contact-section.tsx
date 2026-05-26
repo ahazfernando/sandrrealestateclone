@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, User } from "lucide-react";
 
 import { FormFeedback } from "@/components/form-feedback";
 import contactMapBg from "@/estateagents/ChatGPT Image May 19, 2026, 07_19_59 PM.png";
@@ -11,20 +11,26 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Address",
-    value: "888 Nepean Hwy, Hampton East, VIC 3188",
+    value: "Office 4478, Ground floor, 470 St Kilda Road, Melbourne VIC 3004",
+    href: undefined,
+  },
+  {
+    icon: User,
+    label: "Contact",
+    value: "Sam Wijetunga",
     href: undefined,
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "03 9555 9991",
-    href: "tel:+61395559991",
+    value: "0430 143 660",
+    href: "tel:+61430143660",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "enquiries@sandrealestate.com.au",
-    href: "mailto:enquiries@sandrealestate.com.au",
+    value: "info@sandrestateagents.com.au",
+    href: "mailto:info@sandrestateagents.com.au",
   },
 ] as const;
 

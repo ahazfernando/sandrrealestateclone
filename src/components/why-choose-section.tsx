@@ -177,7 +177,7 @@ export function WhyChooseSection() {
               </div>
 
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Premium listings, seasoned agents, and a clear process whether you&apos;re buying,
+                Premium listings, reliable and experienced agents, and a clear process whether you&apos;re buying,
                 selling, or investing in property.
               </p>
 

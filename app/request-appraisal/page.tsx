@@ -5,7 +5,7 @@ import { CommercialMetricsSection } from "@/components/commercial-metrics-sectio
 import { RequestAppraisalForm } from "@/components/request-appraisal-form";
 import { RequestAppraisalHero } from "@/components/request-appraisal-hero";
 import { SiteFooter } from "@/components/site-footer";
-import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
+import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 
 export const metadata: Metadata = {
   title: "Request an Appraisal",

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowUpRight, Building2, ChevronLeft, ChevronRight, UserRound } from "lucide-react";
 
 import { AgentExperienceModal } from "@/components/agent-experience-modal";
-import personRealEstate from "@/people/PersonRealEstate.png";
+import houseIllustration from "@/assets/3dHouseImageAgents.png";
 import { estateAgents, type EstateAgent } from "@/lib/estate-agents";
 import { cn } from "@/lib/utils";
 
@@ -46,16 +46,14 @@ export function AgentsSection({ className }: AgentsSectionProps = {}) {
             </p>
           </div>
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-28 flex items-end justify-end overflow-hidden">
-            <Image
-              src={personRealEstate}
-              alt="S&R Estate Agents lead consultant"
-              width={520}
-              height={680}
-              className="h-auto max-h-[min(400px,78%)] w-auto max-w-none translate-x-[12%] translate-y-5 object-contain object-bottom"
-              sizes="(max-width: 1024px) 85vw, 320px"
-            />
-          </div>
+          <Image
+            src={houseIllustration}
+            alt="3D illustration of a modern home"
+            width={640}
+            height={480}
+            className="pointer-events-none absolute bottom-[4.75rem] left-1/2 z-0 h-auto w-[140%] max-w-none -translate-x-1/2 object-contain [object-position:center_92%]"
+            sizes="(max-width: 1024px) 85vw, 320px"
+          />
 
           <div className="absolute inset-x-4 bottom-4 z-10 rounded-xl bg-background/90 p-4 text-xs backdrop-blur sm:p-5">
             <div className="font-medium text-sm">S&R Consultant</div>

@@ -11,11 +11,11 @@ import { Menu, Phone, X } from "lucide-react";
 import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 import navLogoDark from "@/logo/S&REstateAgentsLogoD1Z1.png";
 import { AboutNavDropdown } from "@/components/about-nav-dropdown";
-import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
+// import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
 import { RentalNavDropdown } from "@/components/rental-nav-dropdown";
 import { ResidentialNavDropdown } from "@/components/residential-nav-dropdown";
 import { aboutNavLinks } from "@/lib/about-nav-links";
-import { commercialNavLinks } from "@/lib/commercial-nav-links";
+// import { commercialNavLinks } from "@/lib/commercial-nav-links";
 import { navActiveDotClass, navTriggerClass } from "@/lib/nav-link-styles";
 import type { NavTheme } from "@/lib/nav-link-styles";
 import { rentalNavLinks } from "@/lib/rental-nav-links";
@@ -32,12 +32,12 @@ function isNavPathActive(pathname: string, href: string) {
 
 const mobileNavSections = [
   { label: "Residential" as const, links: residentialNavLinks },
-  { label: "Commercial" as const, links: commercialNavLinks },
-  { label: "Rental" as const, links: rentalNavLinks },
+  // { label: "Commercial" as const, links: commercialNavLinks },
+  { label: "Lease" as const, links: rentalNavLinks },
   { label: "About" as const, links: aboutNavLinks },
 ];
 
-type ActiveLabel = "Residential" | "Commercial" | "Rental" | "About";
+type ActiveLabel = "Residential" | "Commercial" | "Lease" | "About";
 
 type HeroNavBarProps = {
   activeLabel?: ActiveLabel;
@@ -169,11 +169,11 @@ export function HeroNavBar({
             theme={theme}
             active={offMarketActive}
           />
-          <CommercialNavDropdown
+          {/* <CommercialNavDropdown
             active={!rightLinkActive && activeLabel === "Commercial"}
             theme={theme}
-          />
-          <RentalNavDropdown active={!rightLinkActive && activeLabel === "Rental"} theme={theme} />
+          /> */}
+          <RentalNavDropdown active={!rightLinkActive && activeLabel === "Lease"} theme={theme} />
           {rightLinks.map((link) => (
             <NavLink
               key={link.label}

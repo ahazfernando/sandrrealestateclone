@@ -1,5 +1,5 @@
 export const rentalNavLinks = [
-  { label: "Rental Overview", href: "/rental" },
+  { label: "Lease Overview", href: "/rental" },
   { label: "For Lease", href: "/for-lease" },
   { label: "Leased", href: "/leased" },
   { label: "Property Management FAQ", href: "/property-management-faq" },

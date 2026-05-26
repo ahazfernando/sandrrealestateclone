@@ -80,7 +80,7 @@ export function RentalNavDropdown({ active, className, theme = "dark" }: RentalN
           setOpen((prev) => !prev);
         }}
       >
-        Rental
+        Lease
         {active && (
           <span
             aria-hidden

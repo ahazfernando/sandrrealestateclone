@@ -1,1 +1,1 @@
-export type NavActiveLabel = "Residential" | "Commercial" | "Rental" | "About";
+export type NavActiveLabel = "Residential" | "Commercial" | "Lease" | "About";

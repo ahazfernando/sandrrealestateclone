@@ -7,7 +7,7 @@ import { SellWithUsCta } from "@/components/sell-with-us-cta";
 import { SellWithUsForm } from "@/components/sell-with-us-form";
 import { SellWithUsHero } from "@/components/sell-with-us-hero";
 import { SiteFooter } from "@/components/site-footer";
-import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
+import ourRealtorsBg from "@/assets/rentalpage/RealEstateAgents.png";
 
 export const metadata: Metadata = {
   title: "Sell With Us",
