@@ -21,7 +21,6 @@ export const australianStates: { code: AustralianStateCode; name: string }[] = [
 /** Major cities and suburbs grouped by state for listing filters */
 export const citiesByState: Record<AustralianStateCode, LocationOption[]> = {
   NSW: [
-    { value: "sydney", label: "Sydney" },
     { value: "mosman", label: "Mosman" },
     { value: "byron-bay", label: "Byron Bay" },
     { value: "newcastle", label: "Newcastle" },

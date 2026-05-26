@@ -127,9 +127,9 @@ export const adminScheduleEvents: ScheduleEvent[] = [
     date: "2026-06-03",
     time: "09:00 AM",
     type: "Appraisal",
-    customer: "Sydney Harbour View",
+    customer: "Gold Coast Beachfront",
     detail: "Off-market appraisal",
-    location: "Sydney, NSW",
+    location: "Gold Coast, QLD",
     status: "Ready",
   },
 ];

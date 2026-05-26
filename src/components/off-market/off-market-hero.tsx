@@ -81,7 +81,7 @@ export function OffMarketHero() {
                   Confidential
                 </p>
                 <p className="mt-1 text-xs font-medium leading-snug text-foreground sm:text-sm">
-                  Melbourne, Sydney, Brisbane &amp; Sri Lanka corridors
+                  Melbourne, Gold Coast, Brisbane &amp; Sri Lanka corridors
                 </p>
                 <Link
                   href="#listings"

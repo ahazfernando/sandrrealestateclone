@@ -8,7 +8,7 @@ import personalResidence3 from "@/personalresidence/47120029fa623a7c04f3c6ca1c67
 import { offMarketProperties } from "@/lib/page-properties";
 import { properties, type Property, type PropertyImage } from "@/lib/properties";
 
-export type OffMarketRegionId = "melbourne" | "sri-lanka" | "sydney" | "brisbane";
+export type OffMarketRegionId = "melbourne" | "sri-lanka" | "gold-coast" | "brisbane";
 
 export type OffMarketRegion = {
   id: OffMarketRegionId;
@@ -39,11 +39,11 @@ export const OFF_MARKET_REGIONS: OffMarketRegion[] = [
     heroImage: colomboPortCity,
   },
   {
-    id: "sydney",
-    label: "Sydney",
-    tagline: "New South Wales, Australia",
+    id: "gold-coast",
+    label: "Gold Coast",
+    tagline: "Queensland, Australia",
     overview:
-      "Harbour-adjacent and north-shore opportunities shared with finance-ready buyers seeking discretion in competitive Sydney pockets.",
+      "Coastal apartments and family homes from Broadbeach to Mermaid Beach, shared with finance-ready buyers seeking discretion in high-demand Gold Coast pockets.",
     heroImage: properties[1]?.img ?? melbourneHero,
   },
   {
@@ -129,12 +129,12 @@ const sriLankaListings: Property[] = [
   }),
 ];
 
-const sydneyListings: Property[] = offMarketProperties.map((p) =>
+const goldCoastListings: Property[] = offMarketProperties.map((p) =>
   cloneProperty(p, {
-    id: `off-market-sydney-${p.id}`,
-    location: p.location.replace("Melbourne", "Sydney").replace("VIC", "NSW"),
-    state: "NSW",
-    city: "sydney",
+    id: `off-market-gold-coast-${p.id}`,
+    location: p.location.replace("Melbourne", "Gold Coast").replace("VIC", "QLD"),
+    state: "QLD",
+    city: "gold-coast",
   }),
 );
 
@@ -150,7 +150,7 @@ const brisbaneListings: Property[] = offMarketProperties.map((p) =>
 const REGION_PROPERTIES: Record<OffMarketRegionId, Property[]> = {
   melbourne: offMarketProperties,
   "sri-lanka": sriLankaListings,
-  sydney: sydneyListings.slice(0, 3),
+  "gold-coast": goldCoastListings.slice(0, 3),
   brisbane: brisbaneListings.slice(0, 3),
 };
 
