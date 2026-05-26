@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+// import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { InquiryFormSection } from "@/components/inquiry-form-section";
 import { OffMarketAudience } from "@/components/off-market/off-market-audience";
 import { OffMarketFaq } from "@/components/off-market/off-market-faq";
@@ -33,6 +34,7 @@ export default function OffMarketPage() {
         messagePlaceholder="Budget, preferred suburbs or countries, property type, and timeline"
         submitLabel="Join the register"
       />
+      {/* <ClientReviewsSection /> */}
       <PageFooterStack metricsAlt="S&R Estate Agents off-market specialists" />
     </main>
   );

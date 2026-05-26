@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+// import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { RequestAppraisalForm } from "@/components/request-appraisal-form";
 import { RequestAppraisalHero } from "@/components/request-appraisal-hero";
@@ -17,6 +18,7 @@ export default function RequestAppraisalPage() {
     <main className="min-h-screen bg-white text-foreground">
       <RequestAppraisalHero />
       <RequestAppraisalForm />
+      {/* <ClientReviewsSection /> */}
       <CommercialMetricsSection
         backgroundImage={ourRealtorsBg}
         backgroundAlt="S&R Estate Agents realtors team"

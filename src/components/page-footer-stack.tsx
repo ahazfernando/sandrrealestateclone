@@ -1,3 +1,4 @@
+// import { ClientReviewsSection } from "@/components/client-reviews-section";
 import { CommercialMetricsSection } from "@/components/commercial-metrics-section";
 import { SiteFooter } from "@/components/site-footer";
 import ourRealtorsBg from "@/personalresidence/OurRealtorsImage.jpeg";
@@ -11,6 +12,7 @@ export function PageFooterStack({
 }: PageFooterStackProps) {
   return (
     <>
+      {/* <ClientReviewsSection /> */}
       <CommercialMetricsSection backgroundImage={ourRealtorsBg} backgroundAlt={metricsAlt} />
       <SiteFooter />
     </>

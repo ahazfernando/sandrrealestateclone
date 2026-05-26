@@ -6,6 +6,7 @@ import { Clock, Headphones, ShieldCheck, TrendingUp, type LucideIcon } from "luc
 import { useState } from "react";
 
 import apartmentsImage from "@/home/Generate_me_this_image_so_202605252111.jpeg";
+import affordableHousingImage from "@/home/bf43c370cf09db81d1311954351a0ecd.jpg";
 import colomboPortCity from "@/home/ColomboPortCity.jpeg";
 import { properties, type PropertyImage } from "@/lib/properties";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ function DiscoverMetricsCard() {
   return (
     <aside
       aria-label="S&R Estate Agents key metrics"
-      className="relative w-full shrink-0 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-muted/70 via-background to-muted/40 shadow-[0_1px_0_0_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.08)] lg:w-[min(100%,24rem)] xl:w-[min(100%,28rem)]"
+      className="relative w-full shrink-0 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-muted/70 via-background to-muted/40 shadow-[0_1px_0_0_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.08)] lg:w-[min(100%,34rem)] xl:w-[min(100%,42rem)]"
     >
       <div
         aria-hidden
@@ -58,10 +59,10 @@ function DiscoverMetricsCard() {
                 <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-xl font-bold leading-none tracking-tight text-foreground">
+                <p className="font-display text-2xl font-bold leading-none tracking-tight text-foreground sm:text-3xl">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[11px] font-medium leading-snug text-foreground/90">
+                <p className="mt-1.5 text-sm font-medium leading-snug text-foreground/90 sm:text-base">
                   {stat.label}
                 </p>
               </div>
@@ -83,7 +84,8 @@ const highlights = [
     index: "01",
   },
   {
-    property: properties[1],
+    image: apartmentsImage,
+    alt: "Melbourne city prestige residences and skyline",
     category: "City Prestige",
     headline: "Melbourne city prestige",
     accent:
@@ -98,12 +100,11 @@ const highlights = [
     index: "03",
   },
   {
-    image: apartmentsImage,
-    alt: "Modern apartment building with city views",
-    category: "Urban Apartments",
-    headline: "Apartments that elevate daily life",
-    accent:
-      "Lock-and-leave convenience, premium amenities, and walkable city or inner-suburban addresses.",
+    image: affordableHousingImage,
+    alt: "Affordable apartment and housing community",
+    category: "Affordable Housing",
+    headline: "Homes within your Reach",
+    accent: "Affordable and Convenient Living",
     index: "04",
   },
   {
@@ -222,8 +223,8 @@ export function HomeDiscoverSection() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10 xl:gap-14">
-          <div className="min-w-0 flex-1">
+        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10 xl:gap-12">
+          <div className="min-w-0 flex-1 lg:max-w-xl xl:max-w-2xl">
             <h2 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-4xl xl:text-5xl">
               {discoverCopy.title[0]}
               <br />

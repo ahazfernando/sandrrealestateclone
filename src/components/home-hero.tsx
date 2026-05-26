@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 import { HeroNavBar } from "@/components/hero-nav-bar";
-import heroBackground from "@/home/Give_the_image_again_2K_202605182232.jpeg";
+import heroBackground from "@/home/Instead_of_a_BMW,_have_202605252242.jpeg";
 import heroLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
 
 const locations = [
