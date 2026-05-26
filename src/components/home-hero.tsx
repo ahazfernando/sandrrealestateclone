@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 import { HeroNavBar } from "@/components/hero-nav-bar";
-import heroBackground from "@/assets/rentalpage/RealEstateAgents.png";
-import heroLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
+import heroBackground from "@/home/Instead_of_a_BMW,_have_202605252242.jpeg";
+import homeBrandImage from "@/home/GoldSandRLogo.png";
 
 const locations = [
   { label: "Melbourne", href: "/#properties" },
@@ -16,7 +16,7 @@ const locations = [
 export function HomeHero() {
   return (
     <>
-      <HeroNavBar activeLabel="Residential" heroId="home-hero" />
+      <HeroNavBar activeLabel="Residential" heroId="home-hero" logo={homeBrandImage} />
       <section id="home-hero" className="relative min-h-screen w-full">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
@@ -33,11 +33,11 @@ export function HomeHero() {
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 text-center">
           <div className="pointer-events-auto flex flex-col items-center">
             <Image
-              src={heroLogo}
+              src={homeBrandImage}
               alt="S&R Estate Agents"
-              width={520}
-              height={148}
-              className="h-auto w-[min(85vw,28rem)] object-contain sm:w-[min(80vw,32rem)] md:w-[36rem] lg:w-[40rem]"
+              width={420}
+              height={120}
+              className="h-auto w-[min(70vw,22rem)] object-contain sm:w-[min(65vw,24rem)] md:w-[26rem] lg:w-[28rem]"
               priority
             />
 

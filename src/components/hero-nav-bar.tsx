@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -46,6 +47,8 @@ type HeroNavBarProps = {
   solid?: boolean;
   /** When set, also show solid bg once this hero element scrolls out of view. */
   heroId?: string;
+  /** Override the default nav logo (e.g. home page branding). */
+  logo?: StaticImageData;
 };
 
 function NavLink({
@@ -80,6 +83,7 @@ export function HeroNavBar({
   className,
   solid = false,
   heroId,
+  logo = navLogo,
 }: HeroNavBarProps) {
   const navRef = useRef<HTMLElement>(null);
   const scrolled = useNavScrolled();
@@ -148,7 +152,7 @@ export function HeroNavBar({
         aria-label="S&R Estate Agents home"
       >
         <Image
-          src={navLogo}
+          src={logo}
           alt="S&R Estate Agents"
           width={160}
           height={48}
