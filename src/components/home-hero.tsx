@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 
 import { HeroNavBar } from "@/components/hero-nav-bar";
 import heroBackground from "@/home/Instead_of_a_BMW,_have_202605252242.jpeg";
-import homeBrandImage from "@/home/GoldSandRLogo.png";
+import homeBrandImage from "@/logo/RealEstateAgentsLogoPrimary 1.png";
 
 const locations = [
   { label: "Melbourne", href: "/#properties" },

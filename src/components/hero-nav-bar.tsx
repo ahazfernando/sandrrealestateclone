@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavScrolled, usePastHero } from "@/hooks/use-nav-scrolled";
 import { Menu, Phone, X } from "lucide-react";
 
-import navLogo from "@/logo/S&REstateAgentsLogoD1V1.png";
+import navLogo from "@/logo/RealEstateAgentsLogoPrimary 1.png";
 import navLogoDark from "@/logo/S&REstateAgentsLogoD1Z1.png";
 import { AboutNavDropdown } from "@/components/about-nav-dropdown";
 // import { CommercialNavDropdown } from "@/components/commercial-nav-dropdown";
